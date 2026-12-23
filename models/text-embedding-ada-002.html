@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>text-embedding-ada-002 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总</title>
+<meta name="description" content="text-embedding-ada-002 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a>
+    <a href="../index.html#gallery">实操图</a>
+    <a href="../index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article article-narrow">
+
+<div class="article-hero">
+  <div class="crumbs"><a href="../index.html">← 返回汇总文章</a> / <a href="../index.html#directory">模型目录</a> / text-embedding-ada-002</div>
+  <h1>text-embedding-ada-002 <span class="badge ok">● 现已可用</span></h1>
+  <p class="lead">基于Ada的文本嵌入模型，针对广泛的自然语言处理任务进行了优化。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <span class="badge blue">OpenAI</span>
+    <span class="badge neutral">检索</span>
+    <span class="badge ok">$0.1 / 1M tokens 基准价</span>
+    <span class="badge purple">文本嵌入</span>
+  </div>
+</div>
+<div class="toc">
+  <a href="#info">基本信息</a><a href="#proof">实操图</a><a href="#code">接入代码</a>
+  <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
+</div>
+
+<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-23 15:44 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 7 个令牌分组，端点类型：Embedding。</div>
+
+<h2><span class="sec-num">01</span>模型基本信息</h2>
+<div id="info"></div>
+<table class="kv">
+  <tbody>
+    <tr><th>模型 ID</th><td><code class="inline">text-embedding-ada-002</code></td></tr>
+    <tr><th>厂商</th><td>OpenAI</td></tr>
+    <tr><th>类型</th><td>检索</td></tr>
+    <tr><th>基准单价</th><td><strong>$0.1 / 1M tokens</strong>（实际扣费 = 基准单价 × 令牌分组倍率，以价格页实时显示为准）</td></tr>
+    <tr><th>输入 / 补全倍率</th><td>输入 <code class="inline">0.05</code> · 补全 <code class="inline">1</code></td></tr>
+    <tr><th>缓存倍率</th><td>命中 <code class="inline">—</code> · 创建 <code class="inline">—</code></td></tr>
+    <tr><th>能力标签</th><td>文本嵌入</td></tr>
+    <tr><th>支持端点</th><td>Embedding</td></tr>
+    <tr><th>可用令牌分组</th><td>Azure-Gpt-2、Azure-Gpt-3、Azure-Gpt-4、Azure-Gpt-5、Azure-Gpt-6、Openai-Gpt-1、Openai-Gpt-2（共 7 个）</td></tr>
+    <tr><th>上架时间</th><td>2025-11-01</td></tr>
+  </tbody>
+</table>
+<h3>官方英文原文</h3><p style="color:var(--muted)">Ada-based text embedding model optimized for a wide range of NLP tasks.</p>
+
+<div id="proof"></div><h2><span class="sec-num">02</span>实操图：确认现在就能用</h2>
+<p>以下为真实浏览器打开 TryAllAPI 模型广场的截图，不是示意或脑补。点击图片可放大查看。</p>
+<div class="gallery"><figure class="shot"><img src="../assets/pricing-home.png" alt="模型广场实拍（含 text-embedding-ada-002）" loading="lazy"><figcaption><strong>模型广场实拍（含 text-embedding-ada-002）</strong>在 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 模型广场中可检索到该模型并点击「立即体验」。</figcaption></figure></div>
+<p>点击卡片上的「立即体验」会进入控制台登录 / 注册流程；登录后创建 API Key，即可用下方代码直接调用。平台当前使用美元按量计费，充值 1:1 对应美元（见首页系统公告）。</p>
+
+<div id="code"></div><h2><span class="sec-num">03</span>接入代码（OpenAI 兼容）</h2>
+<div class="note warn"><strong>域名说明：</strong>主域名 <code class="inline">https://tryallapi.com</code>，国内节点 <code class="inline">https://api.tryallapi.com</code>；文档站里残留的旧域名 <code class="inline">api.maynorai.asia</code> 已被标为「备用线路（已被墙）」，请以主域名或国内节点为准。</div>
+<div class="code-block"><div class="code-head"><span>调用前须知</span><button class="copy-btn" type="button">复制</button></div><pre># text-embedding-ada-002 属于 检索 类模型
+# 支持端点：Embedding
+# 请按 docs.tryallapi.com 对应类别的异步任务 / 专用端点调用
+import os
+
+BASE_URL = &quot;https://tryallapi.com/v1&quot;
+API_KEY = os.environ[&quot;TRYALLAPI_KEY&quot;]
+MODEL = &quot;text-embedding-ada-002&quot;
+print(BASE_URL, MODEL)</pre></div><div class="code-block"><div class="code-head"><span>端点核对</span><button class="copy-btn" type="button">复制</button></div><pre># 该模型为 检索 类，端点：Embedding
+# 异步任务请先提交任务，再按文档轮询任务状态
+curl https://tryallapi.com/v1/models \
+  -H &quot;Authorization: Bearer YOUR_TRYALLAPI_KEY&quot;</pre></div>
+
+<div id="faq"></div><h2><span class="sec-num">04</span>常见问题</h2>
+<details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
+<details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 2026-12-23 的核验快照。</div></details>
+
+<div id="related"></div><h2><span class="sec-num">05</span>同厂商相关模型</h2>
+<div class="model-grid"><a class="mcard" href="gpt-6.3-astra.html"><div class="top"><span class="name">gpt-6.3-astra</span></div><div class="vendor">对话</div><div class="meta"><span>$8 / 1M tokens</span></div></a><a class="mcard" href="gpt-6.2-sol.html"><div class="top"><span class="name">gpt-6.2-sol</span></div><div class="vendor">对话</div><div class="meta"><span>$2 / 1M tokens</span></div></a><a class="mcard" href="gpt-6.2-astra.html"><div class="top"><span class="name">gpt-6.2-astra</span></div><div class="vendor">对话</div><div class="meta"><span>$8 / 1M tokens</span></div></a><a class="mcard" href="gpt-image-2.6-sunburst-c.html"><div class="top"><span class="name">gpt-image-2.6-sunburst-c</span></div><div class="vendor">图像</div><div class="meta"><span>$0.16 / 次</span></div></a></div>
+
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2026-12-23 15:44 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

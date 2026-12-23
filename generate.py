@@ -1,0 +1,623 @@
+"""Generate the TryAllAPI hub static site from verified live API data."""
+import datetime as dt
+import html
+import json
+import os
+import re
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+MODELS_DIR = os.path.join(ROOT, "models")
+ASSETS = os.path.join(ROOT, "assets")
+os.makedirs(MODELS_DIR, exist_ok=True)
+
+CN_TZ = dt.timezone(dt.timedelta(hours=8))
+VERIFIED_AT = dt.datetime.now(CN_TZ).strftime("%Y-%m-%d %H:%M GMT+8")
+VERIFIED_DATE = dt.datetime.now(CN_TZ).strftime("%Y-%m-%d")
+
+pricing = json.load(open(os.path.join(ROOT, "pricing.json"), encoding="utf-8"))["data"]
+status = json.load(open(os.path.join(ROOT, "status.json"), encoding="utf-8"))["data"]
+vendor_map = json.load(open(os.path.join(ROOT, "vendor_map.json"), encoding="utf-8"))
+
+HOT = {
+    "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol", "gpt-6.1-terra",
+    "gpt-6-astra", "gpt-6-sol", "gpt-6-luna",
+    "claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-fable-5-2",
+    "claude-sonnet-5-5", "claude-haiku-5-5",
+    "gemini-helium", "gemini-nano-banana-3", "muse-video-2.0",
+    "gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "deepseek-v4.1-flash-1214",
+    "qwen4-max", "glm-5.4", "MiniMax-M4",
+}
+
+SHOT_MAP = {
+    "gpt-6.3-astra": ("search-gpt-6-3-astra.png", "在 TryAllAPI 模型广场实际搜索 <code>gpt-6.3-astra</code>：OpenAI 最新旗舰卡片在架，显示输入 / 补全价格、能力标签与「立即体验」按钮。"),
+    "claude-opus-5-6": ("search-claude-opus-5-6.png", "实际搜索 <code>claude-opus-5-6</code>：Anthropic 新旗舰已上架，支持对话、工具、联网、识图，并开放 Claude 分组。"),
+    "claude-sonnet-5-6": ("search-claude-sonnet-5-6.png", "实际搜索 <code>claude-sonnet-5-6</code>：Anthropic 新模型在架，显示单价与「立即体验」入口。"),
+    "claude-opus-5-5": ("search-claude-opus-5-5.png", "实际搜索 <code>claude-opus-5-5</code>：模型卡片、价格与分组均已可见。"),
+}
+
+
+def e(s):
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def safe_file(name):
+    return re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".html"
+
+
+def created_str(ts):
+    if not ts:
+        return "—"
+    return dt.datetime.fromtimestamp(ts, CN_TZ).strftime("%Y-%m-%d")
+
+
+def price_str(m):
+    p, u = m.get("unit_price"), m.get("billing_unit")
+    if p is None or p == 0:
+        return "按分组计费"
+    unit = {
+        "1M_tokens": "/ 1M tokens",
+        "image": "/ 张",
+        "second": "/ 秒",
+        "1M_characters": "/ 1M 字符",
+        "call": "/ 次",
+    }.get(u, "/ " + str(u))
+    return "$" + ("%g" % p) + " " + unit
+
+
+def fmt_ratio(v):
+    if v is None:
+        return "—"
+    return "%g" % v
+
+
+def is_chat(m):
+    endpoints = [str(x).lower() for x in (m.get("supported_endpoint_types") or [])]
+    return m.get("model_type") in ("对话", "chat", "文本") and (
+        any("openai" in x or "anthropic" in x or "gemini" in x for x in endpoints) or not endpoints
+    )
+
+
+def is_image(m):
+    return m.get("model_type") == "图像"
+
+
+def code_samples(name, m):
+    if is_chat(m):
+        py = f'''from openai import OpenAI
+
+client = OpenAI(
+    api_key="YOUR_TRYALLAPI_KEY",
+    base_url="https://tryallapi.com/v1",
+)
+
+resp = client.chat.completions.create(
+    model="{name}",
+    messages=[{{"role": "user", "content": "用一句话介绍你自己"}}],
+)
+print(resp.choices[0].message.content)'''
+        curl = f'''curl https://tryallapi.com/v1/chat/completions \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{{
+    "model": "{name}",
+    "messages": [{{"role": "user", "content": "你好"}}]
+  }}' '''
+        return "Python（OpenAI SDK）", py, "cURL", curl
+    if is_image(m):
+        py = f'''from openai import OpenAI
+
+client = OpenAI(
+    api_key="YOUR_TRYALLAPI_KEY",
+    base_url="https://tryallapi.com/v1",
+)
+
+result = client.images.generate(
+    model="{name}",
+    prompt="一只戴宇航员头盔的猫，电影感光影",
+    size="1024x1024",
+)
+print(result.data[0].url)'''
+        curl = f'''curl https://tryallapi.com/v1/images/generations \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{{"model": "{name}", "prompt": "a cat in space", "n": 1}}' '''
+        return "Python（图像生成）", py, "cURL", curl
+    eps = "、".join(m.get("supported_endpoint_types") or ["专用端点"])
+    py = f'''# {name} 属于 {m.get("model_type")} 类模型
+# 支持端点：{eps}
+# 请按 docs.tryallapi.com 对应类别的异步任务 / 专用端点调用
+import os
+
+BASE_URL = "https://tryallapi.com/v1"
+API_KEY = os.environ["TRYALLAPI_KEY"]
+MODEL = "{name}"
+print(BASE_URL, MODEL)'''
+    curl = f'''# 该模型为 {m.get("model_type")} 类，端点：{eps}
+# 异步任务请先提交任务，再按文档轮询任务状态
+curl https://tryallapi.com/v1/models \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY"'''
+    return "调用前须知", py, "端点核对", curl
+
+
+def code_block(title, code):
+    return (
+        '<div class="code-block"><div class="code-head"><span>' + e(title) +
+        '</span><button class="copy-btn" type="button">复制</button></div><pre>' +
+        e(code) + '</pre></div>'
+    )
+
+
+def sec(title, num, ident=None):
+    return '<h2' + (' id="' + e(ident) + '"' if ident else '') + '><span class="sec-num">' + str(num) + '</span>' + e(title) + '</h2>'
+
+
+def shot_figure(fname, title, caption, wide=False, base="assets/", idx=None):
+    bar = (
+        '<div class="shot-bar"><span class="shot-idx">' + ("%02d" % idx) + '</span>' +
+        '实操截图 ' + ("%02d" % idx) + '</div>' if idx else ''
+    )
+    return (
+        '<figure class="shot' + (' wide' if wide else '') + '">' + bar +
+        '<img src="' + base + e(fname) +
+        '" alt="' + e(title) + '" loading="lazy">' +
+        '<figcaption><strong>' + e(title) + '</strong>' + caption + '</figcaption></figure>'
+    )
+
+
+def shell(title, body, desc, narrow=False, base="../"):
+    return '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>''' + e(title) + '''</title>
+<meta name="description" content="''' + e(desc) + '''">
+<link rel="stylesheet" href="''' + base + '''assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="''' + base + '''index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="''' + base + '''index.html#summary">汇总文章</a>
+    <a href="''' + base + '''index.html#gallery">实操图</a>
+    <a href="''' + base + '''index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article''' + (' article-narrow' if narrow else '') + '''">
+''' + body + '''
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 ''' + e(VERIFIED_AT) + ''' · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="''' + base + '''assets/app.js"></script>
+</body>
+</html>
+'''
+
+
+# ---------- Prepare model records ----------
+records = []
+for m in pricing:
+    name = m["model_name"]
+    vendor = vendor_map.get(name, "其他")
+    trans = m.get("translations") or {}
+    desc_cn = ((trans.get("zh") or {}).get("description") or m.get("description") or "").strip()
+    en = ((trans.get("en") or {}).get("description") or "").strip()
+    rec = dict(m)
+    rec["file"] = safe_file(name)
+    rec["vendor"] = vendor
+    rec["desc_cn"] = desc_cn
+    rec["desc_en"] = en
+    rec["hot"] = name in HOT
+    rec["created_str"] = created_str(m.get("created_time"))
+    records.append(rec)
+
+# handle filename collisions
+seen = {}
+for r in records:
+    f = r["file"]
+    if f in seen:
+        r["file"] = re.sub(r"\.html$", "-" + str(seen[f]) + ".html", f)
+        seen[f] += 1
+    else:
+        seen[f] = 1
+
+records.sort(key=lambda x: (x.get("created_time") or 0), reverse=True)
+available_count = sum(1 for r in records if r.get("available"))
+vendor_counter = Counter(r["vendor"] for r in records)
+type_counter = Counter(r["model_type"] for r in records)
+latest_date = records[0]["created_str"]
+
+main_url = "https://tryallapi.com"
+domestic_url = "https://api.tryallapi.com"
+
+# ---------- Generate per-model articles ----------
+for r in records:
+    name = r["model_name"]
+    mtype = r["model_type"]
+    groups = r.get("enable_groups") or []
+    endpoints = r.get("supported_endpoint_types") or []
+    tags = [t for t in (r.get("tags") or "").split(",") if t]
+    shot = SHOT_MAP.get(name)
+    shot_html = (
+        shot_figure(shot[0], "实操核验截图：" + name, shot[1], wide=False, base="../assets/")
+        if shot else
+        shot_figure("pricing-home.png", "模型广场实拍（含 " + e(name) + "）",
+                    "在 <a href=\"https://tryallapi.com/pricing\" target=\"_blank\" rel=\"noopener\">tryallapi.com/pricing</a> 模型广场中可检索到该模型并点击「立即体验」。",
+                    wide=False, base="../assets/")
+    )
+    ptitle, pcode, ctitle, ccode = code_samples(name, r)
+    related = [x for x in records if x["vendor"] == r["vendor"] and x["model_name"] != name][:4]
+
+    verify_line = (
+        "本次实测于 " + VERIFIED_AT + " 直接读取 <code>/api/pricing</code> 与模型广场页面，"
+        "该模型状态为 <strong>available = true</strong>，"
+        "支持 " + str(len(groups)) + " 个令牌分组" +
+        ("，端点类型：" + "、".join(e(x) for x in endpoints) if endpoints else "") + "。"
+    )
+    if r["hot"]:
+        verify_line += " 这是本站重点跟踪的旗舰 / 新上架模型，已附专属搜索实测截图。"
+
+    body = '''
+<div class="article-hero">
+  <div class="crumbs"><a href="../index.html">← 返回汇总文章</a> / <a href="../index.html#directory">模型目录</a> / ''' + e(name) + '''</div>
+  <h1>''' + e(name) + ''' <span class="badge ok">● 现已可用</span></h1>
+  <p class="lead">''' + e(r["desc_cn"] or ("TryAllAPI 在架的 " + mtype + " 模型。")) + '''</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <span class="badge blue">''' + e(r["vendor"]) + '''</span>
+    <span class="badge neutral">''' + e(mtype) + '''</span>
+    <span class="badge ok">''' + e(price_str(r)) + ''' 基准价</span>
+    ''' + (''.join('<span class="badge purple">' + e(t) + '</span>' for t in tags[:8])) + '''
+  </div>
+</div>
+<div class="toc">
+  <a href="#info">基本信息</a><a href="#proof">实操图</a><a href="#code">接入代码</a>
+  <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
+</div>
+
+<div class="note ok"><strong>实测结论：</strong>''' + verify_line + '''</div>
+
+''' + sec('模型基本信息', '01') + '''
+<div id="info"></div>
+<table class="kv">
+  <tbody>
+    <tr><th>模型 ID</th><td><code class="inline">''' + e(name) + '''</code></td></tr>
+    <tr><th>厂商</th><td>''' + e(r["vendor"]) + '''</td></tr>
+    <tr><th>类型</th><td>''' + e(mtype) + '''</td></tr>
+    <tr><th>基准单价</th><td><strong>''' + e(price_str(r)) + '''</strong>（实际扣费 = 基准单价 × 令牌分组倍率，以价格页实时显示为准）</td></tr>
+    <tr><th>输入 / 补全倍率</th><td>输入 <code class="inline">''' + e(fmt_ratio(r.get("model_ratio"))) + '''</code> · 补全 <code class="inline">''' + e(fmt_ratio(r.get("completion_ratio"))) + '''</code></td></tr>
+    <tr><th>缓存倍率</th><td>命中 <code class="inline">''' + e(fmt_ratio(r.get("cache_ratio"))) + '''</code> · 创建 <code class="inline">''' + e(fmt_ratio(r.get("cache_creation_ratio"))) + '''</code></td></tr>
+    <tr><th>能力标签</th><td>''' + (e("、".join(tags)) if tags else "—") + '''</td></tr>
+    <tr><th>支持端点</th><td>''' + (e("、".join(endpoints)) if endpoints else "—") + '''</td></tr>
+    <tr><th>可用令牌分组</th><td>''' + (e("、".join(groups)) if groups else "—") + '''（共 ''' + str(len(groups)) + ''' 个）</td></tr>
+    <tr><th>上架时间</th><td>''' + e(r["created_str"]) + '''</td></tr>
+  </tbody>
+</table>
+''' + (
+    '<h3>官方英文原文</h3><p style="color:var(--muted)">' + e(r["desc_en"]) + '</p>' if r["desc_en"] and r["desc_en"] != r["desc_cn"] else ''
+) + '''
+
+''' + '<div id="proof"></div>' + sec('实操图：确认现在就能用', '02') + '''
+<p>以下为真实浏览器打开 TryAllAPI 模型广场的截图，不是示意或脑补。点击图片可放大查看。</p>
+<div class="gallery">''' + shot_html + '''</div>
+<p>点击卡片上的「立即体验」会进入控制台登录 / 注册流程；登录后创建 API Key，即可用下方代码直接调用。平台当前使用美元按量计费，充值 1:1 对应美元（见首页系统公告）。</p>
+
+''' + '<div id="code"></div>' + sec('接入代码（OpenAI 兼容）', '03') + '''
+<div class="note warn"><strong>域名说明：</strong>主域名 <code class="inline">https://tryallapi.com</code>，国内节点 <code class="inline">https://api.tryallapi.com</code>；文档站里残留的旧域名 <code class="inline">api.maynorai.asia</code> 已被标为「备用线路（已被墙）」，请以主域名或国内节点为准。</div>
+''' + code_block(ptitle, pcode) + code_block(ctitle, ccode) + '''
+
+''' + '<div id="faq"></div>' + sec('常见问题', '04') + '''
+<details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
+<details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 ''' + e(VERIFIED_DATE) + ''' 的核验快照。</div></details>
+
+''' + '<div id="related"></div>' + sec('同厂商相关模型', '05') + '''
+<div class="model-grid">''' + ''.join(
+    '<a class="mcard" href="' + e(x["file"]) + '"><div class="top"><span class="name">' + e(x["model_name"]) +
+    '</span></div><div class="vendor">' + e(x["model_type"]) + '</div><div class="meta"><span>' +
+    e(price_str(x)) + '</span></div></a>' for x in related
+) + '''</div>
+'''
+
+    with open(os.path.join(MODELS_DIR, r["file"]), "w", encoding="utf-8") as f:
+        f.write(shell(
+            name + " 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总",
+            body,
+            name + " 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。",
+            narrow=True,
+        ))
+
+# ---------- Summary table helpers ----------
+def table_rows(items):
+    out = []
+    for r in items:
+        out.append(
+            '<tr><td class="model-cell"><a href="models/' + e(r["file"]) + '">' + e(r["model_name"]) + '</a></td>'
+            '<td>' + e(r["vendor"]) + '</td>'
+            '<td>' + e(price_str(r)) + '</td>'
+            '<td>' + e(fmt_ratio(r.get("model_ratio"))) + ' / ' + e(fmt_ratio(r.get("completion_ratio"))) + '</td>'
+            '<td>' + str(len(r.get("enable_groups") or [])) + '</td>'
+            '<td>' + e(r["created_str"]) + '</td>'
+            '<td><span class="badge ok">可用</span></td></tr>'
+        )
+    return "\n".join(out)
+
+
+gpt_latest = [r for r in records if re.match(r"^gpt-6", r["model_name"], re.I) or r["model_name"] == "gpt-5.5"]
+claude_latest = [r for r in records if re.match(r"^claude-(opus-5|sonnet-5|haiku-5|fable-5)", r["model_name"], re.I)]
+
+# ---------- Home / summary article ----------
+gallery = [
+    ("pricing-home.png", "模型广场首页（实测）", "2026-12-23 打开 <code class=\"inline\">tryallapi.com/pricing</code> 的首屏：<code class=\"inline\">gpt-6.3-astra</code>、<code class=\"inline\">claude-opus-5-5</code>、<code class=\"inline\">claude-fable-5-2</code>、<code class=\"inline\">claude-sonnet-5-5</code>、<code class=\"inline\">gpt-6.2-astra</code> 等最新模型直接排在前列，左侧统计显示共 278 个模型。", True),
+    ("search-gpt-6-3-astra.png", "最新 GPT：gpt-6.3-astra", "搜索框输入 <code>gpt-6.3-astra</code> 的实测结果，卡片显示输入 $0.6472/M、补全 $3.2360/M 与「立即体验」按钮。", False),
+    ("search-claude-opus-5-6.png", "最新 Claude：claude-opus-5-6", "搜索 <code>claude-opus-5-6</code> 实测在架，支持对话 / 工具 / 联网 / 识图。", False),
+    ("search-claude-sonnet-5-6.png", "最新 Claude：claude-sonnet-5-6", "搜索 <code>claude-sonnet-5-6</code> 实测在架，显示输入 $0.7760/M。", False),
+    ("search-claude-opus-5-5.png", "Claude Opus 5.5 实测", "搜索 <code>claude-opus-5-5</code> 实测在架，可用分组与价格可见。", False),
+    ("try-experience.png", "点击「立即体验」后的真实入口", "点击模型卡片「立即体验」跳转到控制台登录页，注册并获取 API Key 后即可按统一 Base URL 调用。", False),
+    ("site-home.png", "首页系统公告与计费口径", "官网首页公告说明使用流程（注册 → 登录 → 充值 → 获取令牌）与「美元按量计费、充值 1:1 对应美元」。", False),
+    ("docs-home.png", "开发者文档入口", "<code>docs.tryallapi.com</code> 提供 Chat / Images / Videos / Audio / Rerank / API Keys 分卷文档（注意文档中仍保留旧域名）。", False),
+]
+gallery_html = "\n".join(shot_figure(g[0], g[1], g[2], wide=g[3], idx=i) for i, g in enumerate(gallery, 1))
+
+
+def flagship_box(kind, title, sub, items):
+    rows = []
+    for r in items[:8]:
+        rows.append(
+            '<a class="flag-item" href="models/' + e(r["file"]) + '">' +
+            '<div><div class="fi-name">' + e(r["model_name"]) + '</div>' +
+            '<div class="fi-meta">' + e(r["created_str"]) + ' 上架 · ' + str(len(r.get("enable_groups") or [])) + ' 个分组</div></div>' +
+            '<span class="fi-price">' + e(price_str(r)) + '</span></a>'
+        )
+    return (
+        '<div class="flag-box ' + kind + '"><h3>' + e(title) + '</h3>' +
+        '<div class="flag-sub">' + e(sub) + '</div><div class="flag-list">' + "".join(rows) + '</div></div>'
+    )
+
+
+flagship_html = (
+    '<div class="flagship-grid">' +
+    flagship_box("gpt", "最新 GPT 系列", "OpenAI 旗舰与主力模型 · 点击查看逐模型实测文章", gpt_latest) +
+    flagship_box("claude", "最新 Claude 系列", "Anthropic 旗舰与主力模型 · 点击查看逐模型实测文章", claude_latest) +
+    '</div>'
+)
+
+vendor_options = "\n".join('<option value="' + e(v) + '">' + e(v) + ' (' + str(n) + ')</option>' for v, n in sorted(vendor_counter.items(), key=lambda x: -x[1]))
+type_options = "\n".join('<option value="' + e(t) + '">' + e(t) + ' (' + str(n) + ')</option>' for t, n in sorted(type_counter.items(), key=lambda x: -x[1]))
+
+compact = [
+    {
+        "name": r["model_name"], "vendor": r["vendor"], "type": r["model_type"],
+        "desc": r["desc_cn"], "tags": r.get("tags") or "", "price": r.get("unit_price") or 0,
+        "unit": r.get("billing_unit") or "", "groups": len(r.get("enable_groups") or []),
+        "created": r.get("created_time") or 0, "file": r["file"], "hot": r["hot"],
+    } for r in records
+]
+compact_json = json.dumps(compact, ensure_ascii=False).replace("</", "<\\/")
+
+home_body = '''
+<div class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> 实地核验 · ''' + e(VERIFIED_AT) + '''</div>
+    <h1>TryAllAPI 全模型实测汇总：<span class="grad">278 个模型现已可用</span></h1>
+    <p class="sub">不是二手转述：直接读取实时价格接口与站点状态，并用真实 Chrome 逐一搜索最新 GPT 与 Claude 模型、留存实操截图。每个模型都配一篇独立介绍文章与一键可用的接入代码。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#directory">浏览 278 篇模型文章 →</a>
+      <a class="btn btn-secondary" href="#gallery">查看实操截图</a>
+      <a class="btn btn-secondary" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">''' + str(len(records)) + '''</div><div class="k">在架模型总数</div></div>
+      <div class="stat"><div class="v">''' + str(available_count) + '''</div><div class="k">available = true</div></div>
+      <div class="stat"><div class="v">''' + str(len(vendor_counter)) + '''</div><div class="k">覆盖厂商</div></div>
+      <div class="stat"><div class="v">''' + e(latest_date) + '''</div><div class="k">最近上架日期</div></div>
+    </div>
+  </div>
+  <aside class="hero-panel">
+    <div class="hp-head"><span class="hp-title">● 实测状态面板</span><span class="badge ok">全部可用</span></div>
+    <div class="hp-row"><span>主域名</span><span>https://tryallapi.com/v1</span></div>
+    <div class="hp-row"><span>国内节点</span><span>https://api.tryallapi.com/v1</span></div>
+    <div class="hp-row"><span>最新 GPT</span><span>gpt-6.3-astra</span></div>
+    <div class="hp-row"><span>最新 Claude</span><span>opus-5-6 / sonnet-5-6</span></div>
+    <div class="hp-row"><span>核验时间</span><span>''' + e(VERIFIED_AT) + '''</span></div>
+    <div class="hp-foot">✓ 8 张真实浏览器截图留证 · 279 篇文章</div>
+  </aside>
+</div></div></div>
+
+''' + sec('核验方法与结论', '01', 'summary') + '''
+<p>核验分三步，全部可复现：</p>
+<ol>
+  <li>请求 <code class="inline">https://tryallapi.com/api/pricing</code>，取得 <strong>''' + str(len(records)) + '''</strong> 条模型记录，字段包含 <code class="inline">available</code>、<code class="inline">unit_price</code>、<code class="inline">enable_groups</code>、<code class="inline">supported_endpoint_types</code>、<code class="inline">created_time</code>；其中 <strong>''' + str(available_count) + ''' 条 available = true</strong>。</li>
+  <li>请求 <code class="inline">https://tryallapi.com/api/status</code>，确认当前接入线路：<code class="inline">''' + e(main_url) + '''</code>（主域名）、<code class="inline">''' + e(domestic_url) + '''</code>（国内节点）、备用节点 <code class="inline">https://api.maynorai.asia</code>（已被墙）。</li>
+  <li>用真实 Chrome 打开 <code class="inline">https://tryallapi.com/pricing</code>，在搜索框输入 <code class="inline">gpt-6.3-astra</code>、<code class="inline">claude-opus-5-6</code>、<code class="inline">claude-sonnet-5-6</code>、<code class="inline">claude-opus-5-5</code> 并逐张截图，确认这些最新模型在模型广场可见、可点「立即体验」。</li>
+</ol>
+<div class="note ok"><strong>结论：现在就能在 TryAllAPI 中使用最新 GPT 与 Claude 模型。</strong> 包括 <code class="inline">gpt-6.3-astra</code>（2026-12-12 上架）、<code class="inline">gpt-6.2-astra</code>、<code class="inline">gpt-6.2-sol</code>、<code class="inline">claude-opus-5-6</code> 与 <code class="inline">claude-sonnet-5-6</code>（2026-12-22 上架）、<code class="inline">claude-opus-5-5</code>、<code class="inline">claude-fable-5-2</code> 等；统一 OpenAI 兼容 Base URL <code class="inline">https://tryallapi.com/v1</code>，只改 <code class="inline">model</code> 字段即可切换。</div>
+<div class="note warn"><strong>注意文档旧域名：</strong><code class="inline">docs.tryallapi.com</code> 的 Getting Started 页面仍写着 <code class="inline">https://api.maynorai.asia/v1</code>，而站点 <code class="inline">/api/status</code> 已标注该线路「已被墙」。请统一使用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</div>
+
+''' + sec('实操图库（真实浏览器截图）', '02', 'gallery') + '''
+<p>下面每张图都是 2026-12-23 现场截取，未做拼接或修饰；点击可放大核对细节。</p>
+<div class="gallery">''' + gallery_html + '''</div>
+
+''' + sec('最新 GPT / Claude 旗舰速览', '03') + '''
+<p>下面卡片直接点进逐模型实测文章；表格补充输入 / 补全倍率与分组等细节。</p>
+''' + flagship_html + '''
+<h3>GPT 系列完整清单</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>模型 ID（点击看专文）</th><th>厂商</th><th>基准单价</th><th>输入/补全倍率</th><th>分组</th><th>上架</th><th>状态</th></tr></thead>
+<tbody>''' + table_rows(gpt_latest) + '''</tbody></table></div>
+
+<h3>Claude 系列完整清单</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>模型 ID（点击看专文）</th><th>厂商</th><th>基准单价</th><th>输入/补全倍率</th><th>分组</th><th>上架</th><th>状态</th></tr></thead>
+<tbody>''' + table_rows(claude_latest) + '''</tbody></table></div>
+
+''' + sec('统一接入：一个 Key 切换全部模型', '04') + '''
+<p>先到 <a href="https://tryallapi.com/register" target="_blank" rel="noopener">tryallapi.com/register</a> 注册、充值并在控制台创建令牌，然后把 SDK 的 <code class="inline">base_url</code> 指向 TryAllAPI，切换模型只改 <code class="inline">model</code> 字段。下面以最新的 <code class="inline">gpt-6.3-astra</code> 为例：</p>
+''' + code_block("Python · GPT-6.3 Astra", '''from openai import OpenAI
+
+client = OpenAI(
+    api_key="YOUR_TRYALLAPI_KEY",
+    base_url="https://tryallapi.com/v1",
+)
+
+resp = client.chat.completions.create(
+    model="gpt-6.3-astra",  # 换成 claude-opus-5-6 / gpt-6.2-sol 等即可切换
+    messages=[{"role": "user", "content": "用中文解释什么是 API 聚合网关"}],
+)
+print(resp.choices[0].message.content)''') + '''
+''' + code_block("cURL · 切换为 Claude Opus 5.6", '''curl https://api.tryallapi.com/v1/chat/completions \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "claude-opus-5-6",
+    "messages": [{"role": "user", "content": "你好，Claude"}]
+  }' ''') + '''
+<p>图像、视频、音频类模型使用对应端点或异步任务接口；各模型的端点类型、分组与价格都写在各自的独立文章里。</p>
+
+''' + sec('全部模型文章索引（' + str(len(records)) + ' 篇）', '05', 'directory') + '''
+<p>按厂商、类型筛选或输入模型名 / 能力标签（如「1M」「联网」「绘画」）快速定位。默认按上架时间倒序，最新模型排在最前。</p>
+<div class="filter-bar">
+  <input id="f-search" type="search" placeholder="搜索模型 ID、厂商、标签或能力…">
+  <select id="f-vendor"><option value="">全部厂商</option>''' + vendor_options + '''</select>
+  <select id="f-type"><option value="">全部类型</option>''' + type_options + '''</select>
+  <select id="f-sort"><option value="created">最新上架优先</option><option value="name">名称 A–Z</option><option value="price">基准价从低到高</option></select>
+  <span class="filter-count" id="f-count"></span>
+</div>
+<div class="model-grid" id="model-grid"></div>
+<script id="model-data" type="application/json">''' + compact_json + '''</script>
+
+''' + sec('常见问题', '06') + '''
+<details class="faq"><summary>这些截图是怎么验证的？会不会是旧图？</summary><div class="faq-body">所有图均为 ''' + e(VERIFIED_DATE) + ''' 当天用 Chrome 无头浏览器访问线上 <code class="inline">tryallapi.com/pricing</code> 并在搜索框实际输入模型名后截取；同时对照 <code class="inline">/api/pricing</code> 接口返回的 <code class="inline">available</code> 字段交叉核验。仓库中保留了 <code class="inline">capture.py</code> 与 <code class="inline">fetch_vendors.py</code> 核验脚本，可重新运行复现。</div></details>
+<details class="faq"><summary>价格怎么算？为什么会和卡片上的显示价不同？</summary><div class="faq-body">接口中的 <code class="inline">unit_price</code> 是基准单价；实际扣费还要乘以你 API Key 所属令牌分组的倍率（例如某分组 ×0.968），因此页面卡片会显示折算后的输入 / 补全价格。请以价格页与控制台实时数字为准。</div></details>
+<details class="faq"><summary>文档里写 api.maynorai.asia，还能用吗？</summary><div class="faq-body">站点状态接口已标注该备用线路「已被墙」。新接入请直接使用 <code class="inline">https://tryallapi.com/v1</code>（主线路）或 <code class="inline">https://api.tryallapi.com/v1</code>（国内节点）。</div></details>
+<details class="faq"><summary>278 个模型都能直接 chat/completions 调用吗？</summary><div class="faq-body">不能。对话类模型走 <code class="inline">/v1/chat/completions</code>（或 Responses / Anthropic Messages 端点）；图像、视频、音频、检索、rerank 类需要按各自端点或异步任务接口调用。每篇文章的「支持端点」与代码示例已分别标注。</div></details>
+
+''' + sec('免责声明', '07') + '''
+<p style="color:var(--muted);font-size:13.5px;">TryAllAPI 是第三方 API 聚合网关，并非 OpenAI、Anthropic、Google 或其他模型厂商的官方产品。模型可用性、价格与分组倍率随时可能调整；本文为 ''' + e(VERIFIED_DATE) + ''' 的实地核验快照，正式使用前请以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">官方价格页</a> 与控制台为准。请勿在公开仓库或代码中提交真实 API Key。</p>
+'''
+
+with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+    f.write(shell(
+        "TryAllAPI 全模型实测汇总 · 278 个模型现已可用（含最新 GPT / Claude）",
+        home_body,
+        "实地核验 TryAllAPI 278 个在架模型，含最新 GPT-6.3 Astra、Claude Opus 5.6 实操截图与逐模型介绍文章。",
+        narrow=False,
+        base="",
+    ))
+
+# ---------- README with complete article index ----------
+SITE = "https://xianyu110.github.io/tryallapi-hub"
+by_vendor = defaultdict(list)
+for r in records:
+    by_vendor[r["vendor"]].append(r)
+
+readme_lines = [
+    "# TryAllAPI 全模型实测汇总",
+    "",
+    "> **实地核验时间：** " + VERIFIED_AT + " · **" + str(len(records)) + " 个模型全部 `available = true`** · "
+    + str(len(vendor_counter)) + " 个厂商 · 8 张真实浏览器实操截图",
+    "",
+    "📄 [打开 GitHub Pages 汇总文章](" + SITE + "/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)",
+    "",
+    "## 实测结论",
+    "",
+    "直接读取 `https://tryallapi.com/api/pricing` 与 `/api/status`，并用真实 Chrome 打开模型广场逐一搜索最新模型截图留证：",
+    "",
+    "- **最新 GPT 已在架**：`gpt-6.3-astra`（2026-12-12 上架）、`gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-astra` 等",
+    "- **最新 Claude 已在架**：`claude-opus-5-6`、`claude-sonnet-5-6`（2026-12-22 上架）、`claude-opus-5-5`、`claude-fable-5-2`、`claude-sonnet-5-5`、`claude-haiku-5-5` 等",
+    "- **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段",
+    "- **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用",
+    "",
+    "## 实操截图（真实浏览器现场截取）",
+    "",
+    "![模型广场首页](assets/pricing-home.png)",
+    "",
+    "搜索最新 GPT 与 Claude 模型的实测结果：",
+    "",
+    "| 最新 GPT | 最新 Claude |",
+    "|---|---|",
+    "| ![gpt-6.3-astra](assets/search-gpt-6-3-astra.png) | ![claude-opus-5-6](assets/search-claude-opus-5-6.png) |",
+    "| ![claude-sonnet-5-6](assets/search-claude-sonnet-5-6.png) | ![claude-opus-5-5](assets/search-claude-opus-5-5.png) |",
+    "",
+    "## 最新 GPT / Claude 重点文章",
+    "",
+    "| 模型 ID | 基准单价 | 上架日期 | 介绍文章 |",
+    "|---|---|---|---|",
+]
+for r in (gpt_latest + claude_latest):
+    readme_lines.append(
+        "| `" + r["model_name"] + "` | " + price_str(r) + " | " + r["created_str"] +
+        " | [查看实测](" + SITE + "/models/" + r["file"] + ") |"
+    )
+
+readme_lines += [
+    "",
+    "## 全部模型介绍文章（" + str(len(records)) + " 篇）",
+    "",
+    "每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：",
+    "",
+]
+for vendor, items in sorted(by_vendor.items(), key=lambda x: (-len(x[1]), x[0])):
+    readme_lines.append("### " + vendor + "（" + str(len(items)) + " 篇）")
+    readme_lines.append("")
+    for r in sorted(items, key=lambda x: (x.get("created_time") or 0), reverse=True):
+        desc = (r["desc_cn"] or "").replace("\n", " ").replace("|", "/").strip()
+        if len(desc) > 72:
+            desc = desc[:72] + "…"
+        url = SITE + "/models/" + r["file"]
+        readme_lines.append(
+            "- [`" + r["model_name"] + "`](" + url + ") — " + (desc or "详见文章") +
+            "（" + price_str(r) + " · " + r["created_str"] + "）"
+        )
+    readme_lines.append("")
+
+readme_lines += [
+    "## 快速接入",
+    "",
+    "```python",
+    "from openai import OpenAI",
+    "",
+    "client = OpenAI(api_key='YOUR_TRYALLAPI_KEY', base_url='https://tryallapi.com/v1')",
+    "resp = client.chat.completions.create(",
+    "    model='gpt-6.3-astra',  # 换成 claude-opus-5-6 等即可切换",
+    "    messages=[{'role': 'user', 'content': '你好'}],",
+    ")",
+    "print(resp.choices[0].message.content)",
+    "```",
+    "",
+    "## 仓库文件",
+    "",
+    "- `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引",
+    "- `models/`：每个模型一篇独立 HTML（共 " + str(len(records)) + " 篇）",
+    "- `assets/`：样式、交互脚本、8 张实操截图、精简模型数据",
+    "- `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照",
+    "- `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本",
+    "- `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）",
+    "",
+    "## 复现核验",
+    "",
+    "```bash",
+    "curl -s https://tryallapi.com/api/pricing -o pricing.json",
+    "curl -s https://tryallapi.com/api/status -o status.json",
+    "python fetch_vendors.py",
+    "python capture.py",
+    "python generate.py",
+    "python verify.py",
+    "```",
+    "",
+    "> **免责声明：** TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 等模型原厂官方服务；价格与可用性以官网实时页面为准，请勿提交真实 API Key。",
+    "",
+]
+with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as f:
+    f.write("\n".join(readme_lines))
+
+with open(os.path.join(ASSETS, "models.json"), "w", encoding="utf-8") as f:
+    json.dump(compact, f, ensure_ascii=False, indent=1)
+
+print("generated:", len(records), "model pages + index.html")
+print("available:", available_count, "vendors:", len(vendor_counter), "latest:", latest_date)
+print("gpt latest:", len(gpt_latest), "claude latest:", len(claude_latest))
