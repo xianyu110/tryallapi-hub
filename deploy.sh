@@ -26,11 +26,11 @@ git remote add origin "https://xianyu110:${GITHUB_TOKEN}@github.com/${REPO}.git"
 git push -q -u --force origin main
 git remote set-url origin "https://github.com/${REPO}.git"
 
-echo "开启 GitHub Pages..."
-curl -s -X PUT \
+echo "开启 GitHub Pages（如已开启会自动跳过）..."
+curl -s -X POST \
   -H "Authorization: Bearer ${GITHUB_TOKEN}" \
   -H "Accept: application/vnd.github+json" \
   https://api.github.com/repos/${REPO}/pages \
-  -d '{"source":{"branch":"main","path":"/"}}' | python -c "import sys,json; d=json.load(sys.stdin); print('Pages:', d.get('html_url') or d.get('message'))"
+  -d '{"build_type":"workflow"}' | python -c "import sys,json; d=json.load(sys.stdin); print('Pages:', d.get('html_url') or d.get('message'))"
 
 echo "完成：https://xianyu110.github.io/tryallapi-hub/"
