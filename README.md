@@ -415,24 +415,14 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-## 同类仓库雷达（每日自动更新）
-
-`radar/` 下是 AI API 雷达：每天北京时间 08:17 由 `.github/workflows/radar.yml` 自动巡检 GitHub 上「AI API 中转 / 聚合网关 / 比价 / 免费额度 / 真伪检测」类仓库，记录星标、简介、分类与每日增减，并同步生成雷达页面。
-
-- 可视化站点：https://xianyu110.github.io/tryallapi-hub/radar/
-- 配置检索语句与种子仓库：`radar/queries.json`
-- 生成结果：`radar/README.md`、`radar/index.html`、`radar/data/repos.json`、`radar/data/changes.json`、`radar/data/history/`
-
 ## 仓库文件
 
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `models/`：每个模型一篇独立 HTML（共 278 篇）
 - `assets/`：样式、交互脚本、8 张实操截图、精简模型数据
-- `radar/`：AI API 雷达（同领域仓库巡检脚本、配置、数据与可视化页面）
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
 - `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）
-- `.github/workflows/radar.yml`：每日自动巡检同类仓库、提交 `radar/` 变更并部署 Pages
 - `indexnow.py` / `indexnow-meta.json` / `sitemap.xml` / `robots.txt` / `242e1a20cabe6b6682f9661328f8542f.txt`：IndexNow 密钥与提交脚本
 - `.github/workflows/pages.yml`：推送到 `main` 自动部署 Pages，部署成功后自动向 IndexNow 提交变更 URL（`--only-changed`；手动触发时提交全站 280 个 URL）
 
