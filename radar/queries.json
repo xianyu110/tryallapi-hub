@@ -1,0 +1,292 @@
+{
+  "site": {
+    "title": "AI API 雷达",
+    "tagline": "每天自动巡检 GitHub 上「AI API 中转 / 聚合网关 / 比价 / 免费额度 / 真伪检测」类仓库",
+    "repo": "xianyu110/tryallapi-hub",
+    "source_url": "https://github.com/xianyu110/tryallapi-hub/tree/main/radar",
+    "pages_url": "https://xianyu110.github.io/tryallapi-hub/radar/",
+    "hub_url": "https://xianyu110.github.io/tryallapi-hub/",
+    "service_url": "https://tryallapi.com",
+    "api_base": "https://tryallapi.com/v1",
+    "contact_url": "https://github.com/xianyu110/tryallapi-hub/issues/new"
+  },
+  "min_stars": 20,
+  "per_query": 20,
+  "per_category_cap": 30,
+  "max_age_days": 270,
+  "search_delay_seconds": 1.8,
+  "description_max_chars": 240,
+  "exclude_owners": [
+    "xianyu110"
+  ],
+  "categories": [
+    {
+      "key": "relay-nav",
+      "name": "中转站导航 · 评测 · 榜单",
+      "icon": "🧭",
+      "desc": "汇总、评测、排行各家 AI API 中转站与公益站的仓库",
+      "queries": [
+        "AI API 中转 in:name,description stars:>=20",
+        "API中转站 in:name,description stars:>=20",
+        "中转站 评测 in:name,description stars:>=20",
+        "中转站 排行榜 in:name,description",
+        "中转站 导航 in:name,description stars:>=20",
+        "awesome ai api proxy in:name,description",
+        "awesome claude api in:name,description"
+      ],
+      "seeds": [
+        "zzsting88/relayAPI",
+        "mn-api/awesome-ai-proxy",
+        "peter123023/awesome-claude-api",
+        "howardpen9/awesome-ai-api-proxy",
+        "TestingSpecialist999/Global-AI-API-Gateway-Rankings"
+      ],
+      "include_keywords": [
+        "中转",
+        "relay",
+        "公益站",
+        "福利站",
+        "福利导航",
+        "白嫖",
+        "api 导航",
+        "api导航",
+        "api-proxy",
+        "api proxy",
+        "awesome-ai-api",
+        "awesome-ai-proxy",
+        "awesome-claude-api",
+        "比价",
+        "评测",
+        "测评",
+        "排行",
+        "榜单",
+        "省钱",
+        "导航"
+      ],
+      "exclude_keywords": [
+        "nano-banana",
+        "prompts",
+        "skills",
+        "书籍"
+      ]
+    },
+    {
+      "key": "gateway",
+      "name": "自建聚合网关 · 中转软件",
+      "icon": "🛰️",
+      "desc": "可自部署的多模型 OpenAI 兼容网关（one-api / new-api / LiteLLM 等）",
+      "queries": [
+        "topic:one-api",
+        "topic:llm-gateway stars:>=100",
+        "topic:ai-gateway stars:>=100",
+        "LLM API 聚合 in:name,description stars:>=20",
+        "大模型 API 网关 in:name,description",
+        "OpenAI 兼容 中转 in:name,description stars:>=20"
+      ],
+      "seeds": [
+        "BerriAI/litellm",
+        "QuantumNous/new-api",
+        "songquanpeng/one-api",
+        "router-for-me/CLIProxyAPI",
+        "yetone/magpie",
+        "looplj/axonhub",
+        "bestruirui/octopus",
+        "decolua/9router",
+        "cheaper-inference/OmniRoute"
+      ],
+      "include_keywords": [
+        "gateway",
+        "网关",
+        "one-api",
+        "new-api",
+        "聚合",
+        "aggregator",
+        "proxy",
+        "代理",
+        "路由",
+        "router",
+        "分发",
+        "兼容"
+      ],
+      "exclude_keywords": [
+        "vpn",
+        "wireguard",
+        "mock server",
+        "payment",
+        "blockchain"
+      ]
+    },
+    {
+      "key": "account-hub",
+      "name": "额度 / 余额 / 签到管理",
+      "icon": "🔑",
+      "desc": "管理 new-api / sub2api 中转站账号、余额、密钥与自动签到的工具",
+      "queries": [
+        "new-api 余额 in:name,description",
+        "中转站 签到 in:name,description",
+        "one-api hub in:name,description",
+        "new-api 签到 in:name,description,readme"
+      ],
+      "seeds": [
+        "qixing-jk/all-api-hub",
+        "fxaxg/one-api-hub",
+        "NerverDevs/nervecenter"
+      ],
+      "include_keywords": [
+        "new-api",
+        "one-api",
+        "newapi",
+        "sub2api",
+        "中转",
+        "relay",
+        "签到",
+        "check-in",
+        "checkin",
+        "余额",
+        "balance",
+        "账号",
+        "account",
+        "面板",
+        "panel",
+        "key hub",
+        "api hub"
+      ],
+      "exclude_keywords": []
+    },
+    {
+      "key": "pricing",
+      "name": "价格数据 · 比价雷达",
+      "icon": "💰",
+      "desc": "模型单价、渠道报价、倍率与订阅比价的数据仓库或工具",
+      "queries": [
+        "llm pricing in:name,description stars:>=20",
+        "llm prices in:name,description stars:>=20",
+        "模型 比价 in:name,description stars:>=20",
+        "LLM 价格 in:name,description",
+        "token cost in:name,description stars:>=50"
+      ],
+      "seeds": [
+        "pydantic/genai-prices",
+        "AgentOps-AI/tokencost",
+        "simonw/llm-prices",
+        "dimthink/PriceAI",
+        "hanzohanzhe/Grandet",
+        "xuliang2024/lowb",
+        "bytedoger/awesome-OpenPrice"
+      ],
+      "include_keywords": [
+        "llm price",
+        "llm pricing",
+        "model price",
+        "model pricing",
+        "api price",
+        "api pricing",
+        "价格汇总",
+        "模型价格",
+        "模型 价格",
+        "大模型 价格",
+        "大模型价格",
+        "比价",
+        "报价",
+        "单价",
+        "倍率",
+        "token price",
+        "genai-prices",
+        "cheapest",
+        "价格对比",
+        "定价",
+        "token 价格"
+      ],
+      "exclude_keywords": [
+        "trading",
+        "stock",
+        "real estate",
+        "quant",
+        "okx",
+        "benchmark",
+        "e-commerce",
+        "price action",
+        "k8s",
+        "kubernetes",
+        "observability",
+        "statusline"
+      ]
+    },
+    {
+      "key": "free-api",
+      "name": "免费 API · 公益额度",
+      "icon": "🎁",
+      "desc": "永久免费 / 限时免费的 LLM API 清单与公益站导航",
+      "queries": [
+        "awesome free llm api in:name,description",
+        "免费 大模型 API in:name,description stars:>=20",
+        "topic:free-llm-api",
+        "free llm api list in:name,description stars:>=50"
+      ],
+      "seeds": [
+        "mnfst/awesome-free-llm-apis",
+        "open-free-llm-api/awesome-freellm-apis",
+        "for-the-zero/Free-LLM-Collection",
+        "panxunying/ai-coding-welfare",
+        "kirito8/free-newapi"
+      ],
+      "include_keywords": [
+        "free",
+        "免费",
+        "公益",
+        "额度",
+        "白嫖",
+        "福利",
+        "free tier",
+        "trial"
+      ],
+      "exclude_keywords": []
+    },
+    {
+      "key": "relay-check",
+      "name": "中转站检测 · 真伪审计",
+      "icon": "🔍",
+      "desc": "检测中转站模型真伪、注水、长上下文与稳定性，以及红黑榜",
+      "queries": [
+        "中转站 检测 in:name,description",
+        "AI API 检测 in:name,description",
+        "relay audit in:name,description",
+        "model substitution in:name,description"
+      ],
+      "seeds": [
+        "toby-bridges/api-relay-audit",
+        "canarybyte/veridrop",
+        "yoo-code/apibang-llm-check",
+        "bashigestudio/apitest"
+      ],
+      "include_keywords": [
+        "中转",
+        "api-relay",
+        "api relay",
+        "ai api relay",
+        "llm relay",
+        "relay station",
+        "模型检测",
+        "真假",
+        "真伪",
+        "纯度",
+        "降智",
+        "掺水",
+        "注水",
+        "掺假",
+        "fingerprint",
+        "model substitution",
+        "api检测",
+        "api 检测",
+        "中转站"
+      ],
+      "exclude_keywords": [
+        "mssql",
+        "越权",
+        "逆向",
+        "pe-reverse",
+        "面试"
+      ]
+    }
+  ]
+}

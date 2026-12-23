@@ -182,6 +182,7 @@ def shell(title, body, desc, narrow=False, base="../"):
     <a href="''' + base + '''index.html#summary">汇总文章</a>
     <a href="''' + base + '''index.html#gallery">实操图</a>
     <a href="''' + base + '''index.html#directory">全部模型</a>
+    <a href="''' + base + '''radar/index.html">同类仓库雷达</a>
     <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
   </nav>
@@ -408,6 +409,7 @@ home_body = '''
     <div class="hero-actions">
       <a class="btn btn-primary" href="#directory">浏览 278 篇模型文章 →</a>
       <a class="btn btn-secondary" href="#gallery">查看实操截图</a>
+      <a class="btn btn-secondary" href="radar/index.html">GitHub 同类仓库雷达 🛰️</a>
       <a class="btn btn-secondary" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     </div>
     <div class="stats">
@@ -589,14 +591,24 @@ readme_lines += [
     "print(resp.choices[0].message.content)",
     "```",
     "",
+    "## 同类仓库雷达（每日自动更新）",
+    "",
+    "`radar/` 下是 AI API 雷达：每天北京时间 08:17 由 `.github/workflows/radar.yml` 自动巡检 GitHub 上「AI API 中转 / 聚合网关 / 比价 / 免费额度 / 真伪检测」类仓库，记录星标、简介、分类与每日增减，并同步生成雷达页面。",
+    "",
+    "- 可视化站点：https://xianyu110.github.io/tryallapi-hub/radar/",
+    "- 配置检索语句与种子仓库：`radar/queries.json`",
+    "- 生成结果：`radar/README.md`、`radar/index.html`、`radar/data/repos.json`、`radar/data/changes.json`、`radar/data/history/`",
+    "",
     "## 仓库文件",
     "",
     "- `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引",
     "- `models/`：每个模型一篇独立 HTML（共 " + str(len(records)) + " 篇）",
     "- `assets/`：样式、交互脚本、8 张实操截图、精简模型数据",
+    "- `radar/`：AI API 雷达（同领域仓库巡检脚本、配置、数据与可视化页面）",
     "- `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照",
     "- `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本",
     "- `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）",
+    "- `.github/workflows/radar.yml`：每日自动巡检同类仓库、提交 `radar/` 变更并部署 Pages",
     "",
     "## 复现核验",
     "",

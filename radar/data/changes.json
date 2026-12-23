@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-23",
+  "previous_date": null,
+  "initial": true,
+  "totals": {
+    "repos": 118,
+    "stars": 866889,
+    "gained": 0,
+    "by_category": {
+      "relay-nav": {
+        "count": 27,
+        "stars": 37327
+      },
+      "gateway": {
+        "count": 30,
+        "stars": 731962
+      },
+      "account-hub": {
+        "count": 15,
+        "stars": 6594
+      },
+      "pricing": {
+        "count": 12,
+        "stars": 7742
+      },
+      "free-api": {
+        "count": 28,
+        "stars": 82107
+      },
+      "relay-check": {
+        "count": 6,
+        "stars": 1157
+      }
+    }
+  },
+  "previous_totals": null,
+  "new": [],
+  "removed": [],
+  "star_gains": []
+}
