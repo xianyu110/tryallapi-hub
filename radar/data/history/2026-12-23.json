@@ -1,45 +1,45 @@
 {
  "date": "2026-12-23",
  "totals": {
-  "repos": 118,
-  "stars": 866889,
-  "gained": 0,
+  "repos": 123,
+  "stars": 866238,
+  "gained": 10,
   "by_category": {
    "relay-nav": {
-    "count": 27,
-    "stars": 37327
+    "count": 30,
+    "stars": 37499
    },
    "gateway": {
     "count": 30,
-    "stars": 731962
+    "stars": 731966
    },
    "account-hub": {
     "count": 15,
     "stars": 6594
    },
    "pricing": {
-    "count": 12,
-    "stars": 7742
+    "count": 13,
+    "stars": 6703
    },
    "free-api": {
     "count": 28,
-    "stars": 82107
+    "stars": 82110
    },
    "relay-check": {
-    "count": 6,
-    "stars": 1157
+    "count": 7,
+    "stars": 1366
    }
   }
  },
  "repos": {
-  "dimthink/PriceAI": 8388,
-  "zzsting88/relayAPI": 6055,
+  "dimthink/PriceAI": 8389,
+  "zzsting88/relayAPI": 6056,
   "qixing-jk/all-api-hub": 5419,
   "modelflare-ai/AnyModelBot": 5404,
   "panxunying/ai-coding-welfare": 1685,
   "bytedoger/awesome-OpenPrice": 1353,
   "NerverDevs/nervecenter": 1227,
-  "xuliang2024/lowb": 1067,
+  "xuliang2024/lowb": 1068,
   "mn-api/awesome-ai-proxy": 1021,
   "canarybyte/veridrop": 848,
   "liuda30201/AI-Coding": 634,
@@ -59,8 +59,11 @@
   "Claws-ZH/awesome-ai-api": 109,
   "1sh1ro/ai-api-zhongzhuan": 92,
   "yoo-code/apibang-llm-check": 87,
-  "Ebony-Vinyl/dsh-our-free-model": 101184,
-  "cheaper-inference/OmniRoute": 95831,
+  "zhibeigg/ai-api-relay-guide": 71,
+  "yangqi1309134997-coder/free-model-links": 55,
+  "Chenking-maker/api-rank": 43,
+  "Ebony-Vinyl/dsh-our-free-model": 101187,
+  "cheaper-inference/OmniRoute": 95832,
   "BerriAI/litellm": 65593,
   "router-for-me/CLIProxyAPI": 61185,
   "QuantumNous/new-api": 54079,
@@ -68,18 +71,18 @@
   "Kong/kong": 44533,
   "langfuse/langfuse": 38978,
   "songquanpeng/one-api": 37608,
-  "decolua/9router": 33636,
-  "lidge-jun/opencodex": 19189,
+  "decolua/9router": 33635,
+  "lidge-jun/opencodex": 19190,
   "apache/apisix": 17471,
   "casdoor/casdoor": 15158,
-  "Portkey-AI/gateway": 13553,
-  "TykTechnologies/tyk": 10914,
-  "maximhq/bifrost": 10630,
+  "Portkey-AI/gateway": 13552,
+  "TykTechnologies/tyk": 10915,
+  "maximhq/bifrost": 10629,
   "higress-group/higress": 10032,
   "mnfst/llm-gateway": 7720,
   "tbphp/gpt-load": 7273,
   "katanemo/plano": 7157,
-  "agentgateway/agentgateway": 7008,
+  "agentgateway/agentgateway": 7009,
   "looplj/axonhub": 5568,
   "Continuum-AI-Corp/OrcaRouter-Lite": 4542,
   "bestruirui/octopus": 2766,
@@ -107,7 +110,6 @@
   "hanzohanzhe/Grandet": 2090,
   "AgentOps-AI/tokencost": 2010,
   "wmpeng/codingplan": 1432,
-  "komako-workshop/digital-oracle": 1092,
   "pydantic/genai-prices": 442,
   "simonw/llm-prices": 202,
   "azle5biyd9td956/pixverse6-pixverse-v6-api": 93,
@@ -116,14 +118,16 @@
   "d2td7nw6r/llm-api-gateway-ja": 84,
   "syaoranwe/LLM-Price": 72,
   "bnlbnf/relaywatch": 49,
+  "flanker/llmprice.cn": 33,
+  "CookSleep/LLM_API_Price_Comparator_Web": 20,
   "chatanywhere/GPT_API_free": 48182,
-  "mnfst/awesome-free-llm-apis": 15724,
+  "mnfst/awesome-free-llm-apis": 15725,
   "open-free-llm-api/awesome-freellm-apis": 6975,
   "RitOnchain/awesome-free-ai-apis": 3366,
   "nejib1/Free-LLM": 1433,
   "ShaikhWarsi/free-ai-tools": 1155,
   "for-the-zero/Free-LLM-Collection": 763,
-  "KhairallahA/awesome-free-ai": 546,
+  "KhairallahA/awesome-free-ai": 547,
   "dongbeixiaohuo/writing-agent": 481,
   "mvalentsev/awesome-free-ai-coding": 349,
   "ClawLabsAI/free-ai-models": 330,
@@ -135,7 +139,7 @@
   "woniu9524/ParallelChat": 198,
   "0xzr/freellmpool": 175,
   "Ndarrr07/pro-llm-api-hub": 163,
-  "yawumi/free-gpt-api": 161,
+  "yawumi/free-gpt-api": 162,
   "hope0719/token-fbi": 145,
   "CYBIRD-D/FREE-LLM-API-Provider": 136,
   "helloyangy/chatgpt2api-Tutorial": 111,
@@ -145,6 +149,7 @@
   "CharlesPikachu/FreeGPTHub": 77,
   "yanstd888/awesome-free-ai": 75,
   "toby-bridges/api-relay-audit": 943,
+  "fanbidog/okkmax-web": 209,
   "7836246/claude-detector": 60,
   "ToseaAI/llm-fingerprint-detector": 59,
   "KaGty1/AITTAK": 53,

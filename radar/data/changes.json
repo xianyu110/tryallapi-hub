@@ -1,40 +1,203 @@
 {
   "date": "2026-12-23",
   "previous_date": null,
-  "initial": true,
+  "initial": false,
   "totals": {
-    "repos": 118,
-    "stars": 866889,
-    "gained": 0,
+    "repos": 123,
+    "stars": 866238,
+    "gained": 10,
     "by_category": {
       "relay-nav": {
-        "count": 27,
-        "stars": 37327
+        "count": 30,
+        "stars": 37499
       },
       "gateway": {
         "count": 30,
-        "stars": 731962
+        "stars": 731966
       },
       "account-hub": {
         "count": 15,
         "stars": 6594
       },
       "pricing": {
-        "count": 12,
-        "stars": 7742
+        "count": 13,
+        "stars": 6703
       },
       "free-api": {
         "count": 28,
-        "stars": 82107
+        "stars": 82110
       },
       "relay-check": {
-        "count": 6,
-        "stars": 1157
+        "count": 7,
+        "stars": 1366
       }
     }
   },
   "previous_totals": null,
-  "new": [],
-  "removed": [],
-  "star_gains": []
+  "new": [
+    {
+      "full_name": "fanbidog/okkmax-web",
+      "url": "https://github.com/fanbidog/okkmax-web",
+      "category": "relay-check",
+      "stars": 209,
+      "description": "OkkMax：独立第三方 AI API 中转站测评与排行榜，Claude、GPT、Gemini 纯度检测、降智识别、可用性监测、真实口碑，支持 MCP 与 Skills 接入"
+    },
+    {
+      "full_name": "zhibeigg/ai-api-relay-guide",
+      "url": "https://github.com/zhibeigg/ai-api-relay-guide",
+      "category": "relay-nav",
+      "stars": 71,
+      "description": "AI 中转站推荐与 PokeAPI 评测：GPT 0.03×、Claude 0.2×"
+    },
+    {
+      "full_name": "yangqi1309134997-coder/free-model-links",
+      "url": "https://github.com/yangqi1309134997-coder/free-model-links",
+      "category": "relay-nav",
+      "stars": 55,
+      "description": "免费大模型api中转站网址导航源码，搭建一个大模型api中转站网址导航，导航到所有可以白嫖的导航"
+    },
+    {
+      "full_name": "Chenking-maker/api-rank",
+      "url": "https://github.com/Chenking-maker/api-rank",
+      "category": "relay-nav",
+      "stars": 43,
+      "description": "AI API排行榜 - 实时160+中转站 最高性价比中转站 Claude/GPT6.3/Gemini/DeepSeek API中转站 | AI API Transit Station Ranking AI中转 · API 中转 · GPT 中转 · 大模型API排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转 · AI中转站 · AI中转站攻略 · 满血AI中转站…"
+    },
+    {
+      "full_name": "flanker/llmprice.cn",
+      "url": "https://github.com/flanker/llmprice.cn",
+      "category": "pricing",
+      "stars": 33,
+      "description": "LLM price comparison 大模型价格对比"
+    },
+    {
+      "full_name": "CookSleep/LLM_API_Price_Comparator_Web",
+      "url": "https://github.com/CookSleep/LLM_API_Price_Comparator_Web",
+      "category": "pricing",
+      "stars": 20,
+      "description": "LLM API Price Comparator Web 是一个在线工具，帮助用户便捷地比较不同LLM API服务商在指定输入输出下调用同一种模型的价格。 它会自动获取美元/人民币汇率，允许用户输入服务商的余额、调用定价信息，并计算、比较相对于输入输出Token的成本。 该项目是原Windows桌面应用的网页版本，代码主要由Claude 3.5 Sonnet和GPT-4o编写，我提供了非常多的样式、功能设计提议和反馈。"
+    }
+  ],
+  "removed": [
+    {
+      "full_name": "komako-workshop/digital-oracle",
+      "url": "https://github.com/komako-workshop/digital-oracle",
+      "category": "pricing",
+      "stars": 1092
+    }
+  ],
+  "star_gains": [
+    {
+      "full_name": "Ebony-Vinyl/dsh-our-free-model",
+      "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+      "category": "gateway",
+      "from": 101184,
+      "to": 101187,
+      "delta": 3
+    },
+    {
+      "full_name": "KhairallahA/awesome-free-ai",
+      "url": "https://github.com/KhairallahA/awesome-free-ai",
+      "category": "free-api",
+      "from": 546,
+      "to": 547,
+      "delta": 1
+    },
+    {
+      "full_name": "TykTechnologies/tyk",
+      "url": "https://github.com/TykTechnologies/tyk",
+      "category": "gateway",
+      "from": 10914,
+      "to": 10915,
+      "delta": 1
+    },
+    {
+      "full_name": "agentgateway/agentgateway",
+      "url": "https://github.com/agentgateway/agentgateway",
+      "category": "gateway",
+      "from": 7008,
+      "to": 7009,
+      "delta": 1
+    },
+    {
+      "full_name": "cheaper-inference/OmniRoute",
+      "url": "https://github.com/cheaper-inference/OmniRoute",
+      "category": "gateway",
+      "from": 95831,
+      "to": 95832,
+      "delta": 1
+    },
+    {
+      "full_name": "dimthink/PriceAI",
+      "url": "https://github.com/dimthink/PriceAI",
+      "category": "relay-nav",
+      "from": 8388,
+      "to": 8389,
+      "delta": 1
+    },
+    {
+      "full_name": "lidge-jun/opencodex",
+      "url": "https://github.com/lidge-jun/opencodex",
+      "category": "gateway",
+      "from": 19189,
+      "to": 19190,
+      "delta": 1
+    },
+    {
+      "full_name": "mnfst/awesome-free-llm-apis",
+      "url": "https://github.com/mnfst/awesome-free-llm-apis",
+      "category": "free-api",
+      "from": 15724,
+      "to": 15725,
+      "delta": 1
+    },
+    {
+      "full_name": "xuliang2024/lowb",
+      "url": "https://github.com/xuliang2024/lowb",
+      "category": "relay-nav",
+      "from": 1067,
+      "to": 1068,
+      "delta": 1
+    },
+    {
+      "full_name": "yawumi/free-gpt-api",
+      "url": "https://github.com/yawumi/free-gpt-api",
+      "category": "free-api",
+      "from": 161,
+      "to": 162,
+      "delta": 1
+    },
+    {
+      "full_name": "zzsting88/relayAPI",
+      "url": "https://github.com/zzsting88/relayAPI",
+      "category": "relay-nav",
+      "from": 6055,
+      "to": 6056,
+      "delta": 1
+    },
+    {
+      "full_name": "Portkey-AI/gateway",
+      "url": "https://github.com/Portkey-AI/gateway",
+      "category": "gateway",
+      "from": 13553,
+      "to": 13552,
+      "delta": -1
+    },
+    {
+      "full_name": "decolua/9router",
+      "url": "https://github.com/decolua/9router",
+      "category": "gateway",
+      "from": 33636,
+      "to": 33635,
+      "delta": -1
+    },
+    {
+      "full_name": "maximhq/bifrost",
+      "url": "https://github.com/maximhq/bifrost",
+      "category": "gateway",
+      "from": 10630,
+      "to": 10629,
+      "delta": -1
+    }
+  ]
 }

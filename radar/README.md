@@ -7,7 +7,7 @@
 <sub>TryAllAPI 实测汇总站内子页面 · 每日自动同步到 `xianyu110/tryallapi-hub`</sub>
 
 [![Daily Radar](https://img.shields.io/github/actions/workflow/status/xianyu110/tryallapi-hub/radar.yml?label=daily&style=flat-square)](https://github.com/xianyu110/tryallapi-hub/actions/workflows/radar.yml)
-![repos](https://img.shields.io/badge/repos-118-5eead4?style=flat-square) ![stars](https://img.shields.io/badge/stars-866889-818cf8?style=flat-square) ![updated](https://img.shields.io/badge/updated-2026-12-23-93a0c2?style=flat-square)
+![repos](https://img.shields.io/badge/repos-123-5eead4?style=flat-square) ![stars](https://img.shields.io/badge/stars-866238-818cf8?style=flat-square) ![updated](https://img.shields.io/badge/updated-2026-12-23-93a0c2?style=flat-square)
 
 **[🌐 打开可视化雷达站点](https://xianyu110.github.io/tryallapi-hub/radar/)** · **[📚 TryAllAPI 278 模型实测汇总](https://xianyu110.github.io/tryallapi-hub/)** · **[🔑 TryAllAPI](https://tryallapi.com)**
 
@@ -20,25 +20,57 @@
 
 | 指标 | 数值 |
 | --- | --- |
-| 收录仓库 | **118** |
-| 总星标 | **866,889** |
+| 收录仓库 | **123** |
+| 总星标 | **866,238** |
 | 关注分类 | 6 类 |
-| 今日新增 | 0 个 |
-| 今日移除 | 0 个 |
-| 星标变化仓库 | 0 个 |
+| 今日新增 | 6 个 |
+| 今日移除 | 1 个 |
+| 星标变化仓库 | 14 个 |
 
-> 🚀 **首日基线**：本次首次采集共收录 118 个仓库，明日 08:17（北京时间）起将输出每日新增、移除与星标变化。
+### 🆕 今日新增
+
+| 仓库 | 分类 | ★ | 简介 |
+| --- | --- | ---: | --- |
+| [fanbidog/okkmax-web](https://github.com/fanbidog/okkmax-web) | 🔍 中转站检测 · 真伪审计 | 209 | OkkMax：独立第三方 AI API 中转站测评与排行榜，Claude、GPT、Gemini 纯度检测、降智识别、可用性监测、真实口碑，… |
+| [zhibeigg/ai-api-relay-guide](https://github.com/zhibeigg/ai-api-relay-guide) | 🧭 中转站导航 · 评测 · 榜单 | 71 | AI 中转站推荐与 PokeAPI 评测：GPT 0.03×、Claude 0.2× |
+| [yangqi1309134997-coder/free-model-links](https://github.com/yangqi1309134997-coder/free-model-links) | 🧭 中转站导航 · 评测 · 榜单 | 55 | 免费大模型api中转站网址导航源码，搭建一个大模型api中转站网址导航，导航到所有可以白嫖的导航 |
+| [Chenking-maker/api-rank](https://github.com/Chenking-maker/api-rank) | 🧭 中转站导航 · 评测 · 榜单 | 43 | AI API排行榜 - 实时160+中转站 最高性价比中转站 Claude/GPT6.3/Gemini/DeepSeek API中转站 \|… |
+| [flanker/llmprice.cn](https://github.com/flanker/llmprice.cn) | 💰 价格数据 · 比价雷达 | 33 | LLM price comparison 大模型价格对比 |
+| [CookSleep/LLM_API_Price_Comparator_Web](https://github.com/CookSleep/LLM_API_Price_Comparator_Web) | 💰 价格数据 · 比价雷达 | 20 | LLM API Price Comparator Web 是一个在线工具，帮助用户便捷地比较不同LLM API服务商在指定输入输出下调用同… |
+
+### 📈 星标增长 Top 10
+
+| # | 仓库 | 分类 | 变化 | 当前 ★ |
+| ---: | --- | --- | ---: | ---: |
+| 1 | [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 🛰️ 自建聚合网关 · 中转软件 | +3 | 101,187 |
+| 2 | [KhairallahA/awesome-free-ai](https://github.com/KhairallahA/awesome-free-ai) | 🎁 免费 API · 公益额度 | +1 | 547 |
+| 3 | [TykTechnologies/tyk](https://github.com/TykTechnologies/tyk) | 🛰️ 自建聚合网关 · 中转软件 | +1 | 10,915 |
+| 4 | [agentgateway/agentgateway](https://github.com/agentgateway/agentgateway) | 🛰️ 自建聚合网关 · 中转软件 | +1 | 7,009 |
+| 5 | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 🛰️ 自建聚合网关 · 中转软件 | +1 | 95,832 |
+| 6 | [dimthink/PriceAI](https://github.com/dimthink/PriceAI) | 🧭 中转站导航 · 评测 · 榜单 | +1 | 8,389 |
+| 7 | [lidge-jun/opencodex](https://github.com/lidge-jun/opencodex) | 🛰️ 自建聚合网关 · 中转软件 | +1 | 19,190 |
+| 8 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 🎁 免费 API · 公益额度 | +1 | 15,725 |
+| 9 | [xuliang2024/lowb](https://github.com/xuliang2024/lowb) | 🧭 中转站导航 · 评测 · 榜单 | +1 | 1,068 |
+| 10 | [yawumi/free-gpt-api](https://github.com/yawumi/free-gpt-api) | 🎁 免费 API · 公益额度 | +1 | 162 |
+
+### 📉 星标减少
+
+| 仓库 | 变化 | 当前 ★ |
+| --- | ---: | ---: |
+| [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | -1 | 13,552 |
+| [decolua/9router](https://github.com/decolua/9router) | -1 | 33,635 |
+| [maximhq/bifrost](https://github.com/maximhq/bifrost) | -1 | 10,629 |
 
 ## 🗂️ 分类榜单
 
 | 分类 | 仓库数 | 总星标 |
 | --- | ---: | ---: |
-| 🧭 [中转站导航 · 评测 · 榜单](#relay-nav) | 27 | 37,327 |
-| 🛰️ [自建聚合网关 · 中转软件](#gateway) | 30 | 731,962 |
+| 🧭 [中转站导航 · 评测 · 榜单](#relay-nav) | 30 | 37,499 |
+| 🛰️ [自建聚合网关 · 中转软件](#gateway) | 30 | 731,966 |
 | 🔑 [额度 / 余额 / 签到管理](#account-hub) | 15 | 6,594 |
-| 💰 [价格数据 · 比价雷达](#pricing) | 12 | 7,742 |
-| 🎁 [免费 API · 公益额度](#free-api) | 28 | 82,107 |
-| 🔍 [中转站检测 · 真伪审计](#relay-check) | 6 | 1,157 |
+| 💰 [价格数据 · 比价雷达](#pricing) | 13 | 6,703 |
+| 🎁 [免费 API · 公益额度](#free-api) | 28 | 82,110 |
+| 🔍 [中转站检测 · 真伪审计](#relay-check) | 7 | 1,366 |
 
 <a id="relay-nav"></a>
 
@@ -48,14 +80,14 @@
 
 | # | 仓库 | ★ | 今日 Δ | 简介 | 最近推送 |
 | ---: | --- | ---: | ---: | --- | --- |
-| 1 | [dimthink/PriceAI](https://github.com/dimthink/PriceAI) | 8,388 | — | AI 订阅卡网与中转 API 比价雷达：聚合多渠道报价、库存与倍率。主站 priceai.cc（需海外网络），备用直连 p… | 2026-12-21 |
-| 2 | [zzsting88/relayAPI](https://github.com/zzsting88/relayAPI) | 6,055 | — | AI API中转站推荐与评测 | 2026-12-23 |
+| 1 | [dimthink/PriceAI](https://github.com/dimthink/PriceAI) | 8,389 | +1 | AI 订阅卡网与中转 API 比价雷达：聚合多渠道报价、库存与倍率。主站 priceai.cc（需海外网络），备用直连 p… | 2026-12-21 |
+| 2 | [zzsting88/relayAPI](https://github.com/zzsting88/relayAPI) | 6,056 | +1 | AI API中转站推荐与评测 | 2026-12-23 |
 | 3 | [qixing-jk/all-api-hub](https://github.com/qixing-jk/all-api-hub) | 5,419 | — | All-in-one New-API/Sub2API account hub: balance/usage dashboa… | 2026-12-23 |
 | 4 | [modelflare-ai/AnyModelBot](https://github.com/modelflare-ai/AnyModelBot) | 5,404 | — | 🤖 Desktop AI agent • Alternative to Grok Bot, OpenAI dots & C… | 2026-12-20 |
 | 5 | [panxunying/ai-coding-welfare](https://github.com/panxunying/ai-coding-welfare) | 1,685 | — | AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免… | 2026-12-23 |
 | 6 | [bytedoger/awesome-OpenPrice](https://github.com/bytedoger/awesome-OpenPrice) | 1,353 | — | 全网 AI 订阅渠道比价与 API 中转站实测推荐｜对比 Gemini (学生认证/Pro/Ultra/反重力)、Chat… | 2026-12-23 |
 | 7 | [NerverDevs/nervecenter](https://github.com/NerverDevs/nervecenter) | 1,227 | — | new-api / sub2api 中转站账号管理中心：余额、API Key、用量、倍率、模型比价 \| https://n… | 2026-12-10 |
-| 8 | [xuliang2024/lowb](https://github.com/xuliang2024/lowb) | 1,067 | — | AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,50… | 2026-12-23 |
+| 8 | [xuliang2024/lowb](https://github.com/xuliang2024/lowb) | 1,068 | +1 | AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,50… | 2026-12-23 |
 | 9 | [mn-api/awesome-ai-proxy](https://github.com/mn-api/awesome-ai-proxy) | 1,021 | — | 列出了市面上主流的api中转站，及其简单介绍 | 2026-12-08 |
 | 10 | [canarybyte/veridrop](https://github.com/canarybyte/veridrop) | 848 | — | 在线检测：veridrop.app｜AI API 中转站检测工具：Claude 中转站检测、OpenAI 中转站检测、Ge… | 2026-12-17 |
 | 11 | [liuda30201/AI-Coding](https://github.com/liuda30201/AI-Coding) | 634 | — | AI 编程福利导航：汇总 Claude Code、Codex、Cursor 中转站与公益站，整理免费额度、注册福利、签到活… | 2026-12-23 |
@@ -64,7 +96,7 @@
 | 14 | [kirito8/free-newapi](https://github.com/kirito8/free-newapi) | 489 | — | 免费 API 中转站导航 \| 免费/公益大模型 API 中转站与额度清单 | 2026-12-23 |
 | 15 | [cutetailbud/FastAIToken](https://github.com/cutetailbud/FastAIToken) | 395 | — | AI模型 API中转站推荐 | 2026-12-09 |
 
-还有 12 个同分类仓库，见 [雷达站点](https://xianyu110.github.io/tryallapi-hub/radar/) 完整列表。
+还有 15 个同分类仓库，见 [雷达站点](https://xianyu110.github.io/tryallapi-hub/radar/) 完整列表。
 
 <a id="gateway"></a>
 
@@ -74,8 +106,8 @@
 
 | # | 仓库 | ★ | 今日 Δ | 简介 | 最近推送 |
 | ---: | --- | ---: | ---: | --- | --- |
-| 1 | [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 101,184 | — | 无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，… | 2026-12-23 |
-| 2 | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 95,831 | — | ~11.8B free tokens a month. 541 providers, 78 with free acces… | 2026-12-23 |
+| 1 | [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 101,187 | +3 | 无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，… | 2026-12-23 |
+| 2 | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 95,832 | +1 | ~11.8B free tokens a month. 541 providers, 78 with free acces… | 2026-12-23 |
 | 3 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | 65,593 | — | The fastest, litest AI Gateway. Rust core with Python SDK. Ca… | 2026-12-23 |
 | 4 | [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) | 61,185 | — | Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build, Mus… | 2026-12-23 |
 | 5 | [QuantumNous/new-api](https://github.com/QuantumNous/new-api) | 54,079 | — | Open-source AI gateway. Self-hosted LLM gateway with OpenAI-,… | 2026-12-23 |
@@ -83,12 +115,12 @@
 | 7 | [Kong/kong](https://github.com/Kong/kong) | 44,533 | — | 🦍 The API and AI Gateway | 2026-12-23 |
 | 8 | [langfuse/langfuse](https://github.com/langfuse/langfuse) | 38,978 | — | 🪢 Open source AI engineering platform: AI Gateway, agent obse… | 2026-12-23 |
 | 9 | [songquanpeng/one-api](https://github.com/songquanpeng/one-api) | 37,608 | — | LLM API 管理 & 分发系统，支持 OpenAI、Azure、Anthropic Claude、Google Gem… | 2026-01-09 |
-| 10 | [decolua/9router](https://github.com/decolua/9router) | 33,636 | — | Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor,… | 2026-12-22 |
-| 11 | [lidge-jun/opencodex](https://github.com/lidge-jun/opencodex) | 19,189 | — | Universal provider proxy for OpenAI Codex & Claude Code — use… | 2026-12-23 |
+| 10 | [decolua/9router](https://github.com/decolua/9router) | 33,635 | -1 | Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor,… | 2026-12-22 |
+| 11 | [lidge-jun/opencodex](https://github.com/lidge-jun/opencodex) | 19,190 | +1 | Universal provider proxy for OpenAI Codex & Claude Code — use… | 2026-12-23 |
 | 12 | [apache/apisix](https://github.com/apache/apisix) | 17,471 | — | The Cloud-Native API Gateway and AI Gateway | 2026-12-23 |
 | 13 | [casdoor/casdoor](https://github.com/casdoor/casdoor) | 15,158 | — | An open-source Agent-first Identity and Access Management (IA… | 2026-12-22 |
-| 14 | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | 13,553 | — | A blazing fast AI Gateway with integrated guardrails. Route t… | 2026-11-20 |
-| 15 | [TykTechnologies/tyk](https://github.com/TykTechnologies/tyk) | 10,914 | — | Open Source API and AI Gateway supporting REST, GraphQL, TCP,… | 2026-12-23 |
+| 14 | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | 13,552 | -1 | A blazing fast AI Gateway with integrated guardrails. Route t… | 2026-11-20 |
+| 15 | [TykTechnologies/tyk](https://github.com/TykTechnologies/tyk) | 10,915 | +1 | Open Source API and AI Gateway supporting REST, GraphQL, TCP,… | 2026-12-23 |
 
 还有 15 个同分类仓库，见 [雷达站点](https://xianyu110.github.io/tryallapi-hub/radar/) 完整列表。
 
@@ -127,15 +159,16 @@
 | 1 | [hanzohanzhe/Grandet](https://github.com/hanzohanzhe/Grandet) | 2,090 | — | Find the cheapest API for any model and connect it from your… | 2026-11-07 |
 | 2 | [AgentOps-AI/tokencost](https://github.com/AgentOps-AI/tokencost) | 2,010 | — | Easy token price estimates for 400+ LLMs. TokenOps. | 2025-09-05 |
 | 3 | [wmpeng/codingplan](https://github.com/wmpeng/codingplan) | 1,432 | — | 国内主流 AI 平台的 Coding Plan对比：Claude Code、Codex、Cursor、Antigravit… | 2026-12-22 |
-| 4 | [komako-workshop/digital-oracle](https://github.com/komako-workshop/digital-oracle) | 1,092 | — | Don't read news. Read market prices. Open-source macro & real… | 2026-12-23 |
-| 5 | [pydantic/genai-prices](https://github.com/pydantic/genai-prices) | 442 | — | Calculate prices for calling LLM inference APIs. | 2026-12-23 |
-| 6 | [simonw/llm-prices](https://github.com/simonw/llm-prices) | 202 | — | Prices of various LLMs | 2026-12-21 |
-| 7 | [azle5biyd9td956/pixverse6-pixverse-v6-api](https://github.com/azle5biyd9td956/pixverse6-pixverse-v6-api) | 93 | — | AI API gateway pricing: image2.5 $0.0085/image, Seedance 2.0… | 2026-09-24 |
-| 8 | [pbxzhaqjodow7hc/ai-api-gateway-fr](https://github.com/pbxzhaqjodow7hc/ai-api-gateway-fr) | 91 | — | Passerelle/relais API — guide en français · AI API gateway pr… | 2026-09-24 |
-| 9 | [pbd91ed197/ai-api-proxy](https://github.com/pbd91ed197/ai-api-proxy) | 85 | — | AI API gateway pricing: image2.5 $0.0085/image, Seedance 2.0… | 2026-09-24 |
-| 10 | [d2td7nw6r/llm-api-gateway-ja](https://github.com/d2td7nw6r/llm-api-gateway-ja) | 84 | — | AI API 中継・ゲートウェイ 日本語ガイド · AI API gateway pricing: image2.5 $0… | 2026-09-24 |
-| 11 | [syaoranwe/LLM-Price](https://github.com/syaoranwe/LLM-Price) | 72 | — | 大语言模型服务价格汇总 | 2026-03-31 |
-| 12 | [bnlbnf/relaywatch](https://github.com/bnlbnf/relaywatch) | 49 | — | NewAPI/Sub2API 中转站采集与 AI 模型比价平台，支持全网站点发现、模型价格监控、公告流、官方 API 状态… | 2026-08-10 |
+| 4 | [pydantic/genai-prices](https://github.com/pydantic/genai-prices) | 442 | — | Calculate prices for calling LLM inference APIs. | 2026-12-23 |
+| 5 | [simonw/llm-prices](https://github.com/simonw/llm-prices) | 202 | — | Prices of various LLMs | 2026-12-21 |
+| 6 | [azle5biyd9td956/pixverse6-pixverse-v6-api](https://github.com/azle5biyd9td956/pixverse6-pixverse-v6-api) | 93 | — | AI API gateway pricing: image2.5 $0.0085/image, Seedance 2.0… | 2026-09-24 |
+| 7 | [pbxzhaqjodow7hc/ai-api-gateway-fr](https://github.com/pbxzhaqjodow7hc/ai-api-gateway-fr) | 91 | — | Passerelle/relais API — guide en français · AI API gateway pr… | 2026-09-24 |
+| 8 | [pbd91ed197/ai-api-proxy](https://github.com/pbd91ed197/ai-api-proxy) | 85 | — | AI API gateway pricing: image2.5 $0.0085/image, Seedance 2.0… | 2026-09-24 |
+| 9 | [d2td7nw6r/llm-api-gateway-ja](https://github.com/d2td7nw6r/llm-api-gateway-ja) | 84 | — | AI API 中継・ゲートウェイ 日本語ガイド · AI API gateway pricing: image2.5 $0… | 2026-09-24 |
+| 10 | [syaoranwe/LLM-Price](https://github.com/syaoranwe/LLM-Price) | 72 | — | 大语言模型服务价格汇总 | 2026-03-31 |
+| 11 | [bnlbnf/relaywatch](https://github.com/bnlbnf/relaywatch) | 49 | — | NewAPI/Sub2API 中转站采集与 AI 模型比价平台，支持全网站点发现、模型价格监控、公告流、官方 API 状态… | 2026-08-10 |
+| 12 | [flanker/llmprice.cn](https://github.com/flanker/llmprice.cn) | 33 | — | LLM price comparison 大模型价格对比 | 2026-08-28 |
+| 13 | [CookSleep/LLM_API_Price_Comparator_Web](https://github.com/CookSleep/LLM_API_Price_Comparator_Web) | 20 | — | LLM API Price Comparator Web 是一个在线工具，帮助用户便捷地比较不同LLM API服务商在指定… | 2026-12-23 |
 
 <a id="free-api"></a>
 
@@ -146,18 +179,18 @@
 | # | 仓库 | ★ | 今日 Δ | 简介 | 最近推送 |
 | ---: | --- | ---: | ---: | --- | --- |
 | 1 | [chatanywhere/GPT_API_free](https://github.com/chatanywhere/GPT_API_free) | 48,182 | — | 免费大模型API，支持免费调用GPT、DeepSeek等主流模型，免费额度10000点，每日刷新！另付费价格最低官方1-2… | 2026-10-30 |
-| 2 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 15,724 | — | List of Permanent Free LLM APIs (API Keys) | 2026-12-23 |
+| 2 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 15,725 | +1 | List of Permanent Free LLM APIs (API Keys) | 2026-12-23 |
 | 3 | [open-free-llm-api/awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis) | 6,975 | — | 134+ free LLM APIs & AI API keys from 40+ providers. Google G… | 2026-12-23 |
 | 4 | [RitOnchain/awesome-free-ai-apis](https://github.com/RitOnchain/awesome-free-ai-apis) | 3,366 | — | Curated factory of every free AI API : 89 verified providers,… | 2026-12-10 |
 | 5 | [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | 1,433 | — | 83 free LLM API providers & 490+ free models — free AI API ke… | 2026-12-23 |
 | 6 | [ShaikhWarsi/free-ai-tools](https://github.com/ShaikhWarsi/free-ai-tools) | 1,155 | — | Curated list of free and low cost AI tools, LLM APIs, IDEs, a… | 2026-10-11 |
 | 7 | [for-the-zero/Free-LLM-Collection](https://github.com/for-the-zero/Free-LLM-Collection) | 763 | — | 免费大模型API合集 / Free LLM api Collection | 2026-12-23 |
-| 8 | [KhairallahA/awesome-free-ai](https://github.com/KhairallahA/awesome-free-ai) | 546 | — | Curated factory of every free AI service: 142 verified free s… | 2026-12-16 |
+| 8 | [KhairallahA/awesome-free-ai](https://github.com/KhairallahA/awesome-free-ai) | 547 | +1 | Curated factory of every free AI service: 142 verified free s… | 2026-12-16 |
 | 9 | [dongbeixiaohuo/writing-agent](https://github.com/dongbeixiaohuo/writing-agent) | 481 | — | 🚀 Writing Agent｜给每一个写作者的私人 AI 编辑部。你负责想法和判断，AI 团队陪你把文章写好。从选题、调… | 2026-12-22 |
 | 10 | [mvalentsev/awesome-free-ai-coding](https://github.com/mvalentsev/awesome-free-ai-coding) | 349 | — | 📡 Legal free LLM APIs & coding agents — self-updating, probe-… | 2026-12-23 |
 | 11 | [ClawLabsAI/free-ai-models](https://github.com/ClawLabsAI/free-ai-models) | 330 | — | Daily-updated list of free AI models (free LLM APIs), ranked… | 2026-12-23 |
 | 12 | [guihuashaoxiang/FreeLLM-API-KeyHub](https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub) | 313 | — | 🇨🇳 持续更新的国内免费大语言模型（LLM）API 资源与接入指南汇总（涵盖阿里百炼、智谱等平台）。助力开发者低成本调用… | 2026-12-23 |
-| 13 | [amardeeplakshkar/awesome-free-llm-apis](https://github.com/amardeeplakshkar/awesome-free-llm-apis) | 254 | — | Best free LLM APIs: 54 permanently free providers with rate l… | 2026-12-23 |
+| 13 | [amardeeplakshkar/awesome-free-llm-apis](https://github.com/amardeeplakshkar/awesome-free-llm-apis) | 254 | — | Best free LLM APIs: 55 permanently free providers with rate l… | 2026-12-23 |
 | 14 | [peter123023/awesome-free-llm-api](https://github.com/peter123023/awesome-free-llm-api) | 247 | — | 免费大模型 API 导航 · 只收录能通过 API Key 和 endpoint 调用的永久免费 / 限时免费接口｜A c… | 2026-12-10 |
 | 15 | [arch3rPro/1Panel-Appstore](https://github.com/arch3rPro/1Panel-Appstore) | 242 | — | 1Panel-第三方应用商店(运维监控、免费大模型API、Nas工具、容器管理) | 2026-12-22 |
 
@@ -172,11 +205,12 @@
 | # | 仓库 | ★ | 今日 Δ | 简介 | 最近推送 |
 | ---: | --- | ---: | ---: | --- | --- |
 | 1 | [toby-bridges/api-relay-audit](https://github.com/toby-bridges/api-relay-audit) | 943 | — | Local security audit for AI API relays and LLM proxies: detec… | 2026-12-18 |
-| 2 | [7836246/claude-detector](https://github.com/7836246/claude-detector) | 60 | — | 中转站掺假检测与黑盒模式精准甄别 | 2026-04-16 |
-| 3 | [ToseaAI/llm-fingerprint-detector](https://github.com/ToseaAI/llm-fingerprint-detector) | 59 | — | Verify which LLM an OpenAI-compatible API really serves — sin… | 2026-07-21 |
-| 4 | [KaGty1/AITTAK](https://github.com/KaGty1/AITTAK) | 53 | — | AITTAK 是一个特制的红队AI中转站平台，部署在客户端与 AI API 上游之间，用于记录请求行为、通过监控用户Pro… | 2026-09-19 |
-| 5 | [darkdarkcocoa/codex-routing-detector](https://github.com/darkdarkcocoa/codex-routing-detector) | 28 | — | Find out which model actually answers your Codex requests (de… | 2026-12-21 |
-| 6 | [bashigestudio/apitest](https://github.com/bashigestudio/apitest) | 14 | — | 30秒一键检测！大模型API中转站真假/注水/掺水/以次充好检测工具网站 \| 巴士哥严选稳定靠谱的Claude、OpenA… | 2026-12-20 |
+| 2 | [fanbidog/okkmax-web](https://github.com/fanbidog/okkmax-web) | 209 | — | OkkMax：独立第三方 AI API 中转站测评与排行榜，Claude、GPT、Gemini 纯度检测、降智识别、可用性… | 2026-11-23 |
+| 3 | [7836246/claude-detector](https://github.com/7836246/claude-detector) | 60 | — | 中转站掺假检测与黑盒模式精准甄别 | 2026-04-16 |
+| 4 | [ToseaAI/llm-fingerprint-detector](https://github.com/ToseaAI/llm-fingerprint-detector) | 59 | — | Verify which LLM an OpenAI-compatible API really serves — sin… | 2026-07-21 |
+| 5 | [KaGty1/AITTAK](https://github.com/KaGty1/AITTAK) | 53 | — | AITTAK 是一个特制的红队AI中转站平台，部署在客户端与 AI API 上游之间，用于记录请求行为、通过监控用户Pro… | 2026-09-19 |
+| 6 | [darkdarkcocoa/codex-routing-detector](https://github.com/darkdarkcocoa/codex-routing-detector) | 28 | — | Find out which model actually answers your Codex requests (de… | 2026-12-21 |
+| 7 | [bashigestudio/apitest](https://github.com/bashigestudio/apitest) | 14 | — | 30秒一键检测！大模型API中转站真假/注水/掺水/以次充好检测工具网站 \| 巴士哥严选稳定靠谱的Claude、OpenA… | 2026-12-20 |
 
 ## 🧭 数据与文件
 

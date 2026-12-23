@@ -1,33 +1,33 @@
 {
   "date": "2026-12-23",
   "totals": {
-    "repos": 118,
-    "stars": 866889,
-    "gained": 0,
+    "repos": 123,
+    "stars": 866238,
+    "gained": 10,
     "by_category": {
       "relay-nav": {
-        "count": 27,
-        "stars": 37327
+        "count": 30,
+        "stars": 37499
       },
       "gateway": {
         "count": 30,
-        "stars": 731962
+        "stars": 731966
       },
       "account-hub": {
         "count": 15,
         "stars": 6594
       },
       "pricing": {
-        "count": 12,
-        "stars": 7742
+        "count": 13,
+        "stars": 6703
       },
       "free-api": {
         "count": 28,
-        "stars": 82107
+        "stars": 82110
       },
       "relay-check": {
-        "count": 6,
-        "stars": 1157
+        "count": 7,
+        "stars": 1366
       }
     }
   },
@@ -36,7 +36,7 @@
       "full_name": "dimthink/PriceAI",
       "url": "https://github.com/dimthink/PriceAI",
       "description": "AI 订阅卡网与中转 API 比价雷达：聚合多渠道报价、库存与倍率。主站 priceai.cc（需海外网络），备用直连 priceai.dev。",
-      "stars": 8388,
+      "stars": 8389,
       "forks": 326,
       "open_issues": 17,
       "language": "TypeScript",
@@ -63,7 +63,7 @@
       "star_history": [
         [
           "2026-12-23",
-          8388
+          8389
         ]
       ]
     },
@@ -71,7 +71,7 @@
       "full_name": "zzsting88/relayAPI",
       "url": "https://github.com/zzsting88/relayAPI",
       "description": "AI API中转站推荐与评测",
-      "stars": 6055,
+      "stars": 6056,
       "forks": 187,
       "open_issues": 55,
       "language": "TypeScript",
@@ -89,7 +89,7 @@
       "star_history": [
         [
           "2026-12-23",
-          6055
+          6056
         ]
       ]
     },
@@ -99,7 +99,7 @@
       "description": "All-in-one New-API/Sub2API account hub: balance/usage dashboard, auto check-in, one-click keys, price comparison, health checks, plus advanced channel management | 一站式 New-API/Sub2API 等中转站账号管理：余额/用量看板、自动签到、密钥一键使用、价格对比、可用性测试，另提供高级渠道管理",
       "stars": 5419,
       "forks": 376,
-      "open_issues": 93,
+      "open_issues": 94,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -169,7 +169,7 @@
       "description": "AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 | Free Claude Code & Codex API credits directory",
       "stars": 1685,
       "forks": 105,
-      "open_issues": 101,
+      "open_issues": 100,
       "language": "JavaScript",
       "license": "MIT",
       "topics": [
@@ -272,7 +272,7 @@
       "full_name": "xuliang2024/lowb",
       "url": "https://github.com/xuliang2024/lowb",
       "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
-      "stars": 1067,
+      "stars": 1068,
       "forks": 121,
       "open_issues": 3,
       "language": "TypeScript",
@@ -299,7 +299,7 @@
       "star_history": [
         [
           "2026-12-23",
-          1067
+          1068
         ]
       ]
     },
@@ -904,10 +904,102 @@
       ]
     },
     {
+      "full_name": "zhibeigg/ai-api-relay-guide",
+      "url": "https://github.com/zhibeigg/ai-api-relay-guide",
+      "description": "AI 中转站推荐与 PokeAPI 评测：GPT 0.03×、Claude 0.2×",
+      "stars": 71,
+      "forks": 0,
+      "open_issues": 1,
+      "language": "CSS",
+      "license": "MIT",
+      "topics": [
+        "ai-api",
+        "api-relay",
+        "github-pages",
+        "pokeapi"
+      ],
+      "created_at": "2026-07-15",
+      "pushed_at": "2026-07-26",
+      "archived": false,
+      "fork": false,
+      "homepage": "https://zhibeigg.github.io/ai-api-relay-guide/",
+      "category": "relay-nav",
+      "pinned": false,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "star_history": [
+        [
+          "2026-12-23",
+          71
+        ]
+      ]
+    },
+    {
+      "full_name": "yangqi1309134997-coder/free-model-links",
+      "url": "https://github.com/yangqi1309134997-coder/free-model-links",
+      "description": "免费大模型api中转站网址导航源码，搭建一个大模型api中转站网址导航，导航到所有可以白嫖的导航",
+      "stars": 55,
+      "forks": 11,
+      "open_issues": 1,
+      "language": "Go",
+      "license": "MIT",
+      "topics": [],
+      "created_at": "2026-05-19",
+      "pushed_at": "2026-10-17",
+      "archived": false,
+      "fork": false,
+      "homepage": "",
+      "category": "relay-nav",
+      "pinned": false,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "star_history": [
+        [
+          "2026-12-23",
+          55
+        ]
+      ]
+    },
+    {
+      "full_name": "Chenking-maker/api-rank",
+      "url": "https://github.com/Chenking-maker/api-rank",
+      "description": "AI API排行榜 - 实时160+中转站 最高性价比中转站 Claude/GPT6.3/Gemini/DeepSeek API中转站 | AI API Transit Station Ranking AI中转 · API 中转 · GPT 中转 · 大模型API排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转 · AI中转站 · AI中转站攻略 · 满血AI中转站…",
+      "stars": 43,
+      "forks": 41,
+      "open_issues": 0,
+      "language": "HTML",
+      "license": "",
+      "topics": [
+        "ai-api",
+        "ai-developer-tools",
+        "ai-tools",
+        "api-aggregator",
+        "api-gateway",
+        "api-price-comparison",
+        "api-proxy",
+        "api-ranking"
+      ],
+      "created_at": "2026-05-14",
+      "pushed_at": "2026-12-23",
+      "archived": false,
+      "fork": false,
+      "homepage": "https://api-rank-lake.vercel.app",
+      "category": "relay-nav",
+      "pinned": false,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "star_history": [
+        [
+          "2026-12-23",
+          43
+        ]
+      ]
+    },
+    {
       "full_name": "Ebony-Vinyl/dsh-our-free-model",
       "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
       "description": "无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Anthropic / 接口，多账号路由、签到、余额与请求报表统一管理，长期记忆，智能决策模型选择，支持一键在你的设备上选择并部署开源本地对话/TTS/生图/视频模型，多种主流推理引擎自由选择",
-      "stars": 101184,
+      "stars": 101187,
       "forks": 2962,
       "open_issues": 91,
       "language": "JavaScript",
@@ -934,7 +1026,7 @@
       "star_history": [
         [
           "2026-12-23",
-          101184
+          101187
         ]
       ]
     },
@@ -942,9 +1034,9 @@
       "full_name": "cheaper-inference/OmniRoute",
       "url": "https://github.com/cheaper-inference/OmniRoute",
       "description": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude…",
-      "stars": 95831,
+      "stars": 95832,
       "forks": 15331,
-      "open_issues": 702,
+      "open_issues": 703,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -969,7 +1061,7 @@
       "star_history": [
         [
           "2026-12-23",
-          95831
+          95832
         ]
       ]
     },
@@ -979,7 +1071,7 @@
       "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
       "stars": 65593,
       "forks": 14332,
-      "open_issues": 6388,
+      "open_issues": 6389,
       "language": "Python",
       "license": "NOASSERTION",
       "topics": [
@@ -1049,7 +1141,7 @@
       "description": "Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.",
       "stars": 54079,
       "forks": 13261,
-      "open_issues": 1317,
+      "open_issues": 1318,
       "language": "Go",
       "license": "AGPL-3.0",
       "topics": [
@@ -1083,7 +1175,7 @@
       "url": "https://github.com/yetone/magpie",
       "description": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
       "stars": 51567,
-      "forks": 4908,
+      "forks": 4910,
       "open_issues": 7592,
       "language": "Go",
       "license": "MIT",
@@ -1222,7 +1314,7 @@
       "full_name": "decolua/9router",
       "url": "https://github.com/decolua/9router",
       "description": "Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor, Cline, Copilot, Antigravity to FREE Claude/GPT/Gemini via 40+ providers. Auto-fallback, RTK -40% tokens, never hit limits.",
-      "stars": 33636,
+      "stars": 33635,
       "forks": 6557,
       "open_issues": 3121,
       "language": "JavaScript",
@@ -1249,7 +1341,7 @@
       "star_history": [
         [
           "2026-12-23",
-          33636
+          33635
         ]
       ]
     },
@@ -1257,9 +1349,9 @@
       "full_name": "lidge-jun/opencodex",
       "url": "https://github.com/lidge-jun/opencodex",
       "description": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
-      "stars": 19189,
-      "forks": 1580,
-      "open_issues": 116,
+      "stars": 19190,
+      "forks": 1581,
+      "open_issues": 119,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -1284,7 +1376,7 @@
       "star_history": [
         [
           "2026-12-23",
-          19189
+          19190
         ]
       ]
     },
@@ -1362,7 +1454,7 @@
       "full_name": "Portkey-AI/gateway",
       "url": "https://github.com/Portkey-AI/gateway",
       "description": "A blazing fast AI Gateway with integrated guardrails. Route to 1,600+ LLMs, 50+ AI Guardrails with 1 fast & friendly API.",
-      "stars": 13553,
+      "stars": 13552,
       "forks": 1448,
       "open_issues": 403,
       "language": "TypeScript",
@@ -1389,7 +1481,7 @@
       "star_history": [
         [
           "2026-12-23",
-          13553
+          13552
         ]
       ]
     },
@@ -1397,7 +1489,7 @@
       "full_name": "TykTechnologies/tyk",
       "url": "https://github.com/TykTechnologies/tyk",
       "description": "Open Source API and AI Gateway supporting REST, GraphQL, TCP, gRPC and MCP (Model Context Protocol)",
-      "stars": 10914,
+      "stars": 10915,
       "forks": 1175,
       "open_issues": 522,
       "language": "Go",
@@ -1424,7 +1516,7 @@
       "star_history": [
         [
           "2026-12-23",
-          10914
+          10915
         ]
       ]
     },
@@ -1432,7 +1524,7 @@
       "full_name": "maximhq/bifrost",
       "url": "https://github.com/maximhq/bifrost",
       "description": "Open-source, high-performance AI gateway that works as your LLM gateway, MCP gateway and agent gateway. One OpenAI-compatible API for 10,000+ models, with failover, load balancing, semantic caching, virtual keys, budgets and MCP Code Mode.…",
-      "stars": 10630,
+      "stars": 10629,
       "forks": 1812,
       "open_issues": 1885,
       "language": "Go",
@@ -1459,7 +1551,7 @@
       "star_history": [
         [
           "2026-12-23",
-          10630
+          10629
         ]
       ]
     },
@@ -1604,7 +1696,7 @@
       "full_name": "agentgateway/agentgateway",
       "url": "https://github.com/agentgateway/agentgateway",
       "description": "Next Generation Agentic Proxy for AI Agents and MCP servers",
-      "stars": 7008,
+      "stars": 7009,
       "forks": 1245,
       "open_issues": 486,
       "language": "Rust",
@@ -1631,7 +1723,7 @@
       "star_history": [
         [
           "2026-12-23",
-          7008
+          7009
         ]
       ]
     },
@@ -1851,7 +1943,7 @@
       "description": "AI gateway / proxy for your agents. Written in Go. Unified OpenAI-, Gemni-, and Anthropic-compatible API for OpenAI, Anthropic, Gemini, SpaceXSI, Ollama, vLLM and more. A LiteLLM alternative with observability, guardrails, streaming, intel…",
       "stars": 1491,
       "forks": 173,
-      "open_issues": 217,
+      "open_issues": 215,
       "language": "Go",
       "license": "MIT",
       "topics": [
@@ -2546,47 +2638,12 @@
       ]
     },
     {
-      "full_name": "komako-workshop/digital-oracle",
-      "url": "https://github.com/komako-workshop/digital-oracle",
-      "description": "Don't read news. Read market prices. Open-source macro & real-world price atlas + zero-dep MCP server for AI agents — 34 keyless live feeds (Polymarket, Kalshi, FRED, CFTC, GPU & LLM prices, Shanghai gold premium, shipping & more).",
-      "stars": 1092,
-      "forks": 208,
-      "open_issues": 0,
-      "language": "Python",
-      "license": "MIT",
-      "topics": [
-        "agent-skills",
-        "ai-agent",
-        "claude-code",
-        "codex",
-        "cursor",
-        "finance",
-        "financial-data",
-        "gemini-cli"
-      ],
-      "created_at": "2026-03-11",
-      "pushed_at": "2026-12-23",
-      "archived": false,
-      "fork": false,
-      "homepage": "https://oracle.komako.me",
-      "category": "pricing",
-      "pinned": false,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "star_history": [
-        [
-          "2026-12-23",
-          1092
-        ]
-      ]
-    },
-    {
       "full_name": "pydantic/genai-prices",
       "url": "https://github.com/pydantic/genai-prices",
       "description": "Calculate prices for calling LLM inference APIs.",
       "stars": 442,
-      "forks": 178,
-      "open_issues": 118,
+      "forks": 179,
+      "open_issues": 119,
       "language": "Python",
       "license": "MIT",
       "topics": [],
@@ -2834,6 +2891,71 @@
       ]
     },
     {
+      "full_name": "flanker/llmprice.cn",
+      "url": "https://github.com/flanker/llmprice.cn",
+      "description": "LLM price comparison 大模型价格对比",
+      "stars": 33,
+      "forks": 3,
+      "open_issues": 4,
+      "language": "HTML",
+      "license": "",
+      "topics": [
+        "llm",
+        "openai",
+        "price-tracker"
+      ],
+      "created_at": "2024-05-25",
+      "pushed_at": "2026-08-28",
+      "archived": false,
+      "fork": false,
+      "homepage": "https://llmprice.cn/",
+      "category": "pricing",
+      "pinned": false,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "star_history": [
+        [
+          "2026-12-23",
+          33
+        ]
+      ]
+    },
+    {
+      "full_name": "CookSleep/LLM_API_Price_Comparator_Web",
+      "url": "https://github.com/CookSleep/LLM_API_Price_Comparator_Web",
+      "description": "LLM API Price Comparator Web 是一个在线工具，帮助用户便捷地比较不同LLM API服务商在指定输入输出下调用同一种模型的价格。 它会自动获取美元/人民币汇率，允许用户输入服务商的余额、调用定价信息，并计算、比较相对于输入输出Token的成本。 该项目是原Windows桌面应用的网页版本，代码主要由Claude 3.5 Sonnet和GPT-4o编写，我提供了非常多的样式、功能设计提议和反馈。",
+      "stars": 20,
+      "forks": 3,
+      "open_issues": 1,
+      "language": "JavaScript",
+      "license": "GPL-3.0",
+      "topics": [
+        "api",
+        "cost",
+        "exchange-rates",
+        "llm",
+        "online",
+        "price-comparison",
+        "token",
+        "tools"
+      ],
+      "created_at": "2024-07-24",
+      "pushed_at": "2026-12-23",
+      "archived": false,
+      "fork": false,
+      "homepage": "https://cooksleep.github.io/LLM_API_Price_Comparator_Web/",
+      "category": "pricing",
+      "pinned": false,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "star_history": [
+        [
+          "2026-12-23",
+          20
+        ]
+      ]
+    },
+    {
       "full_name": "chatanywhere/GPT_API_free",
       "url": "https://github.com/chatanywhere/GPT_API_free",
       "description": "免费大模型API，支持免费调用GPT、DeepSeek等主流模型，免费额度10000点，每日刷新！另付费价格最低官方1-2折！",
@@ -2872,7 +2994,7 @@
       "full_name": "mnfst/awesome-free-llm-apis",
       "url": "https://github.com/mnfst/awesome-free-llm-apis",
       "description": "List of Permanent Free LLM APIs (API Keys)",
-      "stars": 15724,
+      "stars": 15725,
       "forks": 2017,
       "open_issues": 4,
       "language": "JavaScript",
@@ -2899,7 +3021,7 @@
       "star_history": [
         [
           "2026-12-23",
-          15724
+          15725
         ]
       ]
     },
@@ -3076,7 +3198,7 @@
       "full_name": "KhairallahA/awesome-free-ai",
       "url": "https://github.com/KhairallahA/awesome-free-ai",
       "description": "Curated factory of every free AI service: 142 verified free services, 94 free LLM APIs & 110 model endpoints that cost $0",
-      "stars": 546,
+      "stars": 547,
       "forks": 66,
       "open_issues": 6,
       "language": "Python",
@@ -3094,7 +3216,7 @@
       "star_history": [
         [
           "2026-12-23",
-          546
+          547
         ]
       ]
     },
@@ -3238,7 +3360,7 @@
     {
       "full_name": "amardeeplakshkar/awesome-free-llm-apis",
       "url": "https://github.com/amardeeplakshkar/awesome-free-llm-apis",
-      "description": "Best free LLM APIs: 54 permanently free providers with rate limits, OpenAI compatibility, SDKs, speed tiers and free model lists. No trial credits and no credit card required.",
+      "description": "Best free LLM APIs: 55 permanently free providers with rate limits, OpenAI compatibility, SDKs, speed tiers and free model lists. No trial credits and no credit card required.",
       "stars": 254,
       "forks": 67,
       "open_issues": 3,
@@ -3474,7 +3596,7 @@
       "full_name": "yawumi/free-gpt-api",
       "url": "https://github.com/yawumi/free-gpt-api",
       "description": "免费大模型API，支持免费调用GPT模型，可接入N8n、NextChat、ChatBox、LobeChat、Cherry Studio等应用工具！付费API价格仅为官方1-3折！",
-      "stars": 161,
+      "stars": 162,
       "forks": 5,
       "open_issues": 2,
       "language": null,
@@ -3501,7 +3623,7 @@
       "star_history": [
         [
           "2026-12-23",
-          161
+          162
         ]
       ]
     },
@@ -3808,6 +3930,41 @@
         [
           "2026-12-23",
           943
+        ]
+      ]
+    },
+    {
+      "full_name": "fanbidog/okkmax-web",
+      "url": "https://github.com/fanbidog/okkmax-web",
+      "description": "OkkMax：独立第三方 AI API 中转站测评与排行榜，Claude、GPT、Gemini 纯度检测、降智识别、可用性监测、真实口碑，支持 MCP 与 Skills 接入",
+      "stars": 209,
+      "forks": 14,
+      "open_issues": 5,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "topics": [
+        "ai-api",
+        "api-relay",
+        "claude",
+        "claude-code",
+        "codex",
+        "gemini",
+        "llm",
+        "llms-txt"
+      ],
+      "created_at": "2026-07-03",
+      "pushed_at": "2026-11-23",
+      "archived": false,
+      "fork": false,
+      "homepage": "https://www.okkmax.com",
+      "category": "relay-check",
+      "pinned": false,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "star_history": [
+        [
+          "2026-12-23",
+          209
         ]
       ]
     },
