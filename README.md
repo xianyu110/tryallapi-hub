@@ -423,6 +423,8 @@ print(resp.choices[0].message.content)
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
 - `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）
+- `indexnow.py` / `indexnow-meta.json` / `sitemap.xml` / `robots.txt` / `242e1a20cabe6b6682f9661328f8542f.txt`：IndexNow 密钥与提交脚本
+- `.github/workflows/pages.yml`：推送到 `main` 自动部署 Pages，部署成功后自动向 IndexNow 提交变更 URL（`--only-changed`；手动触发时提交全站 280 个 URL）
 
 ## 复现核验
 
@@ -433,6 +435,7 @@ python fetch_vendors.py
 python capture.py
 python generate.py
 python verify.py
+python indexnow.py --dry-run   # 试运行 IndexNow 提交，去掉 --dry-run 即真实提交
 ```
 
 > **免责声明：** TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 等模型原厂官方服务；价格与可用性以官网实时页面为准，请勿提交真实 API Key。
