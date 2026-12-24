@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-24 10:39 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-24 10:46 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
