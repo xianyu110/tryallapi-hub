@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-24 12:32 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-24 18:32 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🧭 [方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html) ｜ 🤖 [llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-24 18:32 | — | — | `deepseek-v4.1-flash-1214`、`doubao-seedance-2-6-261215`、`gemini-3-flash-preview`、`gemini-3.8-flash`、`gemini-4-hydrogen`、`gemini-helium`、`gemini-nano-banana-2.1`、`gpt-4.1` 等 20 项 |
 | 2026-12-24 10:28 | `kling-video-v4.5-preview`、`pixverse-video-v7` | `gpt-4.1-2025-04-14` | — |
 
 ## 实操截图（真实浏览器现场截取）
