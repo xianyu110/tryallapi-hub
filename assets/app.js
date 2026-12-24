@@ -80,7 +80,8 @@
       if (v && m.vendor !== v) return false;
       if (t && m.type !== t) return false;
       if (q) {
-        var hay = (m.name + " " + m.vendor + " " + m.desc + " " + m.tags + " " + m.type).toLowerCase();
+        var hay = (m.name + " " + m.vendor + " " + m.desc + " " + m.tags + " " + m.type +
+          (m.dom ? " 国产 官方折 官方折扣 便宜 实惠 稳定" : " 国外 免翻墙 免魔法 国内直连")).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -99,9 +100,11 @@
     }
     grid.innerHTML = list.map(function (m) {
       var priceStr = m.price ? "$" + m.price + " / " + m.unit : "按量计费";
+      var regionBadge = '<span class="badge ' + (m.dom ? 'gold' : 'blue') + '">' +
+        esc(m.badge || (m.dom ? '官方价约 1.5 折' : '免魔法 · 免翻墙')) + '</span>';
       return '<a class="mcard' + (m.hot ? " hot" : "") + '" href="models/' + encodeURIComponent(m.file) + '">' +
         '<div class="top"><span class="name">' + esc(m.name) + '</span>' +
-        (m.hot ? '<span class="badge blue">重点</span>' : '') + '</div>' +
+        '<span class="mbadges">' + (m.hot ? '<span class="badge purple">重点</span>' : '') + regionBadge + '</span></div>' +
         '<div class="vendor">' + esc(m.vendor) + ' · ' + esc(m.type) + '</div>' +
         '<div class="desc">' + esc(m.desc || "详见模型介绍文章") + '</div>' +
         '<div class="meta"><span>' + esc(priceStr) + '</span><span>' + esc(m.groups) + ' 个分组</span>' +

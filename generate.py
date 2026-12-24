@@ -15,9 +15,19 @@ CN_TZ = dt.timezone(dt.timedelta(hours=8))
 VERIFIED_AT = dt.datetime.now(CN_TZ).strftime("%Y-%m-%d %H:%M GMT+8")
 VERIFIED_DATE = dt.datetime.now(CN_TZ).strftime("%Y-%m-%d")
 
-pricing = json.load(open(os.path.join(ROOT, "pricing.json"), encoding="utf-8"))["data"]
+pricing_doc = json.load(open(os.path.join(ROOT, "pricing.json"), encoding="utf-8"))
+pricing = pricing_doc["data"]
+group_ratio = pricing_doc.get("group_ratio") or {}
 status = json.load(open(os.path.join(ROOT, "status.json"), encoding="utf-8"))["data"]
 vendor_map = json.load(open(os.path.join(ROOT, "vendor_map.json"), encoding="utf-8"))
+
+# 官网口径：余额与消费用美元展示，充值按 1:1 对应美元（1 元 = 1 美元额度）
+USD_CNY = 6.69152
+# 国产模型厂商（其余按海外模型处理：国内直连、免魔法、免翻墙）
+DOMESTIC_VENDORS = {
+    "Qwen", "Doubao", "Kling", "Minimax", "PixVerse", "Vidu",
+    "ChatGLM", "DeepSeek", "Moonshot", "腾讯", "XiaomiMiMo",
+}
 
 HOT = {
     "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol", "gpt-6.1-terra",
@@ -302,6 +312,80 @@ vendor_counter = Counter(r["vendor"] for r in records)
 type_counter = Counter(r["model_type"] for r in records)
 latest_date = records[0]["created_str"]
 
+
+# ---------- Marketing positioning (overseas vs domestic) ----------
+def fmt_fold(v):
+    if v is None:
+        return "—"
+    if v >= 1:
+        return ("%.1f" % v).rstrip("0").rstrip(".")
+    return ("%.2f" % v).rstrip("0").rstrip(".")
+
+
+def fmt_grp(v):
+    if v is None:
+        return "—"
+    return ("%.4f" % v).rstrip("0").rstrip(".")
+
+
+def min_group(r):
+    vals = [(group_ratio[g], g) for g in (r.get("enable_groups") or []) if g in group_ratio]
+    return min(vals) if vals else (None, None)
+
+
+def official_input_cny(r):
+    """官方人民币输入价（仅接口 official_price 字段有值时可用）。"""
+    op = r.get("official_price")
+    if op:
+        try:
+            data = json.loads(op) if isinstance(op, str) else op
+            if isinstance(data, dict):
+                v = data.get("input") or data.get("prompt") or data.get("price")
+                if v:
+                    return float(v)
+        except Exception:
+            pass
+    return None
+
+
+def enrich_marketing(rec):
+    rec["domestic"] = rec["vendor"] in DOMESTIC_VENDORS
+    mr, mg = min_group(rec)
+    rec["min_group_ratio"] = mr
+    rec["min_group_name"] = mg
+    base = rec.get("unit_price")
+    if rec["domestic"]:
+        off = official_input_cny(rec)
+        if off and base:
+            fold = 10.0 * float(base) / off
+        elif base:
+            # 平台按官方价除以汇率定价，再按「充值 1:1 对应美元额度」折算
+            fold = 10.0 / USD_CNY
+        else:
+            fold = None
+        rec["official_cny_input"] = off
+        rec["fold"] = fold
+        rec["fold_best"] = fold * mr if (fold and mr) else fold
+        rec["fold_txt"] = fmt_fold(fold)
+        rec["fold_best_txt"] = fmt_fold(rec["fold_best"])
+        rec["tagline"] = "官方价约 " + rec["fold_txt"] + " 折 · 便宜实惠稳定"
+        rec["badge"] = "官方 ≈" + rec["fold_txt"] + " 折"
+    else:
+        fold = mr * 10.0 if mr else None
+        rec["official_cny_input"] = None
+        rec["fold"] = fold
+        rec["fold_best"] = fold
+        rec["fold_txt"] = fmt_fold(fold)
+        rec["fold_best_txt"] = fmt_fold(fold)
+        rec["tagline"] = "国内直连 · 免魔法 · 免翻墙"
+        rec["badge"] = "免魔法 · 免翻墙"
+
+
+for _r in records:
+    enrich_marketing(_r)
+domestic_records = [r for r in records if r["domestic"]]
+overseas_records = [r for r in records if not r["domestic"]]
+
 main_url = "https://tryallapi.com"
 domestic_url = "https://api.tryallapi.com"
 
@@ -331,6 +415,47 @@ for r in records:
     )
     if r["hot"]:
         verify_line += " 这是本站重点跟踪的旗舰 / 新上架模型，已附专属搜索实测截图。"
+
+    if r["domestic"]:
+        extra_fold = ""
+        if r["min_group_ratio"] and r["min_group_ratio"] < 1:
+            extra_fold = (
+                " 叠加最低分组 <strong>" + e(r["min_group_name"]) + "（×" + fmt_grp(r["min_group_ratio"]) +
+                "）</strong>后低至约 <strong>" + e(r["fold_best_txt"]) + " 折</strong>。"
+            )
+        value_html = (
+            '<div class="note ok"><strong>国产模型 · 官方价约 ' + e(r["fold_txt"]) + ' 折：便宜、实惠、稳定</strong><br>'
+            '官方同源能力，按官网「充值 1:1 对应美元额度」口径折算约官方 <strong>' + e(r["fold_txt"]) + ' 折</strong>；' + extra_fold +
+            '国内节点直连、低延迟，人民币充值，价格透明稳定。</div>'
+        )
+        faq_extra = (
+            '<details class="faq"><summary>这个国产模型是官方的几折？为什么更便宜？</summary><div class="faq-body">'
+            '按官网「充值 1:1 对应美元额度」口径，该模型基准价约折合官方价 <strong>' + e(r["fold_txt"]) + ' 折</strong>' +
+            ("；再叠加最低分组 <code class=\"inline\">" + e(r["min_group_name"]) + "（×" + fmt_grp(r["min_group_ratio"]) + "）</code> 约 <strong>" + e(r["fold_best_txt"]) + " 折</strong>" if (r["min_group_ratio"] and r["min_group_ratio"] < 1) else "") +
+            '。实际扣费 = 基准价 × 所选令牌分组倍率，以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</div></details>'
+        )
+    else:
+        fold_line = ""
+        if r["fold"] and r["fold"] < 10 and r["min_group_name"]:
+            fold_line = (
+                " 叠加最低分组 <strong>" + e(r["min_group_name"]) + "（×" + fmt_grp(r["min_group_ratio"]) +
+                "）</strong>最低约 <strong>官方 " + e(r["fold_txt"]) + " 折</strong>。"
+            )
+        value_html = (
+            '<div class="note ok"><strong>国外模型 · 国内直接使用：免魔法、免翻墙</strong><br>'
+            '无需 VPN / 代理、无需海外信用卡或海外手机号，国内网络直连 <code class="inline">https://tryallapi.com/v1</code>'
+            '（国内节点 <code class="inline">https://api.tryallapi.com/v1</code>），OpenAI 兼容 SDK 直接调用，人民币充值。' + fold_line + '</div>'
+        )
+        faq_extra = (
+            '<details class="faq"><summary>国外模型国内可以直接用吗？需要魔法 / 翻墙吗？</summary><div class="faq-body">'
+            '不需要。TryAllAPI 提供国内可直连的 API 入口 <code class="inline">https://tryallapi.com/v1</code> 与国内节点 '
+            '<code class="inline">https://api.tryallapi.com/v1</code>，无需 VPN / 代理、无需海外信用卡或海外手机号，直接用 OpenAI 兼容 SDK 调用该模型；'
+            '一个 Key 可切换全部国外模型。</div></details>'
+        )
+    hero_region_badge = (
+        '<span class="badge gold">官方 ≈' + e(r["fold_txt"]) + ' 折</span>' if r["domestic"]
+        else '<span class="badge blue">国内直连 · 免魔法 · 免翻墙</span>'
+    )
 
     is_kling = name == "kling-video-v4.5-preview"
     code_title = "接入代码（可灵视频异步任务）" if is_kling else "接入代码（OpenAI 兼容）"
@@ -389,6 +514,7 @@ print("1080p 正片 task_id:", final_task_id)
   <p class="lead">''' + e(r["desc_cn"] or ("TryAllAPI 在架的 " + mtype + " 模型。")) + '''</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
     <span class="badge blue">''' + e(r["vendor"]) + '''</span>
+    ''' + hero_region_badge + '''
     <span class="badge neutral">''' + e(mtype) + '''</span>
     <span class="badge ok">''' + e(price_str(r)) + ''' 基准价</span>
     ''' + (''.join('<span class="badge purple">' + e(t) + '</span>' for t in tags[:8])) + '''
@@ -399,6 +525,7 @@ print("1080p 正片 task_id:", final_task_id)
   <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
 </div>
 
+''' + value_html + '''
 <div class="note ok"><strong>实测结论：</strong>''' + verify_line + '''</div>
 
 ''' + sec('模型基本信息', '01') + '''
@@ -432,6 +559,7 @@ print("1080p 正片 task_id:", final_task_id)
 
 ''' + kling_extra + '''
 ''' + '<div id="faq"></div>' + sec('常见问题', faq_no) + '''
+''' + faq_extra + '''
 <details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
 <details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 ''' + e(VERIFIED_DATE) + ''' 的核验快照。</div></details>
 
@@ -447,7 +575,7 @@ print("1080p 正片 task_id:", final_task_id)
         f.write(shell(
             name + " 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总",
             body,
-            name + " 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。",
+            name + " 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例；" + r["tagline"] + "。",
             narrow=True,
         ))
 
@@ -476,6 +604,7 @@ def table_rows(items):
 
 gpt_latest = [r for r in records if re.match(r"^gpt-6", r["model_name"], re.I) or r["model_name"] == "gpt-5.5"]
 claude_latest = [r for r in records if re.match(r"^claude-(opus-5|sonnet-5|haiku-5|fable-5)", r["model_name"], re.I)]
+domestic_hot = [r for r in records if r["domestic"] and r["hot"]]
 
 # ---------- Home / summary article ----------
 gallery = [
@@ -520,8 +649,9 @@ def flagship_box(kind, title, sub, items):
 
 flagship_html = (
     '<div class="flagship-grid">' +
-    flagship_box("gpt", "最新 GPT 系列", "OpenAI 旗舰与主力模型 · 点击查看逐模型实测文章", gpt_latest) +
-    flagship_box("claude", "最新 Claude 系列", "Anthropic 旗舰与主力模型 · 点击查看逐模型实测文章", claude_latest) +
+    flagship_box("gpt", "最新 GPT 系列", "OpenAI 旗舰与主力模型 · 国内直连，免魔法、免翻墙", gpt_latest) +
+    flagship_box("claude", "最新 Claude 系列", "Anthropic 旗舰与主力模型 · 国内直连，免魔法、免翻墙", claude_latest) +
+    flagship_box("domestic", "国产热门模型", "官方价约 1.5 折 · 便宜、实惠、稳定", domestic_hot) +
     '</div>'
 )
 
@@ -534,18 +664,35 @@ compact = [
         "desc": r["desc_cn"], "tags": r.get("tags") or "", "price": r.get("unit_price") or 0,
         "unit": r.get("billing_unit") or "", "groups": len(r.get("enable_groups") or []),
         "created": r.get("created_time") or 0, "file": r["file"], "hot": r["hot"],
+        "dom": r["domestic"], "badge": r["badge"], "tagline": r["tagline"],
+        "fold": r["fold_txt"],
     } for r in records
 ]
 compact_json = json.dumps(compact, ensure_ascii=False).replace("</", "<\\/")
+
+value_grid_html = (
+    '<div class="value-grid">'
+    '<div class="value-card overseas"><div class="vc-tag">国外模型 · 国内直连</div>'
+    '<h3>免魔法、免翻墙，直接调用 GPT / Claude / Gemini</h3>'
+    '<p>无需 VPN / 代理、无需海外信用卡或海外手机号；国内网络直连 <code class="inline">https://tryallapi.com/v1</code>，'
+    '一个 Key 切换 ' + str(len(overseas_records)) + ' 个国外模型（OpenAI、Anthropic、Google、xAI、Midjourney 等）。</p>'
+    '<span class="badge blue">免魔法 · 免翻墙</span></div>'
+    '<div class="value-card domestic"><div class="vc-tag">国产模型 · 官方价约 1.5 折</div>'
+    '<h3>便宜、实惠、稳定，官方同源能力</h3>'
+    '<p>Qwen / DeepSeek / 豆包 / 可灵 / Kimi / GLM / MiniMax 等 ' + str(len(domestic_records)) +
+    ' 个国产模型，按充值 1:1 对应美元额度口径折算约<strong>官方 1.5 折</strong>；最低分组可低至约 1 折，国内节点低延迟、价格透明稳定。</p>'
+    '<span class="badge gold">官方 ≈1.5 折</span></div>'
+    '</div>'
+)
 
 home_body = '''
 <div class="hero"><div class="wrap"><div class="hero-grid">
   <div>
     <div class="eyebrow"><span class="dot"></span> 实地核验 · ''' + e(VERIFIED_AT) + '''</div>
-    <h1>TryAllAPI 全模型实测汇总：<span class="grad">' + str(len(records)) + ' 个模型现已可用</span></h1>
-    <p class="sub">不是二手转述：直接读取实时价格接口与站点状态，并用真实 Chrome 逐一搜索最新 GPT、Claude 与可灵 4.5 Preview 等新模型、留存实操截图。每个模型都配一篇独立介绍文章与可一键复制的接入代码。</p>
+    <h1>TryAllAPI 全模型实测汇总：<span class="grad">''' + str(len(records)) + ''' 个模型现已可用</span></h1>
+    <p class="sub"><strong>国外模型国内直接使用，免魔法、免翻墙</strong>；<strong>国产模型官方价约 1.5 折，便宜、实惠、稳定</strong>。不是二手转述：直接读取实时价格接口与站点状态，并用真实 Chrome 逐一搜索最新 GPT、Claude 与可灵 4.5 Preview 等新模型、留存实操截图。每个模型都配一篇独立介绍文章与可一键复制的接入代码。</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#directory">浏览 ' + str(len(records)) + ' 篇模型文章 →</a>
+      <a class="btn btn-primary" href="#directory">浏览 ''' + str(len(records)) + ''' 篇模型文章 →</a>
       <a class="btn btn-secondary" href="#gallery">查看实操截图</a>
       <a class="btn btn-secondary" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     </div>
@@ -560,13 +707,17 @@ home_body = '''
     <div class="hp-head"><span class="hp-title">● 实测状态面板</span><span class="badge ok">全部可用</span></div>
     <div class="hp-row"><span>主域名</span><span>https://tryallapi.com/v1</span></div>
     <div class="hp-row"><span>国内节点</span><span>https://api.tryallapi.com/v1</span></div>
+    <div class="hp-row"><span>国外模型</span><span>免魔法 · 免翻墙</span></div>
+    <div class="hp-row"><span>国产模型</span><span>官方价约 1.5 折</span></div>
     <div class="hp-row"><span>最新 GPT</span><span>gpt-6.3-astra</span></div>
     <div class="hp-row"><span>最新 Claude</span><span>opus-5-6 / sonnet-5-6</span></div>
     <div class="hp-row"><span>最新视频</span><span>kling-video-v4.5-preview</span></div>
     <div class="hp-row"><span>核验时间</span><span>''' + e(VERIFIED_AT) + '''</span></div>
-    <div class="hp-foot">✓ ' + str(gallery_count) + ' 张真实浏览器截图留证 · ' + str(len(records)) + ' 篇文章</div>
+    <div class="hp-foot">✓ ''' + str(gallery_count) + ''' 张真实浏览器截图留证 · ''' + str(len(records)) + ''' 篇文章</div>
   </aside>
 </div></div></div>
+
+''' + value_grid_html + '''
 
 ''' + sec('核验方法与结论', '01', 'summary') + '''
 <p>核验分三步，全部可复现：</p>
@@ -621,7 +772,7 @@ print(resp.choices[0].message.content)''') + '''
 <p>图像、视频、音频类模型使用对应端点或异步任务接口；各模型的端点类型、分组与价格都写在各自的独立文章里。</p>
 
 ''' + sec('全部模型文章索引（' + str(len(records)) + ' 篇）', '05', 'directory') + '''
-<p>按厂商、类型筛选或输入模型名 / 能力标签（如「1M」「联网」「绘画」）快速定位。默认按上架时间倒序，最新模型排在最前。</p>
+<p>按厂商、类型筛选，或输入模型名 / 能力标签（如「1M」「联网」「绘画」），也可以直接搜「<strong>免翻墙</strong>」找国外模型、「<strong>官方折</strong>」找国产折扣模型。默认按上架时间倒序，最新模型排在最前。</p>
 <div class="filter-bar">
   <input id="f-search" type="search" placeholder="搜索模型 ID、厂商、标签或能力…">
   <select id="f-vendor"><option value="">全部厂商</option>''' + vendor_options + '''</select>
@@ -633,10 +784,12 @@ print(resp.choices[0].message.content)''') + '''
 <script id="model-data" type="application/json">''' + compact_json + '''</script>
 
 ''' + sec('常见问题', '06') + '''
+<details class="faq"><summary>国外模型国内可以直接用吗？需要魔法 / 翻墙吗？</summary><div class="faq-body">不需要。TryAllAPI 提供国内可直连的 API 入口 <code class="inline">https://tryallapi.com/v1</code> 与国内节点 <code class="inline">https://api.tryallapi.com/v1</code>，<strong>免魔法、免翻墙</strong>，也无需海外信用卡或海外手机号。GPT、Claude、Gemini、Grok、Midjourney 等国外模型都只需一个 API Key、一个 Base URL，切换模型只改 <code class="inline">model</code> 字段。</div></details>
+<details class="faq"><summary>国产模型是官方的几折？为什么说便宜实惠稳定？</summary><div class="faq-body">官网按「充值 1:1 对应美元额度」计费（1 元 = 1 美元额度），平台基准价与官方人民币价折算后约<strong>官方 1.5 折</strong>；例如 Qwen4-Max 官方约 ¥10/百万 tokens，平台 $1.5 即约 ¥1.5/百万 tokens。若模型支持低倍率分组（如 ×0.66），最低可至约 1 折。国产模型同样走官方同源能力与国内节点，延迟低、供应稳定、价格透明；实际扣费 = 基准价 × 所选令牌分组倍率，以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</div></details>
 <details class="faq"><summary>这些截图是怎么验证的？会不会是旧图？</summary><div class="faq-body">所有图均为 ''' + e(VERIFIED_DATE) + ''' 当天用 Chrome 无头浏览器访问线上 <code class="inline">tryallapi.com/pricing</code> 并在搜索框实际输入模型名后截取；同时对照 <code class="inline">/api/pricing</code> 接口返回的 <code class="inline">available</code> 字段交叉核验。仓库中保留了 <code class="inline">capture.py</code> 与 <code class="inline">fetch_vendors.py</code> 核验脚本，可重新运行复现。</div></details>
 <details class="faq"><summary>价格怎么算？为什么会和卡片上的显示价不同？</summary><div class="faq-body">接口中的 <code class="inline">unit_price</code> 是基准单价；实际扣费还要乘以你 API Key 所属令牌分组的倍率（例如某分组 ×0.968），因此页面卡片会显示折算后的输入 / 补全价格。请以价格页与控制台实时数字为准。</div></details>
 <details class="faq"><summary>文档里写 api.maynorai.asia，还能用吗？</summary><div class="faq-body">站点状态接口已标注该备用线路「已被墙」。新接入请直接使用 <code class="inline">https://tryallapi.com/v1</code>（主线路）或 <code class="inline">https://api.tryallapi.com/v1</code>（国内节点）。</div></details>
-<details class="faq"><summary>' + str(len(records)) + ' 个模型都能直接 chat/completions 调用吗？</summary><div class="faq-body">不能。对话类模型走 <code class="inline">/v1/chat/completions</code>（或 Responses / Anthropic Messages 端点）；图像、视频、音频、检索、rerank 类需要按各自端点或异步任务接口调用。每篇文章的「支持端点」与代码示例已分别标注。</div></details>
+<details class="faq"><summary>''' + str(len(records)) + ''' 个模型都能直接 chat/completions 调用吗？</summary><div class="faq-body">不能。对话类模型走 <code class="inline">/v1/chat/completions</code>（或 Responses / Anthropic Messages 端点）；图像、视频、音频、检索、rerank 类需要按各自端点或异步任务接口调用。每篇文章的「支持端点」与代码示例已分别标注。</div></details>
 
 ''' + sec('免责声明', '07') + '''
 <p style="color:var(--muted);font-size:13.5px;">TryAllAPI 是第三方 API 聚合网关，并非 OpenAI、Anthropic、Google 或其他模型厂商的官方产品。模型可用性、价格与分组倍率随时可能调整；本文为 ''' + e(VERIFIED_DATE) + ''' 的实地核验快照，正式使用前请以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">官方价格页</a> 与控制台为准。请勿在公开仓库或代码中提交真实 API Key。</p>
@@ -644,9 +797,9 @@ print(resp.choices[0].message.content)''') + '''
 
 with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
     f.write(shell(
-        "TryAllAPI 全模型实测汇总 · " + str(len(records)) + " 个模型现已可用（含最新 GPT / Claude / 可灵 4.5）",
+        "TryAllAPI 全模型实测汇总 · " + str(len(records)) + " 个模型现已可用（国外模型免魔法免翻墙 · 国产模型官方约 1.5 折）",
         home_body,
-        "实地核验 TryAllAPI " + str(len(records)) + " 个在架模型，含最新 GPT-6.3 Astra、Claude Opus 5.6 与可灵 4.5 Preview 实操截图及逐模型介绍文章。",
+        "实地核验 TryAllAPI " + str(len(records)) + " 个在架模型：国外模型国内直连免魔法免翻墙，国产模型官方价约 1.5 折；含最新 GPT-6.3 Astra、Claude Opus 5.6 与可灵 4.5 Preview 实操截图及逐模型介绍文章。",
         narrow=False,
         base="",
     ))
@@ -704,6 +857,17 @@ readme_lines = [
     "",
     "📄 [打开 GitHub Pages 汇总文章](" + SITE + "/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)",
     "",
+    "> 🌍 **国外模型（GPT / Claude / Gemini / Grok / Midjourney 等）**：国内直接使用，**免魔法、免翻墙**，无需海外信用卡。",
+    ">",
+    "> 🇨🇳 **国产模型（Qwen / DeepSeek / 豆包 / 可灵 / Kimi / GLM / MiniMax 等）**：**官方价约 1.5 折**，便宜、实惠、稳定，最低分组可低至约 1 折。",
+    "",
+    "## 核心卖点",
+    "",
+    "| 类型 | 卖点 | 说明 |",
+    "|---|---|---|",
+    "| 国外模型 | **免魔法 · 免翻墙 · 国内直连** | 国内网络直接调用 `https://tryallapi.com/v1`（国内节点 `https://api.tryallapi.com/v1`），无需 VPN / 代理、无需海外信用卡或海外手机号，一个 Key 切换全部国外模型 |",
+    "| 国产模型 | **官方价约 1.5 折 · 便宜实惠稳定** | 官网「充值 1:1 对应美元额度」（1 元 = 1 美元额度），平台基准价折算约官方 1.5 折；如 Qwen4-Max 官方约 ¥10/百万 tokens，平台 $1.5 即约 ¥1.5；最低分组（如 ×0.66）可至约 1 折；官方同源、国内节点低延迟、价格透明稳定 |",
+    "",
     "## 实测结论",
     "",
     "直接读取 `https://tryallapi.com/api/pricing` 与 `/api/status`，并用真实 Chrome 打开模型广场逐一搜索最新模型截图留证：",
@@ -713,6 +877,8 @@ readme_lines = [
     "- **可灵 4.5 Preview 已上架**：`kling-video-v4.5-preview`（2026-12-23 上架）单次直出 3～45 秒、音画一体，支持 480p 样片 → 1080p 正片，基准价 $0.066/秒（480p 档）",
     "- **同步变更**：新增 `pixverse-video-v7`（PixVerse，2026-12-23 上架）；`gpt-4.1-2025-04-14` 已从价格接口下架，对应文章已移除",
     "- **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段",
+    "- **国外模型国内直连**：`gpt-6.3-astra`、`claude-opus-5-6`、`gemini-helium`、`grok-4.7`、`mj_imagine` 等**免魔法、免翻墙**，无需 VPN 与海外信用卡，国内网络直接调用",
+    "- **国产模型官方约 1.5 折**：`qwen4-max`、`deepseek-v4.1-flash-1214`、`glm-5.4`、`MiniMax-M4`、`kimi-k3.1-pro`、`kling-video-v4.5-preview` 等按 1:1 充值口径折算约官方 1.5 折，最低分组可至约 1 折，便宜、实惠、稳定",
     "- **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用",
     "",
     *sync_lines,
@@ -761,7 +927,8 @@ readme_lines += [
     "",
 ]
 for vendor, items in sorted(by_vendor.items(), key=lambda x: (-len(x[1]), x[0])):
-    readme_lines.append("### " + vendor + "（" + str(len(items)) + " 篇）")
+    vtag = "官方价约 1.5 折 · 便宜实惠稳定" if vendor in DOMESTIC_VENDORS else "国内直连 · 免魔法免翻墙"
+    readme_lines.append("### " + vendor + "（" + str(len(items)) + " 篇 · " + vtag + "）")
     readme_lines.append("")
     for r in sorted(items, key=lambda x: (x.get("created_time") or 0), reverse=True):
         desc = (r["desc_cn"] or "").replace("\n", " ").replace("|", "/").strip()

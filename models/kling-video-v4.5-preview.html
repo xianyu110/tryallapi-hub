@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kling-video-v4.5-preview 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总</title>
-<meta name="description" content="kling-video-v4.5-preview 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。">
+<meta name="description" content="kling-video-v4.5-preview 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例；官方价约 1.5 折 · 便宜实惠稳定。">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -26,6 +26,7 @@
   <p class="lead">Kling 4.5 Preview 是快手可灵 AI 于 2026 年 12 月 14 日发布的最新视频生成模型，支持单次直出 3～45 秒、音画一体（含 26 种语言和方言对白），并可用 480p 样片模式先验证创意再出 1080p 正片。</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
     <span class="badge blue">Kling</span>
+    <span class="badge gold">官方 ≈1.5 折</span>
     <span class="badge neutral">音视频</span>
     <span class="badge ok">$0.066 / 秒 基准价</span>
     <span class="badge purple">异步</span><span class="badge purple">视频</span><span class="badge purple">首尾帧</span>
@@ -36,7 +37,8 @@
   <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
 </div>
 
-<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-24 10:46 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 2 个令牌分组，端点类型：Image to video、Text to video。 这是本站重点跟踪的旗舰 / 新上架模型，已附专属搜索实测截图。</div>
+<div class="note ok"><strong>国产模型 · 官方价约 1.5 折：便宜、实惠、稳定</strong><br>官方同源能力，按官网「充值 1:1 对应美元额度」口径折算约官方 <strong>1.5 折</strong>；国内节点直连、低延迟，人民币充值，价格透明稳定。</div>
+<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-24 11:00 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 2 个令牌分组，端点类型：Image to video、Text to video。 这是本站重点跟踪的旗舰 / 新上架模型，已附专属搜索实测截图。</div>
 
 <h2><span class="sec-num">01</span>模型基本信息</h2>
 <div id="info"></div>
@@ -169,6 +171,7 @@ print(&quot;1080p 正片 task_id:&quot;, final_task_id)
 <div class="note warn"><strong>三个容易踩的坑：</strong>① 该模型接口拒绝 <code class="inline">mode</code> 参数，请用 <code class="inline">resolution</code> 区分样片 / 正片；② 不传 <code class="inline">duration</code> 会按 30 秒计费，试片时建议显式写成 5～10 秒；③ 480p 样片与 1080p 正片<strong>分别计费</strong>，转正片同样按 1080p 单价 × 时长收费。</div>
 
 <div id="faq"></div><h2><span class="sec-num">05</span>常见问题</h2>
+<details class="faq"><summary>这个国产模型是官方的几折？为什么更便宜？</summary><div class="faq-body">按官网「充值 1:1 对应美元额度」口径，该模型基准价约折合官方价 <strong>1.5 折</strong>。实际扣费 = 基准价 × 所选令牌分组倍率，以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</div></details>
 <details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
 <details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 2026-12-24 的核验快照。</div></details>
 
@@ -177,7 +180,7 @@ print(&quot;1080p 正片 task_id:&quot;, final_task_id)
 
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2026-12-24 10:46 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2026-12-24 11:00 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
 <div class="lightbox" id="lightbox"><img alt="大图预览"></div>

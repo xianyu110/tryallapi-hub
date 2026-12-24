@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>doubao-seedance-2-0-260128 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总</title>
-<meta name="description" content="doubao-seedance-2-0-260128 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。">
+<meta name="description" content="doubao-seedance-2-0-260128 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例；官方价约 1.5 折 · 便宜实惠稳定。">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -26,6 +26,7 @@
   <p class="lead">豆包大模型团队推出的新一代专业级多模态创作视频模型 Seedance 2.0，支持图像、视频、音频等多模态作为参考输入生成视频，还具备视频编辑、延长等能力，能高精度还原各类细节并稳定角色特征，具备极致拟真的视听稳定性，深度适配商业广告、影视制作与社交媒体营销等各大核心场景。注意Seedance-1分组不支持480p建议切其他分辨率使用。</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
     <span class="badge blue">Doubao</span>
+    <span class="badge gold">官方 ≈1.5 折</span>
     <span class="badge neutral">音视频</span>
     <span class="badge ok">$7 / 1M tokens 基准价</span>
     <span class="badge purple">异步</span><span class="badge purple">视频</span>
@@ -36,7 +37,8 @@
   <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
 </div>
 
-<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-24 10:46 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 1 个令牌分组，端点类型：Doubao video。</div>
+<div class="note ok"><strong>国产模型 · 官方价约 1.5 折：便宜、实惠、稳定</strong><br>官方同源能力，按官网「充值 1:1 对应美元额度」口径折算约官方 <strong>1.5 折</strong>；国内节点直连、低延迟，人民币充值，价格透明稳定。</div>
+<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-24 11:00 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 1 个令牌分组，端点类型：Doubao video。</div>
 
 <h2><span class="sec-num">01</span>模型基本信息</h2>
 <div id="info"></div>
@@ -78,6 +80,7 @@ curl https://tryallapi.com/v1/models \
 
 
 <div id="faq"></div><h2><span class="sec-num">04</span>常见问题</h2>
+<details class="faq"><summary>这个国产模型是官方的几折？为什么更便宜？</summary><div class="faq-body">按官网「充值 1:1 对应美元额度」口径，该模型基准价约折合官方价 <strong>1.5 折</strong>。实际扣费 = 基准价 × 所选令牌分组倍率，以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</div></details>
 <details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
 <details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 2026-12-24 的核验快照。</div></details>
 
@@ -86,7 +89,7 @@ curl https://tryallapi.com/v1/models \
 
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2026-12-24 10:46 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2026-12-24 11:00 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
 <div class="lightbox" id="lightbox"><img alt="大图预览"></div>

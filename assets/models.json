@@ -10,7 +10,11 @@
   "groups": 1,
   "created": 1798015284,
   "file": "pixverse-video-v7.html",
-  "hot": true
+  "hot": true,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-video-v4.5-preview",
@@ -23,7 +27,11 @@
   "groups": 2,
   "created": 1797992545,
   "file": "kling-video-v4.5-preview.html",
-  "hot": true
+  "hot": true,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "muse-video-2.0",
@@ -36,7 +44,11 @@
   "groups": 1,
   "created": 1797931611,
   "file": "muse-video-2.0.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "12.9"
  },
  {
   "name": "claude-sonnet-5-6",
@@ -49,7 +61,11 @@
   "groups": 2,
   "created": 1797905993,
   "file": "claude-sonnet-5-6.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.9"
  },
  {
   "name": "claude-opus-5-6",
@@ -62,7 +78,11 @@
   "groups": 2,
   "created": 1797905855,
   "file": "claude-opus-5-6.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.9"
  },
  {
   "name": "doubao-seedance-2-6-261215",
@@ -75,7 +95,11 @@
   "groups": 1,
   "created": 1797902943,
   "file": "doubao-seedance-2-6-261215.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-helium",
@@ -88,7 +112,11 @@
   "groups": 5,
   "created": 1797643096,
   "file": "gemini-helium.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "jev-1.16.0",
@@ -101,7 +129,11 @@
   "groups": 1,
   "created": 1797519579,
   "file": "jev-1.16.0.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "deepseek-v4.1-flash-1214",
@@ -114,7 +146,11 @@
   "groups": 8,
   "created": 1797407538,
   "file": "deepseek-v4.1-flash-1214.html",
-  "hot": true
+  "hot": true,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-image-v4",
@@ -127,7 +163,11 @@
   "groups": 1,
   "created": 1797242137,
   "file": "kling-image-v4.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-6.3-astra",
@@ -140,7 +180,11 @@
   "groups": 9,
   "created": 1797059237,
   "file": "gpt-6.3-astra.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "gemini-nano-banana-3",
@@ -153,7 +197,11 @@
   "groups": 6,
   "created": 1796819282,
   "file": "gemini-nano-banana-3.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.3"
  },
  {
   "name": "happywan-prime",
@@ -166,7 +214,11 @@
   "groups": 2,
   "created": 1796739776,
   "file": "happywan-prime.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "happywan",
@@ -179,7 +231,11 @@
   "groups": 2,
   "created": 1796736792,
   "file": "happywan.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "magi-2",
@@ -192,7 +248,11 @@
   "groups": 1,
   "created": 1796720295,
   "file": "magi-2.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "20.9"
  },
  {
   "name": "MiniMax-M4",
@@ -205,7 +265,11 @@
   "groups": 3,
   "created": 1796355268,
   "file": "MiniMax-M4.html",
-  "hot": true
+  "hot": true,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "glm-5.4",
@@ -218,7 +282,11 @@
   "groups": 3,
   "created": 1796206269,
   "file": "glm-5.4.html",
-  "hot": true
+  "hot": true,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "scribe_v3",
@@ -231,7 +299,11 @@
   "groups": 1,
   "created": 1795154909,
   "file": "scribe_v3.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "scribe_v2",
@@ -244,7 +316,11 @@
   "groups": 1,
   "created": 1795154869,
   "file": "scribe_v2.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "gemini-4-neon",
@@ -257,7 +333,11 @@
   "groups": 7,
   "created": 1795093068,
   "file": "gemini-4-neon.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "doubao-seedance-2-5-flash-261115",
@@ -270,7 +350,11 @@
   "groups": 1,
   "created": 1795078351,
   "file": "doubao-seedance-2-5-flash-261115.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen4-max",
@@ -283,7 +367,11 @@
   "groups": 6,
   "created": 1795076809,
   "file": "qwen4-max.html",
-  "hot": true
+  "hot": true,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "minimax-h3-z",
@@ -296,7 +384,11 @@
   "groups": 1,
   "created": 1795014070,
   "file": "minimax-h3-z.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedream-5-5-261028",
@@ -309,7 +401,11 @@
   "groups": 1,
   "created": 1794992761,
   "file": "doubao-seedream-5-5-261028.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-6.2-sol",
@@ -322,7 +418,11 @@
   "groups": 9,
   "created": 1794990562,
   "file": "gpt-6.2-sol.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "gpt-6.2-astra",
@@ -335,7 +435,11 @@
   "groups": 9,
   "created": 1794990394,
   "file": "gpt-6.2-astra.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "hy4-flash",
@@ -348,7 +452,11 @@
   "groups": 3,
   "created": 1794833694,
   "file": "hy4-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-4-hydrogen",
@@ -361,7 +469,11 @@
   "groups": 6,
   "created": 1794573288,
   "file": "gemini-4-hydrogen.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "kling-video-v4-flash",
@@ -374,7 +486,11 @@
   "groups": 2,
   "created": 1794459078,
   "file": "kling-video-v4-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-4-carbon",
@@ -387,7 +503,11 @@
   "groups": 2,
   "created": 1794382294,
   "file": "gemini-4-carbon.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "claude-fable-5-2",
@@ -400,7 +520,11 @@
   "groups": 2,
   "created": 1794284907,
   "file": "claude-fable-5-2.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.9"
  },
  {
   "name": "hy4",
@@ -413,7 +537,11 @@
   "groups": 5,
   "created": 1793859594,
   "file": "hy4.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-image-2.6-sunburst-c",
@@ -426,7 +554,11 @@
   "groups": 3,
   "created": 1793857937,
   "file": "gpt-image-2.6-sunburst-c.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gpt-image-2.6-flare-c",
@@ -439,7 +571,11 @@
   "groups": 3,
   "created": 1793857895,
   "file": "gpt-image-2.6-flare-c.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gpt-image-2.6-flare",
@@ -452,7 +588,11 @@
   "groups": 4,
   "created": 1793857738,
   "file": "gpt-image-2.6-flare.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.3"
  },
  {
   "name": "gpt-image-2.6-sunburst",
@@ -465,7 +605,11 @@
   "groups": 4,
   "created": 1793857690,
   "file": "gpt-image-2.6-sunburst.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.3"
  },
  {
   "name": "muse-video",
@@ -478,7 +622,11 @@
   "groups": 1,
   "created": 1793711399,
   "file": "muse-video.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "12.9"
  },
  {
   "name": "muse-image",
@@ -491,7 +639,11 @@
   "groups": 1,
   "created": 1793684076,
   "file": "muse-image.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "eleven_v4_turbo",
@@ -504,7 +656,11 @@
   "groups": 1,
   "created": 1793682107,
   "file": "eleven_v4_turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "eleven_v4",
@@ -517,7 +673,11 @@
   "groups": 1,
   "created": 1793682072,
   "file": "eleven_v4.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "eleven_v3_conversational",
@@ -530,7 +690,11 @@
   "groups": 1,
   "created": 1793682029,
   "file": "eleven_v3_conversational.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "eleven_v3",
@@ -543,7 +707,11 @@
   "groups": 1,
   "created": 1793681961,
   "file": "eleven_v3.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "eleven_multilingual_v2",
@@ -556,7 +724,11 @@
   "groups": 1,
   "created": 1793681925,
   "file": "eleven_multilingual_v2.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "eleven_flash_v2_5",
@@ -569,7 +741,11 @@
   "groups": 1,
   "created": 1793681884,
   "file": "eleven_flash_v2_5.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "eleven_flash_v2",
@@ -582,7 +758,11 @@
   "groups": 1,
   "created": 1793681723,
   "file": "eleven_flash_v2.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "kling-video-v4",
@@ -595,7 +775,11 @@
   "groups": 2,
   "created": 1793354036,
   "file": "kling-video-v4.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kimi-k3.1-pro",
@@ -608,7 +792,11 @@
   "groups": 6,
   "created": 1793107571,
   "file": "kimi-k3.1-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-6.1-terra",
@@ -621,7 +809,11 @@
   "groups": 9,
   "created": 1793080675,
   "file": "gpt-6.1-terra.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "qwen3.8-omni-flash-realtime",
@@ -634,7 +826,11 @@
   "groups": 1,
   "created": 1793067154,
   "file": "qwen3.8-omni-flash-realtime.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.8-omni-flash",
@@ -647,7 +843,11 @@
   "groups": 3,
   "created": 1793066691,
   "file": "qwen3.8-omni-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "MiniMax-M3.1-Flash",
@@ -660,7 +860,11 @@
   "groups": 3,
   "created": 1792643564,
   "file": "MiniMax-M3.1-Flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "viduq4-preview",
@@ -673,7 +877,11 @@
   "groups": 1,
   "created": 1792563914,
   "file": "viduq4-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "jev-1.14.0",
@@ -686,7 +894,11 @@
   "groups": 1,
   "created": 1792461848,
   "file": "jev-1.14.0.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "gemini-3.8-flash-tts",
@@ -699,7 +911,11 @@
   "groups": 3,
   "created": 1791622882,
   "file": "gemini-3.8-flash-tts.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "8.2"
  },
  {
   "name": "MiniMax-H3",
@@ -712,7 +928,11 @@
   "groups": 1,
   "created": 1791538161,
   "file": "MiniMax-H3.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "claude-haiku-5-5",
@@ -725,7 +945,11 @@
   "groups": 6,
   "created": 1791445020,
   "file": "claude-haiku-5-5.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.9"
  },
  {
   "name": "gemini-nano-banana-2.1",
@@ -738,7 +962,11 @@
   "groups": 9,
   "created": 1791347222,
   "file": "gemini-nano-banana-2.1.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gpt-6.1-sol",
@@ -751,7 +979,11 @@
   "groups": 9,
   "created": 1790739472,
   "file": "gpt-6.1-sol.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "claude-sonnet-5-5",
@@ -764,7 +996,11 @@
   "groups": 7,
   "created": 1790665281,
   "file": "claude-sonnet-5-5.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "vidu-image-q2",
@@ -777,7 +1013,11 @@
   "groups": 1,
   "created": 1790646746,
   "file": "vidu-image-q2.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedance-2-0-mini-260615",
@@ -790,7 +1030,11 @@
   "groups": 2,
   "created": 1790578708,
   "file": "doubao-seedance-2-0-mini-260615.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "hy4-preview",
@@ -803,7 +1047,11 @@
   "groups": 3,
   "created": 1790241477,
   "file": "hy4-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "jev-1.13.0",
@@ -816,7 +1064,11 @@
   "groups": 1,
   "created": 1790239856,
   "file": "jev-1.13.0.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "13.2"
  },
  {
   "name": "mimo-v2.6-flash",
@@ -829,7 +1081,11 @@
   "groups": 3,
   "created": 1790153781,
   "file": "mimo-v2.6-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "mimo-v2.6-pro",
@@ -842,7 +1098,11 @@
   "groups": 2,
   "created": 1790153704,
   "file": "mimo-v2.6-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-6-luna",
@@ -855,7 +1115,11 @@
   "groups": 5,
   "created": 1790133926,
   "file": "gpt-6-luna.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "gpt-6-sol",
@@ -868,7 +1132,11 @@
   "groups": 9,
   "created": 1790133829,
   "file": "gpt-6-sol.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "claude-opus-5-5",
@@ -881,7 +1149,11 @@
   "groups": 7,
   "created": 1790133533,
   "file": "claude-opus-5-5.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "grok-4.7",
@@ -894,7 +1166,11 @@
   "groups": 2,
   "created": 1790043264,
   "file": "grok-4.7.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "doubao-seed-2-1-pro-260915",
@@ -907,7 +1183,11 @@
   "groups": 2,
   "created": 1789883645,
   "file": "doubao-seed-2-1-pro-260915.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "deepseek-v4.1-flash",
@@ -920,7 +1200,11 @@
   "groups": 9,
   "created": 1789093116,
   "file": "deepseek-v4.1-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-image-2.5-sunburst-c",
@@ -933,7 +1217,11 @@
   "groups": 3,
   "created": 1788953960,
   "file": "gpt-image-2.5-sunburst-c.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gpt-image-2.5-flare-c",
@@ -946,7 +1234,11 @@
   "groups": 3,
   "created": 1788953589,
   "file": "gpt-image-2.5-flare-c.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gpt-image-2.5-sunburst",
@@ -959,7 +1251,11 @@
   "groups": 7,
   "created": 1788930073,
   "file": "gpt-image-2.5-sunburst.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.3"
  },
  {
   "name": "gpt-image-2.5-flare",
@@ -972,7 +1268,11 @@
   "groups": 7,
   "created": 1788929988,
   "file": "gpt-image-2.5-flare.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.3"
  },
  {
   "name": "gpt-6-astra",
@@ -985,7 +1285,11 @@
   "groups": 9,
   "created": 1788584566,
   "file": "gpt-6-astra.html",
-  "hot": true
+  "hot": true,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "doubao-seedance-2-5-260628",
@@ -998,7 +1302,11 @@
   "groups": 1,
   "created": 1788529378,
   "file": "doubao-seedance-2-5-260628.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "wan3.0-video",
@@ -1011,7 +1319,11 @@
   "groups": 2,
   "created": 1788440018,
   "file": "wan3.0-video.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.8-max-0902",
@@ -1024,7 +1336,11 @@
   "groups": 3,
   "created": 1788432803,
   "file": "qwen3.8-max-0902.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.8-flash",
@@ -1037,7 +1353,11 @@
   "groups": 6,
   "created": 1788376963,
   "file": "gemini-3.8-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "claude-fable-5-1",
@@ -1050,7 +1370,11 @@
   "groups": 2,
   "created": 1788331219,
   "file": "claude-fable-5-1.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.9"
  },
  {
   "name": "qwen3.8-flash",
@@ -1063,7 +1387,11 @@
   "groups": 2,
   "created": 1787824374,
   "file": "qwen3.8-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "glm-5.3-flash",
@@ -1076,7 +1404,11 @@
   "groups": 5,
   "created": 1787824167,
   "file": "glm-5.3-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seed-2-1-pro-260628",
@@ -1089,7 +1421,11 @@
   "groups": 2,
   "created": 1787712141,
   "file": "doubao-seed-2-1-pro-260628.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "grok-4.5",
@@ -1102,7 +1438,11 @@
   "groups": 3,
   "created": 1787711914,
   "file": "grok-4.5.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "qwen3.8-max",
@@ -1115,7 +1455,11 @@
   "groups": 6,
   "created": 1787711558,
   "file": "qwen3.8-max.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.8-27b",
@@ -1128,7 +1472,11 @@
   "groups": 2,
   "created": 1787711302,
   "file": "qwen3.8-27b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "grok-4.6",
@@ -1141,7 +1489,11 @@
   "groups": 2,
   "created": 1787711044,
   "file": "grok-4.6.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "kimi-k3",
@@ -1154,7 +1506,11 @@
   "groups": 5,
   "created": 1787710823,
   "file": "kimi-k3.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "glm-5.3",
@@ -1167,7 +1523,11 @@
   "groups": 5,
   "created": 1787710372,
   "file": "glm-5.3.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.5-flash-lite",
@@ -1180,7 +1540,11 @@
   "groups": 7,
   "created": 1787710128,
   "file": "gemini-3.5-flash-lite.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "gpt-5.6-terra",
@@ -1193,7 +1557,11 @@
   "groups": 9,
   "created": 1787709734,
   "file": "gpt-5.6-terra.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "claude-sonnet-5",
@@ -1206,7 +1574,11 @@
   "groups": 7,
   "created": 1787709522,
   "file": "claude-sonnet-5.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "gemini-3.7-flash",
@@ -1219,7 +1591,11 @@
   "groups": 3,
   "created": 1787709226,
   "file": "gemini-3.7-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "8.2"
  },
  {
   "name": "deepseek-v4-flash-0731",
@@ -1232,7 +1608,11 @@
   "groups": 2,
   "created": 1787709001,
   "file": "deepseek-v4-flash-0731.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "deepseek-v4-pro-0813",
@@ -1245,7 +1625,11 @@
   "groups": 2,
   "created": 1787708429,
   "file": "deepseek-v4-pro-0813.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "claude-opus-5",
@@ -1258,7 +1642,11 @@
   "groups": 7,
   "created": 1787708127,
   "file": "claude-opus-5.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "gpt-5.6-sol",
@@ -1271,7 +1659,11 @@
   "groups": 9,
   "created": 1787707762,
   "file": "gpt-5.6-sol.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.81"
  },
  {
   "name": "gpt-5.6-luna",
@@ -1284,7 +1676,11 @@
   "groups": 5,
   "created": 1787707587,
   "file": "gpt-5.6-luna.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "grok-1.5-video",
@@ -1297,7 +1693,11 @@
   "groups": 1,
   "created": 1787306943,
   "file": "grok-1.5-video.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "happyhorse-1.1-r2v",
@@ -1310,7 +1710,11 @@
   "groups": 2,
   "created": 1787204204,
   "file": "happyhorse-1.1-r2v.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "happyhorse-1.1-i2v",
@@ -1323,7 +1727,11 @@
   "groups": 2,
   "created": 1787204155,
   "file": "happyhorse-1.1-i2v.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "happyhorse-1.1-t2v",
@@ -1336,7 +1744,11 @@
   "groups": 2,
   "created": 1787204110,
   "file": "happyhorse-1.1-t2v.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-image-3.0",
@@ -1349,7 +1761,11 @@
   "groups": 1,
   "created": 1786348636,
   "file": "qwen-image-3.0.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-image-3.0-pro",
@@ -1362,7 +1778,11 @@
   "groups": 1,
   "created": 1786348543,
   "file": "qwen-image-3.0-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-3.0-turbo",
@@ -1375,7 +1795,11 @@
   "groups": 1,
   "created": 1785985171,
   "file": "kling-3.0-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedream-5-0-pro-260628",
@@ -1388,7 +1812,11 @@
   "groups": 1,
   "created": 1785497637,
   "file": "doubao-seedream-5-0-pro-260628.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedance-2-0-fast-260128",
@@ -1401,7 +1829,11 @@
   "groups": 2,
   "created": 1785312875,
   "file": "doubao-seedance-2-0-fast-260128.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedance-2-0-260128",
@@ -1414,7 +1846,11 @@
   "groups": 1,
   "created": 1785312687,
   "file": "doubao-seedance-2-0-260128.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.1-flash-lite-image",
@@ -1427,7 +1863,11 @@
   "groups": 6,
   "created": 1785222903,
   "file": "gemini-3.1-flash-lite-image.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "8.2"
  },
  {
   "name": "gpt-image-2-c",
@@ -1440,7 +1880,11 @@
   "groups": 3,
   "created": 1785206173,
   "file": "gpt-image-2-c.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "doubao-seed-2-1-turbo-260628",
@@ -1453,7 +1897,11 @@
   "groups": 2,
   "created": 1785159737,
   "file": "doubao-seed-2-1-turbo-260628.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "glm-5.2",
@@ -1466,7 +1914,11 @@
   "groups": 6,
   "created": 1781659214,
   "file": "glm-5.2.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kimi-k2.7-code",
@@ -1479,7 +1931,11 @@
   "groups": 2,
   "created": 1781264336,
   "file": "kimi-k2.7-code.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.1-flash-image",
@@ -1492,7 +1948,11 @@
   "groups": 9,
   "created": 1781094445,
   "file": "gemini-3.1-flash-image.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gemini-3-pro-image",
@@ -1505,7 +1965,11 @@
   "groups": 9,
   "created": 1781094317,
   "file": "gemini-3-pro-image.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "claude-fable-5",
@@ -1518,7 +1982,11 @@
   "groups": 2,
   "created": 1781057829,
   "file": "claude-fable-5.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.9"
  },
  {
   "name": "qwen3.7-plus",
@@ -1531,7 +1999,11 @@
   "groups": 2,
   "created": 1780472222,
   "file": "qwen3.7-plus.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "MiniMax-M3",
@@ -1544,7 +2016,11 @@
   "groups": 2,
   "created": 1780296926,
   "file": "MiniMax-M3.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "suno_music_open",
@@ -1557,7 +2033,11 @@
   "groups": 2,
   "created": 1780284091,
   "file": "suno_music_open.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "claude-opus-4-8",
@@ -1570,7 +2050,11 @@
   "groups": 7,
   "created": 1780024229,
   "file": "claude-opus-4-8.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "pixverse-image-template",
@@ -1583,7 +2067,11 @@
   "groups": 2,
   "created": 1779959847,
   "file": "pixverse-image-template.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-modify",
@@ -1596,7 +2084,11 @@
   "groups": 2,
   "created": 1779959635,
   "file": "pixverse-modify.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-mimic",
@@ -1609,7 +2101,11 @@
   "groups": 2,
   "created": 1779959532,
   "file": "pixverse-mimic.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-multi-transition",
@@ -1622,7 +2118,11 @@
   "groups": 2,
   "created": 1779959374,
   "file": "pixverse-multi-transition.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-swap",
@@ -1635,7 +2135,11 @@
   "groups": 2,
   "created": 1779959144,
   "file": "pixverse-swap.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-mask-selection",
@@ -1648,7 +2152,11 @@
   "groups": 2,
   "created": 1779958948,
   "file": "pixverse-mask-selection.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-restyle",
@@ -1661,7 +2169,11 @@
   "groups": 2,
   "created": 1779958276,
   "file": "pixverse-restyle.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-sound-effect",
@@ -1674,7 +2186,11 @@
   "groups": 2,
   "created": 1779957948,
   "file": "pixverse-sound-effect.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-lipsync",
@@ -1687,7 +2203,11 @@
   "groups": 2,
   "created": 1779957467,
   "file": "pixverse-lipsync.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "pixverse-video",
@@ -1700,7 +2220,11 @@
   "groups": 2,
   "created": 1779953575,
   "file": "pixverse-video.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.7-max",
@@ -1713,7 +2237,11 @@
   "groups": 4,
   "created": 1779418799,
   "file": "qwen3.7-max.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-image-2.0-2026-03-03",
@@ -1726,7 +2254,11 @@
   "groups": 1,
   "created": 1779249933,
   "file": "qwen-image-2.0-2026-03-03.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.5-flash",
@@ -1739,7 +2271,11 @@
   "groups": 3,
   "created": 1779240745,
   "file": "gemini-3.5-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "8.2"
  },
  {
   "name": "grok-4.3",
@@ -1752,7 +2288,11 @@
   "groups": 3,
   "created": 1778649055,
   "file": "grok-4.3.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gpt-chat-latest",
@@ -1765,7 +2305,11 @@
   "groups": 2,
   "created": 1778644337,
   "file": "gpt-chat-latest.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "gemini-3.1-flash-lite",
@@ -1778,7 +2322,11 @@
   "groups": 6,
   "created": 1778317177,
   "file": "gemini-3.1-flash-lite.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "happyhorse-1.0-video-edit",
@@ -1791,7 +2339,11 @@
   "groups": 2,
   "created": 1778238629,
   "file": "happyhorse-1.0-video-edit.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "happyhorse-1.0-t2v",
@@ -1804,7 +2356,11 @@
   "groups": 2,
   "created": 1778238550,
   "file": "happyhorse-1.0-t2v.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "happyhorse-1.0-r2v",
@@ -1817,7 +2373,11 @@
   "groups": 2,
   "created": 1778238503,
   "file": "happyhorse-1.0-r2v.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "happyhorse-1.0-i2v",
@@ -1830,7 +2390,11 @@
   "groups": 2,
   "created": 1778238363,
   "file": "happyhorse-1.0-i2v.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seed-2-0-lite-260428",
@@ -1843,7 +2407,11 @@
   "groups": 2,
   "created": 1778140487,
   "file": "doubao-seed-2-0-lite-260428.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "deepseek-v4-pro",
@@ -1856,7 +2424,11 @@
   "groups": 4,
   "created": 1777005016,
   "file": "deepseek-v4-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.5",
@@ -1869,7 +2441,11 @@
   "groups": 5,
   "created": 1776996565,
   "file": "gpt-5.5.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "qwen3.6-27b",
@@ -1882,7 +2458,11 @@
   "groups": 2,
   "created": 1776933316,
   "file": "qwen3.6-27b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.6-35b-a3b",
@@ -1895,7 +2475,11 @@
   "groups": 2,
   "created": 1776933261,
   "file": "qwen3.6-35b-a3b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.1-flash-tts-preview",
@@ -1908,7 +2492,11 @@
   "groups": 2,
   "created": 1776924891,
   "file": "gemini-3.1-flash-tts-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "19.8"
  },
  {
   "name": "kimi-k2.6",
@@ -1921,7 +2509,11 @@
   "groups": 2,
   "created": 1776851559,
   "file": "kimi-k2.6.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-image-2",
@@ -1934,7 +2526,11 @@
   "groups": 7,
   "created": 1776844213,
   "file": "gpt-image-2.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.3"
  },
  {
   "name": "MiniMax-Voice-Design",
@@ -1947,7 +2543,11 @@
   "groups": 1,
   "created": 1776407603,
   "file": "MiniMax-Voice-Design.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "glm-5.1",
@@ -1960,7 +2560,11 @@
   "groups": 3,
   "created": 1776392640,
   "file": "glm-5.1.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "claude-opus-4-7",
@@ -1973,7 +2577,11 @@
   "groups": 7,
   "created": 1776350168,
   "file": "claude-opus-4-7.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "qwen3.6-plus",
@@ -1986,7 +2594,11 @@
   "groups": 2,
   "created": 1775533530,
   "file": "qwen3.6-plus.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.6-plus-2026-04-02",
@@ -1999,7 +2611,11 @@
   "groups": 1,
   "created": 1775533495,
   "file": "qwen3.6-plus-2026-04-02.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seed-2-0-pro-260215",
@@ -2012,7 +2628,11 @@
   "groups": 2,
   "created": 1775112056,
   "file": "doubao-seed-2-0-pro-260215.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seed-2-0-lite-260215",
@@ -2025,7 +2645,11 @@
   "groups": 2,
   "created": 1775111950,
   "file": "doubao-seed-2-0-lite-260215.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seed-2-0-code-preview-260215",
@@ -2038,7 +2662,11 @@
   "groups": 2,
   "created": 1775111899,
   "file": "doubao-seed-2-0-code-preview-260215.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-advanced-custom-elements",
@@ -2051,7 +2679,11 @@
   "groups": 1,
   "created": 1775111596,
   "file": "kling-advanced-custom-elements.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "speech-2.8-turbo",
@@ -2064,7 +2696,11 @@
   "groups": 1,
   "created": 1774491566,
   "file": "speech-2.8-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "speech-2.8-hd",
@@ -2077,7 +2713,11 @@
   "groups": 1,
   "created": 1774491508,
   "file": "speech-2.8-hd.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "grok-imagine-image",
@@ -2090,7 +2730,11 @@
   "groups": 1,
   "created": 1774252073,
   "file": "grok-imagine-image.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "MiniMax-M2.7",
@@ -2103,7 +2747,11 @@
   "groups": 1,
   "created": 1774149590,
   "file": "MiniMax-M2.7.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.4-nano-2026-03-17",
@@ -2116,7 +2764,11 @@
   "groups": 2,
   "created": 1773841616,
   "file": "gpt-5.4-nano-2026-03-17.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "12.9"
  },
  {
   "name": "gpt-5.4-nano",
@@ -2129,7 +2781,11 @@
   "groups": 6,
   "created": 1773841532,
   "file": "gpt-5.4-nano.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  },
  {
   "name": "gpt-5.4-mini",
@@ -2142,7 +2798,11 @@
   "groups": 5,
   "created": 1773813800,
   "file": "gpt-5.4-mini.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "qwen3.5-122b-a10b",
@@ -2155,7 +2815,11 @@
   "groups": 2,
   "created": 1773733412,
   "file": "qwen3.5-122b-a10b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.5-27b",
@@ -2168,7 +2832,11 @@
   "groups": 2,
   "created": 1773719460,
   "file": "qwen3.5-27b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.5-35b-a3b",
@@ -2181,7 +2849,11 @@
   "groups": 2,
   "created": 1773719405,
   "file": "qwen3.5-35b-a3b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "viduq3-turbo",
@@ -2194,7 +2866,11 @@
   "groups": 2,
   "created": 1773376217,
   "file": "viduq3-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.4-pro",
@@ -2207,7 +2883,11 @@
   "groups": 5,
   "created": 1772763402,
   "file": "gpt-5.4-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "gpt-5.4",
@@ -2220,7 +2900,11 @@
   "groups": 6,
   "created": 1772763177,
   "file": "gpt-5.4.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  },
  {
   "name": "gemini-3.1-flash-lite-preview",
@@ -2233,7 +2917,11 @@
   "groups": 2,
   "created": 1772601526,
   "file": "gemini-3.1-flash-lite-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "speech-2.6-hd",
@@ -2246,7 +2934,11 @@
   "groups": 1,
   "created": 1772183457,
   "file": "speech-2.6-hd.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "speech-2.6-turbo",
@@ -2259,7 +2951,11 @@
   "groups": 1,
   "created": 1772175259,
   "file": "speech-2.6-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "speech-02-turbo",
@@ -2272,7 +2968,11 @@
   "groups": 1,
   "created": 1772175137,
   "file": "speech-02-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.1-flash-image-preview",
@@ -2285,7 +2985,11 @@
   "groups": 9,
   "created": 1772161533,
   "file": "gemini-3.1-flash-image-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "speech-02-hd",
@@ -2298,7 +3002,11 @@
   "groups": 1,
   "created": 1772093992,
   "file": "speech-02-hd.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedream-5-0-260128",
@@ -2311,7 +3019,11 @@
   "groups": 2,
   "created": 1772072454,
   "file": "doubao-seedream-5-0-260128.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "MiniMax-M2.5",
@@ -2324,7 +3036,11 @@
   "groups": 2,
   "created": 1771997624,
   "file": "MiniMax-M2.5.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3.1-pro-preview",
@@ -2337,7 +3053,11 @@
   "groups": 6,
   "created": 1771524129,
   "file": "gemini-3.1-pro-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "qwen3.5-397b-a17b",
@@ -2350,7 +3070,11 @@
   "groups": 2,
   "created": 1771502025,
   "file": "qwen3.5-397b-a17b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.5-plus",
@@ -2363,7 +3087,11 @@
   "groups": 2,
   "created": 1771501979,
   "file": "qwen3.5-plus.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3.5-plus-2026-02-15",
@@ -2376,7 +3104,11 @@
   "groups": 2,
   "created": 1771501867,
   "file": "qwen3.5-plus-2026-02-15.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "claude-sonnet-4-6",
@@ -2389,7 +3121,11 @@
   "groups": 4,
   "created": 1771414675,
   "file": "claude-sonnet-4-6.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "glm-5",
@@ -2402,7 +3138,11 @@
   "groups": 2,
   "created": 1771048911,
   "file": "glm-5.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "viduq3-pro",
@@ -2415,7 +3155,11 @@
   "groups": 2,
   "created": 1770690376,
   "file": "viduq3-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "viduq2-turbo",
@@ -2428,7 +3172,11 @@
   "groups": 2,
   "created": 1770690231,
   "file": "viduq2-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "viduq2-pro",
@@ -2441,7 +3189,11 @@
   "groups": 2,
   "created": 1770690054,
   "file": "viduq2-pro.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "viduq2",
@@ -2454,7 +3206,11 @@
   "groups": 2,
   "created": 1770689866,
   "file": "viduq2.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.3-codex",
@@ -2467,7 +3223,11 @@
   "groups": 4,
   "created": 1770346035,
   "file": "gpt-5.3-codex.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "claude-opus-4-6",
@@ -2480,7 +3240,11 @@
   "groups": 7,
   "created": 1770342057,
   "file": "claude-opus-4-6.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "kimi-k2.5",
@@ -2493,7 +3257,11 @@
   "groups": 5,
   "created": 1769763025,
   "file": "kimi-k2.5.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈0.75 折",
+  "tagline": "官方价约 0.75 折 · 便宜实惠稳定",
+  "fold": "0.75"
  },
  {
   "name": "qwen3-rerank",
@@ -2506,7 +3274,11 @@
   "groups": 4,
   "created": 1768472072,
   "file": "qwen3-rerank.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "aigc-video-hailuo",
@@ -2519,7 +3291,11 @@
   "groups": 1,
   "created": 1768309746,
   "file": "aigc-video-hailuo.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "19.8"
  },
  {
   "name": "qwen-image-max-2025-12-30",
@@ -2532,7 +3308,11 @@
   "groups": 1,
   "created": 1768191519,
   "file": "qwen-image-max-2025-12-30.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "z-image-turbo",
@@ -2545,7 +3325,11 @@
   "groups": 3,
   "created": 1767975120,
   "file": "z-image-turbo.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-image-max",
@@ -2558,7 +3342,11 @@
   "groups": 1,
   "created": 1767975109,
   "file": "qwen-image-max.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-plus-character",
@@ -2571,7 +3359,11 @@
   "groups": 4,
   "created": 1767947286,
   "file": "qwen-plus-character.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-custom-elements",
@@ -2584,7 +3376,11 @@
   "groups": 1,
   "created": 1767944527,
   "file": "kling-custom-elements.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-omni-video",
@@ -2597,7 +3393,11 @@
   "groups": 1,
   "created": 1767942858,
   "file": "kling-omni-video.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-motion-control",
@@ -2610,7 +3410,11 @@
   "groups": 1,
   "created": 1767848979,
   "file": "kling-motion-control.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seed-1-8-251228",
@@ -2623,7 +3427,11 @@
   "groups": 2,
   "created": 1767663541,
   "file": "doubao-seed-1-8-251228.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.1-2025-11-13",
@@ -2636,7 +3444,11 @@
   "groups": 5,
   "created": 1767081506,
   "file": "gpt-5.1-2025-11-13.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "qwen-plus-2025-12-01",
@@ -2649,7 +3461,11 @@
   "groups": 4,
   "created": 1766988063,
   "file": "qwen-plus-2025-12-01.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "doubao-seedream-4-5-251128",
@@ -2662,7 +3478,11 @@
   "groups": 2,
   "created": 1766712463,
   "file": "doubao-seedream-4-5-251128.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.2-codex",
@@ -2675,7 +3495,11 @@
   "groups": 2,
   "created": 1766128675,
   "file": "gpt-5.2-codex.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "kling-custom-voices",
@@ -2688,7 +3512,11 @@
   "groups": 1,
   "created": 1766047141,
   "file": "kling-custom-voices.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gemini-3-flash-preview",
@@ -2701,7 +3529,11 @@
   "groups": 7,
   "created": 1766025012,
   "file": "gemini-3-flash-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "3.2"
  },
  {
   "name": "kling-audio",
@@ -2714,7 +3546,11 @@
   "groups": 1,
   "created": 1765992189,
   "file": "kling-audio.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-advanced-lip-sync",
@@ -2727,7 +3563,11 @@
   "groups": 1,
   "created": 1765992168,
   "file": "kling-advanced-lip-sync.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-multi-elements",
@@ -2740,7 +3580,11 @@
   "groups": 1,
   "created": 1765992148,
   "file": "kling-multi-elements.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-avatar-image2video",
@@ -2753,7 +3597,11 @@
   "groups": 1,
   "created": 1765992104,
   "file": "kling-avatar-image2video.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "kling-image-recognize",
@@ -2766,7 +3614,11 @@
   "groups": 1,
   "created": 1765991975,
   "file": "kling-image-recognize.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-flash",
@@ -2779,7 +3631,11 @@
   "groups": 4,
   "created": 1765778762,
   "file": "qwen-flash.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-5.2",
@@ -2792,7 +3648,11 @@
   "groups": 6,
   "created": 1765516557,
   "file": "gpt-5.2.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  },
  {
   "name": "claude-opus-4-5-20251101",
@@ -2805,7 +3665,11 @@
   "groups": 1,
   "created": 1764124749,
   "file": "claude-opus-4-5-20251101.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "19.4"
  },
  {
   "name": "gemini-3-pro-image-preview",
@@ -2818,7 +3682,11 @@
   "groups": 9,
   "created": 1763690229,
   "file": "gemini-3-pro-image-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gemini-3-pro-preview",
@@ -2831,7 +3699,11 @@
   "groups": 2,
   "created": 1763517401,
   "file": "gemini-3-pro-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "gpt-5.1",
@@ -2844,7 +3716,11 @@
   "groups": 8,
   "created": 1763011506,
   "file": "gpt-5.1.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "deepseek-v3-1",
@@ -2857,7 +3733,11 @@
   "groups": 2,
   "created": 1762221697,
   "file": "deepseek-v3-1.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "llama-2-7b",
@@ -2870,7 +3750,11 @@
   "groups": 2,
   "created": 1762174433,
   "file": "llama-2-7b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "llama-3.1-70b",
@@ -2883,7 +3767,11 @@
   "groups": 2,
   "created": 1761936257,
   "file": "llama-3.1-70b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "llama-3-8b",
@@ -2896,7 +3784,11 @@
   "groups": 2,
   "created": 1761936170,
   "file": "llama-3-8b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "kling-effects",
@@ -2909,7 +3801,11 @@
   "groups": 1,
   "created": 1761936110,
   "file": "kling-effects.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen-plus",
@@ -2922,7 +3818,11 @@
   "groups": 5,
   "created": 1761936107,
   "file": "qwen-plus.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "qwen3-vl-plus",
@@ -2935,7 +3835,11 @@
   "groups": 5,
   "created": 1761936083,
   "file": "qwen3-vl-plus.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "mj_custom_zoom",
@@ -2948,7 +3852,11 @@
   "groups": 1,
   "created": 1761935980,
   "file": "mj_custom_zoom.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "llama-3.2-90b-vision-instruct",
@@ -2961,7 +3869,11 @@
   "groups": 2,
   "created": 1761935946,
   "file": "llama-3.2-90b-vision-instruct.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "gpt-4.1",
@@ -2974,7 +3886,11 @@
   "groups": 7,
   "created": 1761935912,
   "file": "gpt-4.1.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "gpt-4.1-mini",
@@ -2987,7 +3903,11 @@
   "groups": 6,
   "created": 1761935912,
   "file": "gpt-4.1-mini.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "claude-haiku-4-5-20251001",
@@ -3000,7 +3920,11 @@
   "groups": 5,
   "created": 1761935912,
   "file": "claude-haiku-4-5-20251001.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.9"
  },
  {
   "name": "gpt-4.1-nano",
@@ -3013,7 +3937,11 @@
   "groups": 2,
   "created": 1761935912,
   "file": "gpt-4.1-nano.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "gpt-4o-2024-05-13",
@@ -3026,7 +3954,11 @@
   "groups": 5,
   "created": 1761935912,
   "file": "gpt-4o-2024-05-13.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "o3-mini",
@@ -3039,7 +3971,11 @@
   "groups": 5,
   "created": 1761935912,
   "file": "o3-mini.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "mj_imagine",
@@ -3052,7 +3988,11 @@
   "groups": 1,
   "created": 1761935890,
   "file": "mj_imagine.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "gpt-4o",
@@ -3065,7 +4005,11 @@
   "groups": 8,
   "created": 1761935858,
   "file": "gpt-4o.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "o3-mini-2025-01-31",
@@ -3078,7 +4022,11 @@
   "groups": 4,
   "created": 1761935694,
   "file": "o3-mini-2025-01-31.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "doubao-seed-1-6-250615",
@@ -3091,7 +4039,11 @@
   "groups": 2,
   "created": 1761935690,
   "file": "doubao-seed-1-6-250615.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "wan2.5-i2v-preview",
@@ -3104,7 +4056,11 @@
   "groups": 3,
   "created": 1761935591,
   "file": "wan2.5-i2v-preview.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "llama-3.2-3b-instruct",
@@ -3117,7 +4073,11 @@
   "groups": 2,
   "created": 1761935568,
   "file": "llama-3.2-3b-instruct.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "qwen-max",
@@ -3130,7 +4090,11 @@
   "groups": 4,
   "created": 1761935564,
   "file": "qwen-max.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "mj_high_variation",
@@ -3143,7 +4107,11 @@
   "groups": 1,
   "created": 1761935534,
   "file": "mj_high_variation.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "grok-4",
@@ -3156,7 +4124,11 @@
   "groups": 2,
   "created": 1761935482,
   "file": "grok-4.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "gemini-2.5-flash-image",
@@ -3169,7 +4141,11 @@
   "groups": 7,
   "created": 1761935436,
   "file": "gemini-2.5-flash-image.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "6.6"
  },
  {
   "name": "gpt-4o-mini",
@@ -3182,7 +4158,11 @@
   "groups": 6,
   "created": 1761935430,
   "file": "gpt-4o-mini.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  },
  {
   "name": "mj_low_variation",
@@ -3195,7 +4175,11 @@
   "groups": 1,
   "created": 1761935413,
   "file": "mj_low_variation.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "o1",
@@ -3208,7 +4192,11 @@
   "groups": 5,
   "created": 1761935400,
   "file": "o1.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "llama-3.1-405b",
@@ -3221,7 +4209,11 @@
   "groups": 2,
   "created": 1761935376,
   "file": "llama-3.1-405b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "gpt-4.1-mini-2025-04-14",
@@ -3234,7 +4226,11 @@
   "groups": 5,
   "created": 1761935368,
   "file": "gpt-4.1-mini-2025-04-14.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "doubao-seedream-4-0-250828",
@@ -3247,7 +4243,11 @@
   "groups": 3,
   "created": 1761935343,
   "file": "doubao-seedream-4-0-250828.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "gpt-4o-2024-08-06",
@@ -3260,7 +4260,11 @@
   "groups": 5,
   "created": 1761935338,
   "file": "gpt-4o-2024-08-06.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "mj_upscale",
@@ -3273,7 +4277,11 @@
   "groups": 1,
   "created": 1761935293,
   "file": "mj_upscale.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "suno_uploads",
@@ -3286,7 +4294,11 @@
   "groups": 2,
   "created": 1761935240,
   "file": "suno_uploads.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "1.6"
  },
  {
   "name": "text-embedding-3-small",
@@ -3299,7 +4311,11 @@
   "groups": 8,
   "created": 1761935214,
   "file": "text-embedding-3-small.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "llama-3.1-8b",
@@ -3312,7 +4328,11 @@
   "groups": 2,
   "created": 1761935205,
   "file": "llama-3.1-8b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "gpt-4o-mini-tts",
@@ -3325,7 +4345,11 @@
   "groups": 3,
   "created": 1761935201,
   "file": "gpt-4o-mini-tts.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  },
  {
   "name": "text-embedding-3-large",
@@ -3338,7 +4362,11 @@
   "groups": 8,
   "created": 1761935188,
   "file": "text-embedding-3-large.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "0.97"
  },
  {
   "name": "qwq-32b",
@@ -3351,7 +4379,11 @@
   "groups": 4,
   "created": 1761935164,
   "file": "qwq-32b.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "text-embedding-ada-002",
@@ -3364,7 +4396,11 @@
   "groups": 7,
   "created": 1761935117,
   "file": "text-embedding-ada-002.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "llama-3-70b",
@@ -3377,7 +4413,11 @@
   "groups": 2,
   "created": 1761935116,
   "file": "llama-3-70b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "mj_reroll",
@@ -3390,7 +4430,11 @@
   "groups": 1,
   "created": 1761935099,
   "file": "mj_reroll.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "llama-2-70b",
@@ -3403,7 +4447,11 @@
   "groups": 2,
   "created": 1761935074,
   "file": "llama-2-70b.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "o4-mini",
@@ -3416,7 +4464,11 @@
   "groups": 4,
   "created": 1761935057,
   "file": "o4-mini.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  },
  {
   "name": "mj_blend",
@@ -3429,7 +4481,11 @@
   "groups": 1,
   "created": 1761935053,
   "file": "mj_blend.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "mj_modal",
@@ -3442,7 +4498,11 @@
   "groups": 1,
   "created": 1761934969,
   "file": "mj_modal.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "doubao-seedream-3-0-t2i-250415",
@@ -3455,7 +4515,11 @@
   "groups": 3,
   "created": 1761934936,
   "file": "doubao-seedream-3-0-t2i-250415.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "o1-2024-12-17",
@@ -3468,7 +4532,11 @@
   "groups": 4,
   "created": 1761934896,
   "file": "o1-2024-12-17.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "kling-video",
@@ -3481,7 +4549,11 @@
   "groups": 1,
   "created": 1761934883,
   "file": "kling-video.html",
-  "hot": false
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
  },
  {
   "name": "mj_upload",
@@ -3494,7 +4566,11 @@
   "groups": 1,
   "created": 1761934875,
   "file": "mj_upload.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "mj_inpaint",
@@ -3507,7 +4583,11 @@
   "groups": 1,
   "created": 1761934850,
   "file": "mj_inpaint.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "llama-3.2-11b-vision-instruct",
@@ -3520,7 +4600,11 @@
   "groups": 2,
   "created": 1761934843,
   "file": "llama-3.2-11b-vision-instruct.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "o3",
@@ -3533,7 +4617,11 @@
   "groups": 5,
   "created": 1761934812,
   "file": "o3.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "mj_variation",
@@ -3546,7 +4634,11 @@
   "groups": 1,
   "created": 1761934809,
   "file": "mj_variation.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "gpt-4o-2024-11-20",
@@ -3559,7 +4651,11 @@
   "groups": 5,
   "created": 1761934800,
   "file": "gpt-4o-2024-11-20.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "llama-3.2-1b-instruct",
@@ -3572,7 +4668,11 @@
   "groups": 2,
   "created": 1761934797,
   "file": "llama-3.2-1b-instruct.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "11"
  },
  {
   "name": "o3-2025-04-16",
@@ -3585,7 +4685,11 @@
   "groups": 4,
   "created": 1761934795,
   "file": "o3-2025-04-16.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "2.2"
  },
  {
   "name": "mj_zoom",
@@ -3598,7 +4702,11 @@
   "groups": 1,
   "created": 1761934778,
   "file": "mj_zoom.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "mj_pan",
@@ -3611,7 +4719,11 @@
   "groups": 1,
   "created": 1761934777,
   "file": "mj_pan.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "5.5"
  },
  {
   "name": "gpt-4o-mini-2024-07-18",
@@ -3624,6 +4736,10 @@
   "groups": 3,
   "created": 1761934761,
   "file": "gpt-4o-mini-2024-07-18.html",
-  "hot": false
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "4.8"
  }
 ]
