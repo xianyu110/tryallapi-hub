@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-24 10:28",
+    "total": 279,
+    "added": [
+      "kling-video-v4.5-preview",
+      "pixverse-video-v7"
+    ],
+    "removed": [
+      "gpt-4.1-2025-04-14"
+    ],
+    "modified": []
+  }
+]

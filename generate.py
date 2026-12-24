@@ -657,6 +657,45 @@ by_vendor = defaultdict(list)
 for r in records:
     by_vendor[r["vendor"]].append(r)
 
+def _sync_section():
+    hist_path = os.path.join(ROOT, "sync-history.json")
+    events = []
+    if os.path.exists(hist_path):
+        try:
+            data = json.load(open(hist_path, encoding="utf-8"))
+            events = data.get("events", []) if isinstance(data, dict) else data
+        except Exception:
+            events = []
+
+    def _names(items, limit=8):
+        items = [str(x) for x in (items or [])]
+        if not items:
+            return "—"
+        shown = "、".join("`" + x + "`" for x in items[:limit])
+        return shown + (" 等 " + str(len(items)) + " 项" if len(items) > limit else "")
+
+    lines = [
+        "## 自动同步（GitHub Actions）",
+        "",
+        "- 工作流：[`.github/workflows/sync-models.yml`](.github/workflows/sync-models.yml)，每 3 小时检查一次 [`tryallapi.com/api/pricing`](https://tryallapi.com/api/pricing)；也支持在 Actions 页手动触发，或通过 `repository_dispatch`（`model-update`）即时触发。",
+        "- 流程：抓取实时数据 → 对比快照识别 **新增 / 下架 / 价格与配置变更** → 生成对应模型文章、首页、README、sitemap → 提交并部署 GitHub Pages → **自动向 IndexNow 提交变更 URL**。",
+        "- 安全阀：接口异常（模型数骤降）时直接中止、不覆盖已有数据；无任何变化时不产生提交、也不调用 IndexNow。",
+        "",
+    ]
+    recent = [ev for ev in events if isinstance(ev, dict)][-8:][::-1]
+    if recent:
+        lines += ["| 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |", "|---|---|---|---|"]
+        for ev in recent:
+            lines.append(
+                "| " + str(ev.get("at") or "—") + " | " + _names(ev.get("added")) +
+                " | " + _names(ev.get("removed")) + " | " + _names(ev.get("modified")) + " |"
+            )
+        lines.append("")
+    return lines
+
+
+sync_lines = _sync_section()
+
 readme_lines = [
     "# TryAllAPI 全模型实测汇总",
     "",
@@ -676,6 +715,7 @@ readme_lines = [
     "- **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段",
     "- **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用",
     "",
+    *sync_lines,
     "## 实操截图（真实浏览器现场截取）",
     "",
     "![模型广场首页](assets/pricing-home.png)",
@@ -756,6 +796,8 @@ readme_lines += [
     "- `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照",
     "- `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本",
     "- `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）",
+    "- `sync_models.py` / `.github/workflows/sync-models.yml`：每 3 小时检查新模型，发现新增 / 下架 / 变更后自动重建站点、部署并提交 IndexNow",
+    "- `sync-history.json`：自动同步的变更记录（渲染在 README「自动同步」表中）",
     "",
     "## 复现核验",
     "",
@@ -776,6 +818,24 @@ with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as f:
 
 with open(os.path.join(ASSETS, "models.json"), "w", encoding="utf-8") as f:
     json.dump(compact, f, ensure_ascii=False, indent=1)
+
+# ---------- sitemap.xml ----------
+SITE_ROOT = "https://xianyu110.github.io/tryallapi-hub"
+sm = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '  <url><loc>' + SITE_ROOT + '/</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>',
+]
+for r in records:
+    sm.append(
+        '  <url><loc>' + SITE_ROOT + '/models/' + r["file"] + '</loc><lastmod>' + VERIFIED_DATE +
+        '</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'
+    )
+sm.append('  <url><loc>' + SITE_ROOT + '/README.md</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>')
+sm.append('</urlset>')
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write("\n".join(sm) + "\n")
+print("sitemap urls:", len(records) + 2)
 
 print("generated:", len(records), "model pages + index.html")
 print("available:", available_count, "vendors:", len(vendor_counter), "latest:", latest_date)

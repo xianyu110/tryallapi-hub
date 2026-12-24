@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-24 10:27 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-24 10:39 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -14,6 +14,16 @@
 - **同步变更**：新增 `pixverse-video-v7`（PixVerse，2026-12-23 上架）；`gpt-4.1-2025-04-14` 已从价格接口下架，对应文章已移除
 - **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段
 - **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用
+
+## 自动同步（GitHub Actions）
+
+- 工作流：[`.github/workflows/sync-models.yml`](.github/workflows/sync-models.yml)，每 3 小时检查一次 [`tryallapi.com/api/pricing`](https://tryallapi.com/api/pricing)；也支持在 Actions 页手动触发，或通过 `repository_dispatch`（`model-update`）即时触发。
+- 流程：抓取实时数据 → 对比快照识别 **新增 / 下架 / 价格与配置变更** → 生成对应模型文章、首页、README、sitemap → 提交并部署 GitHub Pages → **自动向 IndexNow 提交变更 URL**。
+- 安全阀：接口异常（模型数骤降）时直接中止、不覆盖已有数据；无任何变化时不产生提交、也不调用 IndexNow。
+
+| 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
+|---|---|---|---|
+| 2026-12-24 10:28 | `kling-video-v4.5-preview`、`pixverse-video-v7` | `gpt-4.1-2025-04-14` | — |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -441,6 +451,8 @@ print(resp.choices[0].message.content)
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
 - `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）
+- `sync_models.py` / `.github/workflows/sync-models.yml`：每 3 小时检查新模型，发现新增 / 下架 / 变更后自动重建站点、部署并提交 IndexNow
+- `sync-history.json`：自动同步的变更记录（渲染在 README「自动同步」表中）
 
 ## 复现核验
 

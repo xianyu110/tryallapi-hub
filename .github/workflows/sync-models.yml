@@ -1,0 +1,105 @@
+name: Sync new models & notify IndexNow
+
+on:
+  schedule:
+    # 每 3 小时检查一次 TryAllAPI 模型目录（UTC 00:23 / 03:23 / ... / 21:23，即北京时间 08:23 / 11:23 / ...）
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "即使没有差异也强制重建并重新提交 IndexNow"
+        required: false
+        default: false
+        type: boolean
+  repository_dispatch:
+    types: [model-update]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      summary: ${{ steps.check.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check TryAllAPI for new models and rebuild site
+        id: check
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python sync_models.py --force
+          else
+            python sync_models.py
+          fi
+
+      - name: Commit synced site if changed
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: auto sync models (${{ steps.check.outputs.summary }})"
+          git push
+
+      - uses: actions/configure-pages@v6
+        if: steps.check.outputs.changed == 'true'
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.check.outputs.changed == 'true'
+        with:
+          path: .
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: [sync, deploy]
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 2
+      - name: Submit changed URLs to IndexNow
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 indexnow.py
+          else
+            python3 indexnow.py --only-changed
+          fi
