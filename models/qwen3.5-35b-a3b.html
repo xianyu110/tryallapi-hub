@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>qwen3.5-35b-a3b 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总</title>
-<meta name="description" content="qwen3.5-35b-a3b 国内可用吗？TryAllAPI 2026-12-24 实测在架：基准价 $0.25 / 1M tokens，国产折合约官方 1.5 折；官方价约 1.5 折 · 便宜实惠稳定。">
+<meta name="description" content="qwen3.5-35b-a3b 国内可用吗？TryAllAPI 2026-12-25 实测在架：基准价 $0.25 / 1M tokens，国产折合约官方 1.5 折；官方价约 1.5 折 · 便宜实惠稳定。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TryAllAPI 模型实测汇总">
 <meta property="og:title" content="qwen3.5-35b-a3b 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总">
-<meta property="og:description" content="qwen3.5-35b-a3b 国内可用吗？TryAllAPI 2026-12-24 实测在架：基准价 $0.25 / 1M tokens，国产折合约官方 1.5 折；官方价约 1.5 折 · 便宜实惠稳定。">
+<meta property="og:description" content="qwen3.5-35b-a3b 国内可用吗？TryAllAPI 2026-12-25 实测在架：基准价 $0.25 / 1M tokens，国产折合约官方 1.5 折；官方价约 1.5 折 · 便宜实惠稳定。">
 <meta property="og:url" content="https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 全模型实测汇总", "item": "https://xianyu110.github.io/tryallapi-hub/"}, {"@type": "ListItem", "position": 2, "name": "全部模型", "item": "https://xianyu110.github.io/tryallapi-hub/#directory"}, {"@type": "ListItem", "position": 3, "name": "qwen3.5-35b-a3b", "item": "https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html"}]}, {"@type": "Article", "headline": "qwen3.5-35b-a3b 实测与接入指南", "description": "qwen3.5-35b-a3b 国内可用吗？TryAllAPI 2026-12-24 实测在架：基准价 $0.25 / 1M tokens，国产折合约官方 1.5 折；官方价约 1.5 折 · 便宜实惠稳定。", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "qwen3.5-35b-a3b 是官方的几折？为什么便宜？", "acceptedAnswer": {"@type": "Answer", "text": "按官网「充值 1:1 对应美元额度」（1 元 = 1 美元额度）口径，qwen3.5-35b-a3b 基准价折合约官方 1.5 折。实际扣费 = 基准价 × 所选令牌分组倍率；价格核验于 2026-12-24，以 https://tryallapi.com/pricing 实时显示为准。"}}, {"@type": "Question", "name": "qwen3.5-35b-a3b 在 TryAllAPI 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "基准单价 $0.25 / 1M tokens（实际扣费 = 基准价 × 令牌分组倍率），可用 2 个令牌分组，最低为 Alibaba-2（×1.65）。价格核验于 2026-12-24，以 https://tryallapi.com/pricing 实时显示为准。"}}, {"@type": "Question", "name": "qwen3.5-35b-a3b 怎么接入？", "acceptedAnswer": {"@type": "Answer", "text": "使用 OpenAI 兼容 SDK：base_url 填 https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），model 填 qwen3.5-35b-a3b，填入控制台创建的 API Key 即可；本页附 Python 与 cURL 示例代码。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 全模型实测汇总", "item": "https://xianyu110.github.io/tryallapi-hub/"}, {"@type": "ListItem", "position": 2, "name": "全部模型", "item": "https://xianyu110.github.io/tryallapi-hub/#directory"}, {"@type": "ListItem", "position": 3, "name": "qwen3.5-35b-a3b", "item": "https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html"}]}, {"@type": "Article", "headline": "qwen3.5-35b-a3b 实测与接入指南", "description": "qwen3.5-35b-a3b 国内可用吗？TryAllAPI 2026-12-25 实测在架：基准价 $0.25 / 1M tokens，国产折合约官方 1.5 折；官方价约 1.5 折 · 便宜实惠稳定。", "inLanguage": "zh-CN", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "qwen3.5-35b-a3b 是官方的几折？为什么便宜？", "acceptedAnswer": {"@type": "Answer", "text": "按官网「充值 1:1 对应美元额度」（1 元 = 1 美元额度）口径，qwen3.5-35b-a3b 基准价折合约官方 1.5 折。实际扣费 = 基准价 × 所选令牌分组倍率；价格核验于 2026-12-25，以 https://tryallapi.com/pricing 实时显示为准。"}}, {"@type": "Question", "name": "qwen3.5-35b-a3b 在 TryAllAPI 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "基准单价 $0.25 / 1M tokens（实际扣费 = 基准价 × 令牌分组倍率），可用 2 个令牌分组，最低为 Alibaba-2（×1.65）。价格核验于 2026-12-25，以 https://tryallapi.com/pricing 实时显示为准。"}}, {"@type": "Question", "name": "qwen3.5-35b-a3b 怎么接入？", "acceptedAnswer": {"@type": "Answer", "text": "使用 OpenAI 兼容 SDK：base_url 填 https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），model 填 qwen3.5-35b-a3b，填入控制台创建的 API Key 即可；本页附 Python 与 cURL 示例代码。"}}]}]}</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
@@ -42,14 +42,14 @@
     <span class="badge purple">对话</span><span class="badge purple">识图</span><span class="badge purple">工具</span><span class="badge purple">256K</span>
   </div>
 </div>
-<div class="quick-answer" id="answer"><div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">实测 2026-12-24 · 数据来源 tryallapi.com/api/pricing</span></div><p class="qa-main">qwen3.5-35b-a3b 已在 TryAllAPI 上架（2026-12-24 实测），国产模型折合约官方 1.5 折；基准价 $0.25 / 1M tokens，便宜、实惠、稳定。</p><p class="qa-sub">按官网「充值 1:1 对应美元额度」口径（1 元 = 1 美元额度）折算约官方 1.5 折；实际扣费 = 基准价 × 所选令牌分组倍率。国内节点 https://api.tryallapi.com/v1 直连，低延迟。</p></div>
+<div class="quick-answer" id="answer"><div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">实测 2026-12-25 · 数据来源 tryallapi.com/api/pricing</span></div><p class="qa-main">qwen3.5-35b-a3b 已在 TryAllAPI 上架（2026-12-25 实测），国产模型折合约官方 1.5 折；基准价 $0.25 / 1M tokens，便宜、实惠、稳定。</p><p class="qa-sub">按官网「充值 1:1 对应美元额度」口径（1 元 = 1 美元额度）折算约官方 1.5 折；实际扣费 = 基准价 × 所选令牌分组倍率。国内节点 https://api.tryallapi.com/v1 直连，低延迟。</p></div>
 <div class="toc">
   <a href="#answer">一句话答案</a><a href="#info">基本信息</a><a href="#proof">实操图</a><a href="#code">接入代码</a>
   <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
 </div>
 
 <div class="note ok"><strong>国产模型 · 官方价约 1.5 折：便宜、实惠、稳定</strong><br>官方同源能力，按官网「充值 1:1 对应美元额度」口径折算约官方 <strong>1.5 折</strong>；国内节点直连、低延迟，人民币充值，价格透明稳定。</div>
-<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-24 18:32 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 2 个令牌分组，端点类型：openai。</div>
+<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-25 02:50 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 2 个令牌分组，端点类型：openai。</div>
 
 <h2><span class="sec-num">01</span>模型基本信息</h2>
 <div id="info"></div>
@@ -99,14 +99,14 @@ print(resp.choices[0].message.content)</pre></div><div class="code-block"><div c
 <div id="faq"></div><h2><span class="sec-num">04</span>常见问题</h2>
 <details class="faq"><summary>这个国产模型是官方的几折？为什么更便宜？</summary><div class="faq-body">按官网「充值 1:1 对应美元额度」口径，该模型基准价约折合官方价 <strong>1.5 折</strong>。实际扣费 = 基准价 × 所选令牌分组倍率，以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</div></details>
 <details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
-<details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 2026-12-24 的核验快照。</div></details>
+<details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 2026-12-25 的核验快照。</div></details>
 
 <div id="related"></div><h2><span class="sec-num">05</span>同厂商相关模型</h2>
 <div class="model-grid"><a class="mcard" href="happywan-prime.html"><div class="top"><span class="name">happywan-prime</span></div><div class="vendor">音视频</div><div class="meta"><span>$0.068 / 秒</span></div></a><a class="mcard" href="happywan.html"><div class="top"><span class="name">happywan</span></div><div class="vendor">音视频</div><div class="meta"><span>$0.05 / 秒</span></div></a><a class="mcard" href="qwen4-max.html"><div class="top"><span class="name">qwen4-max</span></div><div class="vendor">对话</div><div class="meta"><span>$1.5 / 1M tokens</span></div></a><a class="mcard" href="qwen3.8-omni-flash-realtime.html"><div class="top"><span class="name">qwen3.8-omni-flash-realtime</span></div><div class="vendor">音视频</div><div class="meta"><span>$0.23 / 1M tokens</span></div></a></div>
 
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2026-12-24 18:32 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2026-12-25 02:50 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
 <div class="lightbox" id="lightbox"><img alt="大图预览"></div>

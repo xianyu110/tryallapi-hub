@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-24 18:32 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-25 02:50 GMT+8 · **280 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🧭 [方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html) ｜ 🤖 [llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-25 02:50 | `gpt-4.1-2025-04-14` | — | `deepseek-v4.1-flash-1214`、`gemini-3-flash-preview`、`gpt-4.1`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4o-2024-08-06`、`gpt-4o-2024-11-20`、`gpt-4o-mini` 等 15 项 |
 | 2026-12-24 18:32 | — | — | `deepseek-v4.1-flash-1214`、`doubao-seedance-2-6-261215`、`gemini-3-flash-preview`、`gemini-3.8-flash`、`gemini-4-hydrogen`、`gemini-helium`、`gemini-nano-banana-2.1`、`gpt-4.1` 等 20 项 |
 | 2026-12-24 10:28 | `kling-video-v4.5-preview`、`pixverse-video-v7` | `gpt-4.1-2025-04-14` | — |
 
@@ -109,11 +110,11 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（279 篇）
+## 全部模型介绍文章（280 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
-### OpenAI（51 篇 · 国内直连 · 免魔法免翻墙）
+### OpenAI（52 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`gpt-6.3-astra`](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.3-astra.html) — GPT-6.3 Astra 是一个用于复杂编码、视觉设计和研究的推理模型。它可以遵循您的项目约定，检查其工作，并在检查失败时尝试不同的方法。（$8 / 1M tokens · 2026-12-12）
 - [`gpt-6.2-sol`](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.2-sol.html) — GPT-6.2 Sol 支持文本和图像输入，并输出文本。可通过 Responses API 将其与网页搜索、计算机操作等工具配合使用。（$2 / 1M tokens · 2026-11-18）
@@ -159,6 +160,7 @@
 - [`text-embedding-3-small`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-small.html) — OpenAI的第三代嵌入模型——比第二代更快、更便宜，适合大多数任务。（$0.02 / 1M tokens · 2025-11-01）
 - [`gpt-4o-mini-tts`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-tts.html) — GPT-4o mini TTS 是一个基于 GPT-4o mini 的文本转语音模型，具有快速且强大的语言处理能力。它将文本转换为自然听起来的语…（$0.6 / 1M tokens · 2025-11-01）
 - [`text-embedding-3-large`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-large.html) — OpenAI的第三代嵌入模型，比小型版本更强大，适用于需要最大性能的任务。（$0.13 / 1M tokens · 2025-11-01）
+- [`gpt-4.1-2025-04-14`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-2025-04-14.html) — GPT-4.1-2025-04-14：OpenAI的旗舰模型，具有强大的编码能力和1M令牌上下文窗口。（$2 / 1M tokens · 2025-11-01）
 - [`text-embedding-ada-002`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-ada-002.html) — 基于Ada的文本嵌入模型，针对广泛的自然语言处理任务进行了优化。（$0.1 / 1M tokens · 2025-11-01）
 - [`o4-mini`](https://xianyu110.github.io/tryallapi-hub/models/o4-mini.html) — o4-mini 是 OpenAI 最新的高效推理模型，提供低延迟和高质量，并支持多模态输入。（$1.1 / 1M tokens · 2025-11-01）
 - [`o1-2024-12-17`](https://xianyu110.github.io/tryallapi-hub/models/o1-2024-12-17.html) — o1 完整版本。在回答之前花更多时间思考（形成思维链），使其更适合复杂推理任务，特别是在科学和数学方面。（$15 / 1M tokens · 2025-11-01）
@@ -482,7 +484,7 @@ print(resp.choices[0].message.content)
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
 - `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
-- `models/`：每个模型一篇独立 HTML（共 279 篇，含「一句话答案」与 JSON-LD）
+- `models/`：每个模型一篇独立 HTML（共 280 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本

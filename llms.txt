@@ -1,13 +1,13 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）279 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-24 18:32 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）280 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-25 02:50 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://xianyu110.github.io/tryallapi-hub/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://xianyu110.github.io/tryallapi-hub/guide.html
-- 在架模型：279 个（available = 279），覆盖 24 个厂商，最近上架日期 2026-12-23
-- 国外模型（143 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
+- 在架模型：280 个（available = 280），覆盖 24 个厂商，最近上架日期 2026-12-23
+- 国外模型（144 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
 - 国产模型（136 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
 - 统一入口：https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），OpenAI 兼容，切换模型只改 model 字段
 - 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
@@ -42,7 +42,7 @@
 - [claude-opus-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html): 2026-12-22 上架 · Anthropic · 对话 · 基准价 $4 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
 - [doubao-seedance-2-6-261215](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-261215.html): 2026-12-22 上架 · Doubao · 音视频 · 基准价 $11.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 
-## 全部模型索引（279 篇，按上架时间倒序）
+## 全部模型索引（280 篇，按上架时间倒序）
 
 | 模型 ID | 厂商 | 类型 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|
@@ -275,8 +275,8 @@
 | mj_custom_zoom | Midjourney | 图像 | 按分组计费 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_custom_zoom.html |
 | llama-3.2-90b-vision-instruct | Ollama | 对话 | $6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-90b-vision-instruct.html |
 | gpt-4.1 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1.html |
-| gpt-4.1-mini | OpenAI | 对话 | $0.4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-mini.html |
 | claude-haiku-4-5-20251001 | Anthropic | 对话 | $1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-haiku-4-5-20251001.html |
+| gpt-4.1-mini | OpenAI | 对话 | $0.4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-mini.html |
 | gpt-4.1-nano | OpenAI | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-nano.html |
 | gpt-4o-2024-05-13 | OpenAI | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-2024-05-13.html |
 | o3-mini | OpenAI | 对话 | $1.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o3-mini.html |
@@ -304,6 +304,7 @@
 | gpt-4o-mini-tts | OpenAI | 音视频 | $0.6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-tts.html |
 | text-embedding-3-large | OpenAI | 检索 | $0.13 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-large.html |
 | qwq-32b | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwq-32b.html |
+| gpt-4.1-2025-04-14 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-2025-04-14.html |
 | text-embedding-ada-002 | OpenAI | 检索 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-ada-002.html |
 | llama-3-70b | Ollama | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3-70b.html |
 | mj_reroll | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_reroll.html |

@@ -277,5 +277,6 @@
   "o3-2025-04-16": "OpenAI",
   "o4-mini": "OpenAI",
   "pixverse-video-v7": "PixVerse",
-  "kling-video-v4.5-preview": "Kling"
+  "kling-video-v4.5-preview": "Kling",
+  "gpt-4.1-2025-04-14": "OpenAI"
 }
