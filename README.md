@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-23 15:44 GMT+8 · **278 个模型全部 `available = true`** · 24 个厂商 · 8 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-24 10:27 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -10,6 +10,8 @@
 
 - **最新 GPT 已在架**：`gpt-6.3-astra`（2026-12-12 上架）、`gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-astra` 等
 - **最新 Claude 已在架**：`claude-opus-5-6`、`claude-sonnet-5-6`（2026-12-22 上架）、`claude-opus-5-5`、`claude-fable-5-2`、`claude-sonnet-5-5`、`claude-haiku-5-5` 等
+- **可灵 4.5 Preview 已上架**：`kling-video-v4.5-preview`（2026-12-23 上架）单次直出 3～45 秒、音画一体，支持 480p 样片 → 1080p 正片，基准价 $0.066/秒（480p 档）
+- **同步变更**：新增 `pixverse-video-v7`（PixVerse，2026-12-23 上架）；`gpt-4.1-2025-04-14` 已从价格接口下架，对应文章已移除
 - **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段
 - **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用
 
@@ -23,6 +25,21 @@
 |---|---|
 | ![gpt-6.3-astra](assets/search-gpt-6-3-astra.png) | ![claude-opus-5-6](assets/search-claude-opus-5-6.png) |
 | ![claude-sonnet-5-6](assets/search-claude-sonnet-5-6.png) | ![claude-opus-5-5](assets/search-claude-opus-5-5.png) |
+
+可灵 4.5 Preview（`kling-video-v4.5-preview`）实测搜索截图：
+
+![kling-video-v4.5-preview](assets/search-kling-v45-preview.png)
+
+## 最新上架：可灵 4.5 Preview（Kling 4.5）
+
+| 项目 | 内容 |
+|---|---|
+| 模型 ID | `kling-video-v4.5-preview`（快手可灵 2026-12-14 发布，TryAllAPI 2026-12-23 上架） |
+| 能力 | 单次直出 3～45 秒；音画一体（26 种语言和方言对白）；480p 样片 → 1080p 正片两段式 |
+| 端点 | 文生视频 `POST /kling/v1/videos/text2video`；图生视频 `POST /kling/v1/videos/image2video`；样片转正片 `POST /kling/v1/videos/draft2video` |
+| 计价 | 按秒；480p 样片基准 $0.066/秒，1080p 正片约 $0.246/秒；Kling-2 ×1.87、Kling-3 ×2.09 |
+| 可用分组 | Kling-2、Kling-3 |
+| 实测文章 | [kling-video-v4.5-preview 专文（含两档计价、参数要点与可运行代码）](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html) |
 
 ## 最新 GPT / Claude 重点文章
 
@@ -48,11 +65,11 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（278 篇）
+## 全部模型介绍文章（279 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
-### OpenAI（52 篇）
+### OpenAI（51 篇）
 
 - [`gpt-6.3-astra`](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.3-astra.html) — GPT-6.3 Astra 是一个用于复杂编码、视觉设计和研究的推理模型。它可以遵循您的项目约定，检查其工作，并在检查失败时尝试不同的方法。（$8 / 1M tokens · 2026-12-12）
 - [`gpt-6.2-sol`](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.2-sol.html) — GPT-6.2 Sol 支持文本和图像输入，并输出文本。可通过 Responses API 将其与网页搜索、计算机操作等工具配合使用。（$2 / 1M tokens · 2026-11-18）
@@ -86,8 +103,8 @@
 - [`gpt-5.1`](https://xianyu110.github.io/tryallapi-hub/models/gpt-5.1.html) — GPT-5.1：一个更智能、更具对话性的ChatGPT。最常用的模型，现在更加温暖、更智能，并且更擅长遵循您的指示。（$1.25 / 1M tokens · 2025-11-13）
 - [`gpt-4.1`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1.html) — GPT-4.1 是由 OpenAI 提供的 AI 模型。（$2 / 1M tokens · 2025-11-01）
 - [`gpt-4.1-mini`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-mini.html) — GPT-4.1 mini 是由 OpenAI 提供的 AI 模型。（$0.4 / 1M tokens · 2025-11-01）
-- [`gpt-4o-2024-05-13`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-2024-05-13.html) — GPT-4o 是 OpenAI 最先进的多模态模型，比 GPT-4 Turbo 更快、更便宜，并具有更强的视觉能力。该模型具有 128K 的上下…（$5 / 1M tokens · 2025-11-01）
 - [`gpt-4.1-nano`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-nano.html) — GPT-4.1 nano 是由 OpenAI 提供的 AI 模型。（$0.1 / 1M tokens · 2025-11-01）
+- [`gpt-4o-2024-05-13`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-2024-05-13.html) — GPT-4o 是 OpenAI 最先进的多模态模型，比 GPT-4 Turbo 更快、更便宜，并具有更强的视觉能力。该模型具有 128K 的上下…（$5 / 1M tokens · 2025-11-01）
 - [`o3-mini`](https://xianyu110.github.io/tryallapi-hub/models/o3-mini.html) — o3-mini 是 OpenAI 最新的小型推理模型，针对编码、数学和科学任务进行了优化。它的响应速度比 o1-mini 更快，并且在更高的推理…（$1.1 / 1M tokens · 2025-11-01）
 - [`gpt-4o`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4o.html) — GPT-4o 是 OpenAI 提供的 AI 模型。（$2.5 / 1M tokens · 2025-11-01）
 - [`o3-mini-2025-01-31`](https://xianyu110.github.io/tryallapi-hub/models/o3-mini-2025-01-31.html) — o3-mini 是 OpenAI 最新的小型推理模型，针对编码、数学和科学任务进行了优化。o3-mini 的响应速度比 o1-mini 更快，并…（$1.1 / 1M tokens · 2025-11-01）
@@ -98,7 +115,6 @@
 - [`text-embedding-3-small`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-small.html) — OpenAI的第三代嵌入模型——比第二代更快、更便宜，适合大多数任务。（$0.02 / 1M tokens · 2025-11-01）
 - [`gpt-4o-mini-tts`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-tts.html) — GPT-4o mini TTS 是一个基于 GPT-4o mini 的文本转语音模型，具有快速且强大的语言处理能力。它将文本转换为自然听起来的语…（$0.6 / 1M tokens · 2025-11-01）
 - [`text-embedding-3-large`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-large.html) — OpenAI的第三代嵌入模型，比小型版本更强大，适用于需要最大性能的任务。（$0.13 / 1M tokens · 2025-11-01）
-- [`gpt-4.1-2025-04-14`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-2025-04-14.html) — GPT-4.1-2025-04-14：OpenAI的旗舰模型，具有强大的编码能力和1M令牌上下文窗口。（$2 / 1M tokens · 2025-11-01）
 - [`text-embedding-ada-002`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-ada-002.html) — 基于Ada的文本嵌入模型，针对广泛的自然语言处理任务进行了优化。（$0.1 / 1M tokens · 2025-11-01）
 - [`o4-mini`](https://xianyu110.github.io/tryallapi-hub/models/o4-mini.html) — o4-mini 是 OpenAI 最新的高效推理模型，提供低延迟和高质量，并支持多模态输入。（$1.1 / 1M tokens · 2025-11-01）
 - [`o1-2024-12-17`](https://xianyu110.github.io/tryallapi-hub/models/o1-2024-12-17.html) — o1 完整版本。在回答之前花更多时间思考（形成思维链），使其更适合复杂推理任务，特别是在科学和数学方面。（$15 / 1M tokens · 2025-11-01）
@@ -204,6 +220,26 @@
 - [`doubao-seedream-4-0-250828`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-4-0-250828.html) — Seedream 4.0 是字节跳动推出的多模态图像生成模型。在统一框架内，它集成了文本到图像、图像编辑和多图像合成：每次输入最多接受 10 张…（$0.03 / 张 · 2025-11-01）
 - [`doubao-seedream-3-0-t2i-250415`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-3-0-t2i-250415.html) — Seedream 3.0 是一个支持中文和英文的双语图像生成基础模型，具有原生高分辨率支持。其整体能力与 GPT-4o 相当，位于全球顶尖水平。…（$0.015 / 次 · 2025-11-01）
 
+### Kling（17 篇）
+
+- [`kling-video-v4.5-preview`](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html) — Kling 4.5 Preview 是快手可灵 AI 于 2026 年 12 月 14 日发布的最新视频生成模型，支持单次直出 3～45 秒、音…（$0.066 / 秒 · 2026-12-23）
+- [`kling-image-v4`](https://xianyu110.github.io/tryallapi-hub/models/kling-image-v4.html) — 专业旗舰生图模型，原生支持 2K / 4K / 8K 输出，大幅提升画面真实感、材质光影、文字渲染与主体一致性；支持文生图、图生图、多参考图、系…（$0.063 / 张 · 2026-12-14）
+- [`kling-video-v4-flash`](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4-flash.html) — Kling 4.0 Flash，快手可灵 Kling 4.0 系列的轻量版视频生成模型，面向高频创作场景，主打生成速度与性价比。支持文生视频、图…（$0.094 / 秒 · 2026-11-12）
+- [`kling-video-v4`](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.html) — 快手可灵新一代视频生成模型，主打真实、可控、专业。重点攻克大幅度动态与复杂运镜，高速运动、跟拍、环绕等镜头下画面稳定连贯；单次原生生成 3–30…（$0.157 / 秒 · 2026-10-30）
+- [`kling-3.0-turbo`](https://xianyu110.github.io/tryallapi-hub/models/kling-3.0-turbo.html) — Kling-3.0-Turbo 是快手可灵推出的轻量化极速视频生成模型，在保障人物动作稳定连贯的前提下大幅提升出片速度，降低调用成本，适合大批量…（$0.117648 / 秒 · 2026-08-06）
+- [`kling-advanced-custom-elements`](https://xianyu110.github.io/tryallapi-hub/models/kling-advanced-custom-elements.html) — Kling官方主题创建服务已升级到新版本（支持3秒–8秒）。（$0.0014706 / 次 · 2026-04-02）
+- [`kling-custom-elements`](https://xianyu110.github.io/tryallapi-hub/models/kling-custom-elements.html) — Kling的创建主题功能（支持3秒到8秒）。（$0.0014706 / 次 · 2026-01-09）
+- [`kling-omni-video`](https://xianyu110.github.io/tryallapi-hub/models/kling-omni-video.html) — Kling O1 采用多模态视觉语言 (MVL) 哲学，使用自然语言作为语义基础，结合视频、图像和主题等多模态描述，以准确理解您的意图——使操作…（$0.088236 / 秒 · 2026-01-09）
+- [`kling-motion-control`](https://xianyu110.github.io/tryallapi-hub/models/kling-motion-control.html) — Kling 2.6 动态控制 AI 动作转移技术 — 真实动作，精确控制。将参考视频中的精确动作转移到静态角色图像上。一次性生成最长 30 秒的…（$0.07355 / 秒 · 2026-01-08）
+- [`kling-custom-voices`](https://xianyu110.github.io/tryallapi-hub/models/kling-custom-voices.html) — 一个自定义语音创建模型，允许用户通过上传音频文件或使用现有视频中的音频来创建个性化的语音档案。创建的自定义语音可以用于后续的文本转语音合成、配音…（$0.007353 / 次 · 2025-12-18）
+- [`kling-audio`](https://xianyu110.github.io/tryallapi-hub/models/kling-audio.html) — 一个支持文本到音效和视频配音的AI音频生成模型。根据文本描述生成音效或自动为视频配音。适用于声音设计和视频后期制作。（$0.007353 / 次 · 2025-12-18）
+- [`kling-advanced-lip-sync`](https://xianyu110.github.io/tryallapi-hub/models/kling-advanced-lip-sync.html) — 一个先进的唇动同步模型，具有面部检测和唇动同步能力。提供高精度的唇同步，实现自然、真实的语音。面部检测按调用计费；唇动同步按5秒单位计费。（$0.07353 / 5_seconds · 2025-12-18）
+- [`kling-multi-elements`](https://xianyu110.github.io/tryallapi-hub/models/kling-multi-elements.html) — 一种多元素合成模型，智能地在视频中混合多个元素，以实现复杂的创意制作。专为需要多层次、多元素合成的高级视频创作而设计。（$0.44118 / 次 · 2025-12-18）
+- [`kling-avatar-image2video`](https://xianyu110.github.io/tryallapi-hub/models/kling-avatar-image2video.html) — 一个数字化头像视频生成模型，将静态肖像图像转换为动态对话视频。支持标准（std）和高质量（pro）模式，按秒计费。适用于虚拟主持人、视频配音和数…（$0.058824 / 秒 · 2025-12-18）
+- [`kling-image-recognize`](https://xianyu110.github.io/tryallapi-hub/models/kling-image-recognize.html) — 一个智能图像识别模型，分析和识别上传图像中的内容，提取关键信息、对象、场景和其他元素。（$0.014706 / 次 · 2025-12-18）
+- [`kling-effects`](https://xianyu110.github.io/tryallapi-hub/models/kling-effects.html) — Kling AI 特效中心提供 136 种以上创意视频特效，包括节日主题、动态特效和风格迁移。定价根据场景而异，每次使用从 1 到 7 人民币不…（$0.14706 / 次 · 2025-11-01）
+- [`kling-video`](https://xianyu110.github.io/tryallapi-hub/models/kling-video.html) — 支持文本到视频、图像到视频和视频续播的AI视频生成模型。提供多个版本，包括Video-O1和V1.0至V2.6，具有标准（std）和高质量（pr…（$0.14706 / 次 · 2025-11-01）
+
 ### Anthropic（16 篇）
 
 - [`claude-sonnet-5-6`](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html) — Claude Sonnet 5.6 专为范围明确的编码、智能体和企业工作负载而构建。典型用途包括错误修复、针对性代码生成、数据分析、内容创作、视…（$2 / 1M tokens · 2026-12-22）
@@ -222,25 +258,6 @@
 - [`claude-opus-4-6`](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-6.html) — Claude Opus 4.6 是 Anthropic 最新的旗舰 AI 模型，在专业任务处理、长文本理解和多代理协作方面取得了重大进展。(温馨…（$5 / 1M tokens · 2026-02-06）
 - [`claude-opus-4-5-20251101`](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-5-20251101.html) — Claude Opus 4.5 是我们迄今为止最智能的模型。它在编码、代理任务、计算机使用和企业工作流程方面设定了新的基准。Opus 4.5 代…（$5 / 1M tokens · 2025-11-26）
 - [`claude-haiku-4-5-20251001`](https://xianyu110.github.io/tryallapi-hub/models/claude-haiku-4-5-20251001.html) — Claude Haiku 4.5 是最快且最具成本效益的模型，在编码、计算机使用和代理任务上与 Sonnet 4 相匹配。(温馨提示 claud…（$1 / 1M tokens · 2025-11-01）
-
-### Kling（16 篇）
-
-- [`kling-image-v4`](https://xianyu110.github.io/tryallapi-hub/models/kling-image-v4.html) — 专业旗舰生图模型，原生支持 2K / 4K / 8K 输出，大幅提升画面真实感、材质光影、文字渲染与主体一致性；支持文生图、图生图、多参考图、系…（$0.063 / 张 · 2026-12-14）
-- [`kling-video-v4-flash`](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4-flash.html) — Kling 4.0 Flash，快手可灵 Kling 4.0 系列的轻量版视频生成模型，面向高频创作场景，主打生成速度与性价比。支持文生视频、图…（$0.094 / 秒 · 2026-11-12）
-- [`kling-video-v4`](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.html) — 快手可灵新一代视频生成模型，主打真实、可控、专业。重点攻克大幅度动态与复杂运镜，高速运动、跟拍、环绕等镜头下画面稳定连贯；单次原生生成 3–30…（$0.157 / 秒 · 2026-10-30）
-- [`kling-3.0-turbo`](https://xianyu110.github.io/tryallapi-hub/models/kling-3.0-turbo.html) — Kling-3.0-Turbo 是快手可灵推出的轻量化极速视频生成模型，在保障人物动作稳定连贯的前提下大幅提升出片速度，降低调用成本，适合大批量…（$0.117648 / 秒 · 2026-08-06）
-- [`kling-advanced-custom-elements`](https://xianyu110.github.io/tryallapi-hub/models/kling-advanced-custom-elements.html) — Kling官方主题创建服务已升级到新版本（支持3秒–8秒）。（$0.0014706 / 次 · 2026-04-02）
-- [`kling-custom-elements`](https://xianyu110.github.io/tryallapi-hub/models/kling-custom-elements.html) — Kling的创建主题功能（支持3秒到8秒）。（$0.0014706 / 次 · 2026-01-09）
-- [`kling-omni-video`](https://xianyu110.github.io/tryallapi-hub/models/kling-omni-video.html) — Kling O1 采用多模态视觉语言 (MVL) 哲学，使用自然语言作为语义基础，结合视频、图像和主题等多模态描述，以准确理解您的意图——使操作…（$0.088236 / 秒 · 2026-01-09）
-- [`kling-motion-control`](https://xianyu110.github.io/tryallapi-hub/models/kling-motion-control.html) — Kling 2.6 动态控制 AI 动作转移技术 — 真实动作，精确控制。将参考视频中的精确动作转移到静态角色图像上。一次性生成最长 30 秒的…（$0.07355 / 秒 · 2026-01-08）
-- [`kling-custom-voices`](https://xianyu110.github.io/tryallapi-hub/models/kling-custom-voices.html) — 一个自定义语音创建模型，允许用户通过上传音频文件或使用现有视频中的音频来创建个性化的语音档案。创建的自定义语音可以用于后续的文本转语音合成、配音…（$0.007353 / 次 · 2025-12-18）
-- [`kling-audio`](https://xianyu110.github.io/tryallapi-hub/models/kling-audio.html) — 一个支持文本到音效和视频配音的AI音频生成模型。根据文本描述生成音效或自动为视频配音。适用于声音设计和视频后期制作。（$0.007353 / 次 · 2025-12-18）
-- [`kling-advanced-lip-sync`](https://xianyu110.github.io/tryallapi-hub/models/kling-advanced-lip-sync.html) — 一个先进的唇动同步模型，具有面部检测和唇动同步能力。提供高精度的唇同步，实现自然、真实的语音。面部检测按调用计费；唇动同步按5秒单位计费。（$0.07353 / 5_seconds · 2025-12-18）
-- [`kling-multi-elements`](https://xianyu110.github.io/tryallapi-hub/models/kling-multi-elements.html) — 一种多元素合成模型，智能地在视频中混合多个元素，以实现复杂的创意制作。专为需要多层次、多元素合成的高级视频创作而设计。（$0.44118 / 次 · 2025-12-18）
-- [`kling-avatar-image2video`](https://xianyu110.github.io/tryallapi-hub/models/kling-avatar-image2video.html) — 一个数字化头像视频生成模型，将静态肖像图像转换为动态对话视频。支持标准（std）和高质量（pro）模式，按秒计费。适用于虚拟主持人、视频配音和数…（$0.058824 / 秒 · 2025-12-18）
-- [`kling-image-recognize`](https://xianyu110.github.io/tryallapi-hub/models/kling-image-recognize.html) — 一个智能图像识别模型，分析和识别上传图像中的内容，提取关键信息、对象、场景和其他元素。（$0.014706 / 次 · 2025-12-18）
-- [`kling-effects`](https://xianyu110.github.io/tryallapi-hub/models/kling-effects.html) — Kling AI 特效中心提供 136 种以上创意视频特效，包括节日主题、动态特效和风格迁移。定价根据场景而异，每次使用从 1 到 7 人民币不…（$0.14706 / 次 · 2025-11-01）
-- [`kling-video`](https://xianyu110.github.io/tryallapi-hub/models/kling-video.html) — 支持文本到视频、图像到视频和视频续播的AI视频生成模型。提供多个版本，包括Video-O1和V1.0至V2.6，具有标准（std）和高质量（pr…（$0.14706 / 次 · 2025-11-01）
 
 ### Minimax（14 篇）
 
@@ -289,8 +306,9 @@
 - [`llama-3.2-11b-vision-instruct`](https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-11b-vision-instruct.html) — Meta的11B参数Llama 3.2指令调优模型，一个轻量级对话模型。（$2 / 1M tokens · 2025-11-01）
 - [`llama-3.2-1b-instruct`](https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-1b-instruct.html) — Meta的10亿参数指令调优Llama 3.2，一个超轻量级对话模型。（$0.5 / 1M tokens · 2025-11-01）
 
-### PixVerse（10 篇）
+### PixVerse（11 篇）
 
+- [`pixverse-video-v7`](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html) — PixVerse V7 是 PixVerse 推出的新一代视频生成模型，支持文生视频、图生视频与参考生视频（Fusion）三种模式，可生成 3–…（$0.036 / 秒 · 2026-12-23）
 - [`pixverse-image-template`](https://xianyu110.github.io/tryallapi-hub/models/pixverse-image-template.html) — 与基于视频的模板不同，这是一个围绕图像构建的AI模板系统——只需上传您的照片即可即时生成沉浸式AI内容体验。（$0.00431003 / credit · 2026-05-28）
 - [`pixverse-modify`](https://xianyu110.github.io/tryallapi-hub/models/pixverse-modify.html) — 修改功能允许您编辑现有视频的任何部分——添加、替换、删除或修改元素，或更改整体风格。它帮助您快速制作衍生作品，将一个视频转变为许多新的创意可能性…（$0.00431003 / credit · 2026-05-28）
 - [`pixverse-mimic`](https://xianyu110.github.io/tryallapi-hub/models/pixverse-mimic.html) — Mimic 将参考视频中的动作转移到目标角色图像上，以重现和重建动作。提供一段舞蹈（或动作）参考视频和一个角色图像；Mimic 分析动作序列并在…（$0.00431003 / credit · 2026-05-28）
@@ -418,13 +436,11 @@ print(resp.choices[0].message.content)
 ## 仓库文件
 
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
-- `models/`：每个模型一篇独立 HTML（共 278 篇）
-- `assets/`：样式、交互脚本、8 张实操截图、精简模型数据
+- `models/`：每个模型一篇独立 HTML（共 279 篇）
+- `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
 - `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）
-- `indexnow.py` / `indexnow-meta.json` / `sitemap.xml` / `robots.txt` / `242e1a20cabe6b6682f9661328f8542f.txt`：IndexNow 密钥与提交脚本
-- `.github/workflows/pages.yml`：推送到 `main` 自动部署 Pages，部署成功后自动向 IndexNow 提交变更 URL（`--only-changed`；手动触发时提交全站 280 个 URL）
 
 ## 复现核验
 
@@ -435,7 +451,6 @@ python fetch_vendors.py
 python capture.py
 python generate.py
 python verify.py
-python indexnow.py --dry-run   # 试运行 IndexNow 提交，去掉 --dry-run 即真实提交
 ```
 
 > **免责声明：** TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 等模型原厂官方服务；价格与可用性以官网实时页面为准，请勿提交真实 API Key。

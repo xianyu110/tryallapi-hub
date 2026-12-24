@@ -1,5 +1,31 @@
 [
  {
+  "name": "pixverse-video-v7",
+  "vendor": "PixVerse",
+  "type": "音视频",
+  "desc": "PixVerse V7 是 PixVerse 推出的新一代视频生成模型，支持文生视频、图生视频与参考生视频（Fusion）三种模式，可生成 3–60 秒、最高 2K 分辨率的视频。",
+  "tags": "视频,参考生视频",
+  "price": 0.036,
+  "unit": "second",
+  "groups": 1,
+  "created": 1798015284,
+  "file": "pixverse-video-v7.html",
+  "hot": true
+ },
+ {
+  "name": "kling-video-v4.5-preview",
+  "vendor": "Kling",
+  "type": "音视频",
+  "desc": "Kling 4.5 Preview 是快手可灵 AI 于 2026 年 12 月 14 日发布的最新视频生成模型，支持单次直出 3～45 秒、音画一体（含 26 种语言和方言对白），并可用 480p 样片模式先验证创意再出 1080p 正片。",
+  "tags": "异步,视频,首尾帧",
+  "price": 0.066,
+  "unit": "second",
+  "groups": 2,
+  "created": 1797992545,
+  "file": "kling-video-v4.5-preview.html",
+  "hot": true
+ },
+ {
   "name": "muse-video-2.0",
   "vendor": "Muse",
   "type": "音视频",
@@ -254,7 +280,7 @@
   "tags": "对话,工具,识图,1M",
   "price": 1.5,
   "unit": "1M_tokens",
-  "groups": 5,
+  "groups": 6,
   "created": 1795076809,
   "file": "qwen4-max.html",
   "hot": true
@@ -592,7 +618,7 @@
   "tags": "对话,工具,识图,思考,1M,联网",
   "price": 1,
   "unit": "1M_tokens",
-  "groups": 8,
+  "groups": 9,
   "created": 1793080675,
   "file": "gpt-6.1-terra.html",
   "hot": true
@@ -670,7 +696,7 @@
   "tags": "音频",
   "price": 0.5,
   "unit": "1M_tokens",
-  "groups": 5,
+  "groups": 3,
   "created": 1791622882,
   "file": "gemini-3.8-flash-tts.html",
   "hot": false
@@ -865,7 +891,7 @@
   "tags": "对话,工具,识图,思考,500K",
   "price": 2,
   "unit": "1M_tokens",
-  "groups": 3,
+  "groups": 2,
   "created": 1790043264,
   "file": "grok-4.7.html",
   "hot": false
@@ -1034,7 +1060,7 @@
   "tags": "对话,工具,1M",
   "price": 0.15,
   "unit": "1M_tokens",
-  "groups": 4,
+  "groups": 2,
   "created": 1787824374,
   "file": "qwen3.8-flash.html",
   "hot": false
@@ -1112,7 +1138,7 @@
   "tags": "对话,工具,识图,思考,500K",
   "price": 2,
   "unit": "1M_tokens",
-  "groups": 3,
+  "groups": 2,
   "created": 1787711044,
   "file": "grok-4.6.html",
   "hot": false
@@ -1138,7 +1164,7 @@
   "tags": "对话,工具,1M",
   "price": 1.4,
   "unit": "1M_tokens",
-  "groups": 4,
+  "groups": 5,
   "created": 1787710372,
   "file": "glm-5.3.html",
   "hot": false
@@ -1723,7 +1749,7 @@
   "tags": "对话,工具,思考,1M",
   "price": 1.25,
   "unit": "1M_tokens",
-  "groups": 4,
+  "groups": 3,
   "created": 1778649055,
   "file": "grok-4.3.html",
   "hot": false
@@ -1879,7 +1905,7 @@
   "tags": "音频",
   "price": 1,
   "unit": "1M_tokens",
-  "groups": 3,
+  "groups": 2,
   "created": 1776924891,
   "file": "gemini-3.1-flash-tts-preview.html",
   "hot": false
@@ -2204,7 +2230,7 @@
   "tags": "对话,识图,1M",
   "price": 0.25,
   "unit": "1M_tokens",
-  "groups": 3,
+  "groups": 2,
   "created": 1772601526,
   "file": "gemini-3.1-flash-lite-preview.html",
   "hot": false
@@ -2672,7 +2698,7 @@
   "tags": "对话,识图,工具,1M",
   "price": 0.5,
   "unit": "1M_tokens",
-  "groups": 4,
+  "groups": 7,
   "created": 1766025012,
   "file": "gemini-3-flash-preview.html",
   "hot": false
@@ -2802,7 +2828,7 @@
   "tags": "对话,思考,多模态,识图,1M",
   "price": 2,
   "unit": "1M_tokens",
-  "groups": 4,
+  "groups": 2,
   "created": 1763517401,
   "file": "gemini-3-pro-preview.html",
   "hot": false
@@ -2977,19 +3003,6 @@
   "hot": false
  },
  {
-  "name": "gpt-4o-2024-05-13",
-  "vendor": "OpenAI",
-  "type": "对话",
-  "desc": "GPT-4o 是 OpenAI 最先进的多模态模型，比 GPT-4 Turbo 更快、更便宜，并具有更强的视觉能力。该模型具有 128K 的上下文窗口，知识截止日期为 2023 年 10 月。1106 系列及以上的模型支持 tool_calls 和 function_call。",
-  "tags": "对话,识图,128K",
-  "price": 5,
-  "unit": "1M_tokens",
-  "groups": 5,
-  "created": 1761935912,
-  "file": "gpt-4o-2024-05-13.html",
-  "hot": false
- },
- {
   "name": "gpt-4.1-nano",
   "vendor": "OpenAI",
   "type": "对话",
@@ -3000,6 +3013,19 @@
   "groups": 2,
   "created": 1761935912,
   "file": "gpt-4.1-nano.html",
+  "hot": false
+ },
+ {
+  "name": "gpt-4o-2024-05-13",
+  "vendor": "OpenAI",
+  "type": "对话",
+  "desc": "GPT-4o 是 OpenAI 最先进的多模态模型，比 GPT-4 Turbo 更快、更便宜，并具有更强的视觉能力。该模型具有 128K 的上下文窗口，知识截止日期为 2023 年 10 月。1106 系列及以上的模型支持 tool_calls 和 function_call。",
+  "tags": "对话,识图,128K",
+  "price": 5,
+  "unit": "1M_tokens",
+  "groups": 5,
+  "created": 1761935912,
+  "file": "gpt-4o-2024-05-13.html",
   "hot": false
  },
  {
@@ -3325,19 +3351,6 @@
   "groups": 4,
   "created": 1761935164,
   "file": "qwq-32b.html",
-  "hot": false
- },
- {
-  "name": "gpt-4.1-2025-04-14",
-  "vendor": "OpenAI",
-  "type": "对话",
-  "desc": "GPT-4.1-2025-04-14：OpenAI的旗舰模型，具有强大的编码能力和1M令牌上下文窗口。",
-  "tags": "对话,识图,1M",
-  "price": 2,
-  "unit": "1M_tokens",
-  "groups": 3,
-  "created": 1761935125,
-  "file": "gpt-4.1-2025-04-14.html",
   "hot": false
  },
  {

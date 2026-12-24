@@ -26,7 +26,7 @@ HOT = {
     "claude-sonnet-5-5", "claude-haiku-5-5",
     "gemini-helium", "gemini-nano-banana-3", "muse-video-2.0",
     "gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "deepseek-v4.1-flash-1214",
-    "qwen4-max", "glm-5.4", "MiniMax-M4",
+    "qwen4-max", "glm-5.4", "MiniMax-M4", "kling-video-v4.5-preview", "pixverse-video-v7",
 }
 
 SHOT_MAP = {
@@ -34,6 +34,7 @@ SHOT_MAP = {
     "claude-opus-5-6": ("search-claude-opus-5-6.png", "实际搜索 <code>claude-opus-5-6</code>：Anthropic 新旗舰已上架，支持对话、工具、联网、识图，并开放 Claude 分组。"),
     "claude-sonnet-5-6": ("search-claude-sonnet-5-6.png", "实际搜索 <code>claude-sonnet-5-6</code>：Anthropic 新模型在架，显示单价与「立即体验」入口。"),
     "claude-opus-5-5": ("search-claude-opus-5-5.png", "实际搜索 <code>claude-opus-5-5</code>：模型卡片、价格与分组均已可见。"),
+    "kling-video-v4.5-preview": ("search-kling-v45-preview.png", "2026-12-24 实际搜索 <code>kling-video-v4.5-preview</code>：可灵 4.5 Preview 卡片在架，显示价格 $0.1234/s（Kling-2 分组折算）、标签「异步 · 视频 · 首尾帧」与「立即体验」按钮。"),
 }
 
 
@@ -123,6 +124,74 @@ print(result.data[0].url)'''
   -H "Content-Type: application/json" \\
   -d '{{"model": "{name}", "prompt": "a cat in space", "n": 1}}' '''
         return "Python（图像生成）", py, "cURL", curl
+    if name == "kling-video-v4.5-preview":
+        py = '''import os
+import time
+
+import requests
+
+BASE = "https://tryallapi.com"          # 国内节点可换 https://api.tryallapi.com
+KEY = os.environ["TRYALLAPI_KEY"]
+HEADERS = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+
+# 1) 先用 480p 样片模式试镜头，确认创意后再出 1080p 正片
+r = requests.post(
+    f"{BASE}/kling/v1/videos/text2video",
+    headers=HEADERS,
+    json={
+        "model_name": "kling-video-v4.5-preview",
+        "prompt": "雨夜霓虹街角，镜头缓慢推近一位撑伞的女孩，电影感浅景深，环境音与对白清晰",
+        "duration": 10,
+        "resolution": "480p",
+        "aspect_ratio": "16:9",
+    },
+    timeout=60,
+)
+r.raise_for_status()
+task_id = r.json()["data"]["task_id"]
+print("task_id:", task_id)
+
+# 2) 轮询任务，成功后取样片 URL 与 draft_id
+while True:
+    j = requests.get(
+        f"{BASE}/kling/v1/videos/text2video/{task_id}", headers=HEADERS, timeout=60
+    ).json()
+    status = j["data"]["task_status"]
+    if status == "succeed":
+        result = j["data"]["task_result"]
+        print("480p 样片:", result["videos"][0]["url"])
+        draft_id = result["draft_id"]
+        break
+    if status == "failed":
+        raise SystemExit(f"task failed: {j}")
+    print("status:", status)
+    time.sleep(10)'''
+        curl = '''# 1) 文生视频：先提交 480p 样片任务（返回 data.task_id）
+curl -X POST "https://tryallapi.com/kling/v1/videos/text2video" \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model_name": "kling-video-v4.5-preview",
+    "prompt": "雨夜霓虹街角，镜头缓慢推近一位撑伞的女孩，电影感浅景深",
+    "duration": 10,
+    "resolution": "480p",
+    "aspect_ratio": "16:9"
+  }'
+
+# 2) 轮询任务：换成上一步返回的 task_id
+curl "https://tryallapi.com/kling/v1/videos/text2video/{task_id}" \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY"
+
+# 3) 样片满意后转 1080p 正片：draft_id 取自查询结果的 data.task_result.draft_id
+curl -X POST "https://tryallapi.com/kling/v1/videos/draft2video" \\
+  -H "Authorization: Bearer YOUR_TRYALLAPI_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model_name": "kling-video-v4.5-preview",
+    "draft_id": "{{draft_id}}"
+  }'
+'''
+        return "Python（可灵视频异步任务）", py, "cURL（提交 → 轮询 → 转正片）", curl
     eps = "、".join(m.get("supported_endpoint_types") or ["专用端点"])
     py = f'''# {name} 属于 {m.get("model_type")} 类模型
 # 支持端点：{eps}
@@ -263,6 +332,56 @@ for r in records:
     if r["hot"]:
         verify_line += " 这是本站重点跟踪的旗舰 / 新上架模型，已附专属搜索实测截图。"
 
+    is_kling = name == "kling-video-v4.5-preview"
+    code_title = "接入代码（可灵视频异步任务）" if is_kling else "接入代码（OpenAI 兼容）"
+    toc_extra = '<a href="#kling">4.5 要点</a>' if is_kling else ''
+    faq_no, rel_no = ("05", "06") if is_kling else ("04", "05")
+
+    kling_extra = ""
+    if is_kling:
+        draft2video_py = '''# 接上面的 draft_id：基于 480p 样片生成 1080p 正片（按 1080p 单价另计费）
+r2 = requests.post(
+    f"{BASE}/kling/v1/videos/draft2video",
+    headers=HEADERS,
+    json={"model_name": "kling-video-v4.5-preview", "draft_id": draft_id},
+    timeout=60,
+)
+r2.raise_for_status()
+final_task_id = r2.json()["data"]["task_id"]
+print("1080p 正片 task_id:", final_task_id)
+# 轮询 GET /kling/v1/videos/draft2video/{final_task_id} 取得最终视频 URL'''
+        kling_extra = (
+            '<div id="kling"></div>' + sec('可灵 4.5 专属：样片模式、两档计费与参数要点', '04') + '''
+<p>可灵 4.5（Kling 4.5 Preview）是快手可灵 AI 于 2026-12-14 发布的新一代视频模型，TryAllAPI 于 2026-12-23 上架，模型 ID 为 <code class="inline">kling-video-v4.5-preview</code>。它最大的变化是<strong>单次直出 3～45 秒</strong>、<strong>音画一体</strong>（模型描述为 26 种语言和方言对白），并新增<strong>「480p 样片 → 1080p 正片」两段式工作流</strong>：先用便宜的低清样片试镜头，满意后再转正片，两步独立计费。</p>
+<h3>两档计价（按秒）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>档位</th><th>触发方式</th><th>接口基准价</th><th>Kling-2 分组（×1.87）</th><th>Kling-3 分组（×2.09）</th></tr></thead>
+<tbody>
+<tr><td>480p 样片（draft_480p）</td><td><code class="inline">resolution=480p</code></td><td><strong>$0.066 / 秒</strong></td><td>约 $0.1234 / 秒</td><td>约 $0.1379 / 秒</td></tr>
+<tr><td>1080p 正片（pro_1080p）</td><td><code class="inline">resolution=1080p</code> 或 <code class="inline">draft2video</code></td><td>约 $0.246 / 秒</td><td>约 $0.460 / 秒</td><td>约 $0.514 / 秒</td></tr>
+</tbody></table></div>
+<p style="color:var(--muted);font-size:13px;">口径说明：<code class="inline">unit_price</code> 为 $0.066/秒，接口同时返回 <code class="inline">kling_v45_preview_ratios</code>（draft_480p = 6.6、pro_1080p = 24.6、draft_to_video = 24.6），按同比例折算 1080p 档约 $0.246/秒；再乘令牌分组倍率。模型广场卡片显示的 $0.1234/s 即 480p 档 × Kling-2 的折算价。实际扣费以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</p>
+<h3>参数要点（来自 TryAllAPI 接口文档）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>文生视频端点</td><td><code class="inline">POST /kling/v1/videos/text2video</code></td></tr>
+<tr><td>图生视频端点</td><td><code class="inline">POST /kling/v1/videos/image2video</code>（首帧 <code class="inline">image</code>，可选尾帧 <code class="inline">image_tail</code>）</td></tr>
+<tr><td>样片转正片</td><td><code class="inline">POST /kling/v1/videos/draft2video</code>，仅接受 <code class="inline">model_name</code> 与 <code class="inline">draft_id</code></td></tr>
+<tr><td>任务查询</td><td><code class="inline">GET /kling/v1/videos/text2video/{task_id}</code>，成功时视频在 <code class="inline">data.task_result.videos[0].url</code></td></tr>
+<tr><td>时长 duration</td><td>3～45 秒整数；<strong>省略默认 30 秒并按 30 秒计费</strong></td></tr>
+<tr><td>分辨率 resolution</td><td><code class="inline">480p</code>（样片）或 <code class="inline">1080p</code>（正片，默认）；<strong>传 <code class="inline">mode</code> 会返回 400 且不扣费</strong></td></tr>
+<tr><td>画幅 aspect_ratio</td><td>21:9、16:9（默认）、4:3、1:1、3:4、9:16、adaptive</td></tr>
+<tr><td>提示词 prompt</td><td>必填（文生 / 图生均必填），最多 2500 字符</td></tr>
+<tr><td>图片输入</td><td>文生视频接口不接受 <code class="inline">image</code> / <code class="inline">image_tail</code>，需改走 <code class="inline">image2video</code></td></tr>
+<tr><td>样片有效期</td><td>查询结果里的 <code class="inline">task_result.draft_expires_at</code>，过期后无法转正片</td></tr>
+<tr><td>失败计费</td><td>参数错误或任务失败均不扣费</td></tr>
+</tbody></table></div>
+''' + code_block("Python · 480p 样片成功后转 1080p 正片", draft2video_py) + '''
+<div class="note warn"><strong>三个容易踩的坑：</strong>① 该模型接口拒绝 <code class="inline">mode</code> 参数，请用 <code class="inline">resolution</code> 区分样片 / 正片；② 不传 <code class="inline">duration</code> 会按 30 秒计费，试片时建议显式写成 5～10 秒；③ 480p 样片与 1080p 正片<strong>分别计费</strong>，转正片同样按 1080p 单价 × 时长收费。</div>
+'''
+        )
+
     body = '''
 <div class="article-hero">
   <div class="crumbs"><a href="../index.html">← 返回汇总文章</a> / <a href="../index.html#directory">模型目录</a> / ''' + e(name) + '''</div>
@@ -276,7 +395,7 @@ for r in records:
   </div>
 </div>
 <div class="toc">
-  <a href="#info">基本信息</a><a href="#proof">实操图</a><a href="#code">接入代码</a>
+  <a href="#info">基本信息</a><a href="#proof">实操图</a><a href="#code">接入代码</a>''' + toc_extra + '''
   <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
 </div>
 
@@ -307,15 +426,16 @@ for r in records:
 <div class="gallery">''' + shot_html + '''</div>
 <p>点击卡片上的「立即体验」会进入控制台登录 / 注册流程；登录后创建 API Key，即可用下方代码直接调用。平台当前使用美元按量计费，充值 1:1 对应美元（见首页系统公告）。</p>
 
-''' + '<div id="code"></div>' + sec('接入代码（OpenAI 兼容）', '03') + '''
+''' + '<div id="code"></div>' + sec(code_title, '03') + '''
 <div class="note warn"><strong>域名说明：</strong>主域名 <code class="inline">https://tryallapi.com</code>，国内节点 <code class="inline">https://api.tryallapi.com</code>；文档站里残留的旧域名 <code class="inline">api.maynorai.asia</code> 已被标为「备用线路（已被墙）」，请以主域名或国内节点为准。</div>
 ''' + code_block(ptitle, pcode) + code_block(ctitle, ccode) + '''
 
-''' + '<div id="faq"></div>' + sec('常见问题', '04') + '''
+''' + kling_extra + '''
+''' + '<div id="faq"></div>' + sec('常见问题', faq_no) + '''
 <details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
 <details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 ''' + e(VERIFIED_DATE) + ''' 的核验快照。</div></details>
 
-''' + '<div id="related"></div>' + sec('同厂商相关模型', '05') + '''
+''' + '<div id="related"></div>' + sec('同厂商相关模型', rel_no) + '''
 <div class="model-grid">''' + ''.join(
     '<a class="mcard" href="' + e(x["file"]) + '"><div class="top"><span class="name">' + e(x["model_name"]) +
     '</span></div><div class="vendor">' + e(x["model_type"]) + '</div><div class="meta"><span>' +
@@ -330,6 +450,13 @@ for r in records:
             name + " 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。",
             narrow=True,
         ))
+
+# drop pages for models that are no longer listed in /api/pricing
+expected_files = {r["file"] for r in records}
+for _f in os.listdir(MODELS_DIR):
+    if _f.endswith(".html") and _f not in expected_files:
+        os.remove(os.path.join(MODELS_DIR, _f))
+        print("removed stale model page:", _f)
 
 # ---------- Summary table helpers ----------
 def table_rows(items):
@@ -352,7 +479,8 @@ claude_latest = [r for r in records if re.match(r"^claude-(opus-5|sonnet-5|haiku
 
 # ---------- Home / summary article ----------
 gallery = [
-    ("pricing-home.png", "模型广场首页（实测）", "2026-12-23 打开 <code class=\"inline\">tryallapi.com/pricing</code> 的首屏：<code class=\"inline\">gpt-6.3-astra</code>、<code class=\"inline\">claude-opus-5-5</code>、<code class=\"inline\">claude-fable-5-2</code>、<code class=\"inline\">claude-sonnet-5-5</code>、<code class=\"inline\">gpt-6.2-astra</code> 等最新模型直接排在前列，左侧统计显示共 278 个模型。", True),
+    ("pricing-home.png", "模型广场首页（实测）", "2026-12-24 打开 <code class=\"inline\">tryallapi.com/pricing</code> 的首屏：左侧统计显示当前共 <strong>" + str(len(records)) + "</strong> 个模型，<code class=\"inline\">gpt-6.3-astra</code>、<code class=\"inline\">claude-opus-5-5</code>、<code class=\"inline\">claude-sonnet-5-6</code> 等最新模型直接排在前列。", True),
+    ("search-kling-v45-preview.png", "最新上架：可灵 4.5 Preview（kling-video-v4.5-preview）", "2026-12-24 搜索 <code>kling-video-v4.5-preview</code> 实测在架：卡片显示价格 $0.1234/s（Kling-2 分组折算）、标签「异步 · 视频 · 首尾帧」，Kling-2（×1.87）与 Kling-3（×2.09）分组可选。", False),
     ("search-gpt-6-3-astra.png", "最新 GPT：gpt-6.3-astra", "搜索框输入 <code>gpt-6.3-astra</code> 的实测结果，卡片显示输入 $0.6472/M、补全 $3.2360/M 与「立即体验」按钮。", False),
     ("search-claude-opus-5-6.png", "最新 Claude：claude-opus-5-6", "搜索 <code>claude-opus-5-6</code> 实测在架，支持对话 / 工具 / 联网 / 识图。", False),
     ("search-claude-sonnet-5-6.png", "最新 Claude：claude-sonnet-5-6", "搜索 <code>claude-sonnet-5-6</code> 实测在架，显示输入 $0.7760/M。", False),
@@ -362,6 +490,17 @@ gallery = [
     ("docs-home.png", "开发者文档入口", "<code>docs.tryallapi.com</code> 提供 Chat / Images / Videos / Audio / Rerank / API Keys 分卷文档（注意文档中仍保留旧域名）。", False),
 ]
 gallery_html = "\n".join(shot_figure(g[0], g[1], g[2], wide=g[3], idx=i) for i, g in enumerate(gallery, 1))
+gallery_count = len(gallery)
+
+kling_rec = next((r for r in records if r["model_name"] == "kling-video-v4.5-preview"), None)
+spotlight_html = ""
+if kling_rec:
+    spotlight_html = (
+        '<div class="note ok"><strong>🆕 最新上架：' + e(kling_rec["model_name"]) + '（Kling 4.5 Preview / 可灵 4.5）</strong><br>'
+        + '' + e(kling_rec["created_str"]) + ' 上架，单次直出 <strong>3～45 秒</strong>、音画一体（26 种语言和方言对白），支持 '
+        + '<strong>480p 样片 → 1080p 正片</strong>两段式生成；基准价 <strong>$0.066/秒</strong>（480p 样片档），Kling-2 分组折算约 $0.1234/秒。<br>'
+        + '<a href="models/' + e(kling_rec["file"]) + '"><strong>查看可灵 4.5 专文（参数、两档计价与可运行调用代码）→</strong></a></div>'
+    )
 
 
 def flagship_box(kind, title, sub, items):
@@ -403,10 +542,10 @@ home_body = '''
 <div class="hero"><div class="wrap"><div class="hero-grid">
   <div>
     <div class="eyebrow"><span class="dot"></span> 实地核验 · ''' + e(VERIFIED_AT) + '''</div>
-    <h1>TryAllAPI 全模型实测汇总：<span class="grad">278 个模型现已可用</span></h1>
-    <p class="sub">不是二手转述：直接读取实时价格接口与站点状态，并用真实 Chrome 逐一搜索最新 GPT 与 Claude 模型、留存实操截图。每个模型都配一篇独立介绍文章与一键可用的接入代码。</p>
+    <h1>TryAllAPI 全模型实测汇总：<span class="grad">' + str(len(records)) + ' 个模型现已可用</span></h1>
+    <p class="sub">不是二手转述：直接读取实时价格接口与站点状态，并用真实 Chrome 逐一搜索最新 GPT、Claude 与可灵 4.5 Preview 等新模型、留存实操截图。每个模型都配一篇独立介绍文章与可一键复制的接入代码。</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#directory">浏览 278 篇模型文章 →</a>
+      <a class="btn btn-primary" href="#directory">浏览 ' + str(len(records)) + ' 篇模型文章 →</a>
       <a class="btn btn-secondary" href="#gallery">查看实操截图</a>
       <a class="btn btn-secondary" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     </div>
@@ -423,8 +562,9 @@ home_body = '''
     <div class="hp-row"><span>国内节点</span><span>https://api.tryallapi.com/v1</span></div>
     <div class="hp-row"><span>最新 GPT</span><span>gpt-6.3-astra</span></div>
     <div class="hp-row"><span>最新 Claude</span><span>opus-5-6 / sonnet-5-6</span></div>
+    <div class="hp-row"><span>最新视频</span><span>kling-video-v4.5-preview</span></div>
     <div class="hp-row"><span>核验时间</span><span>''' + e(VERIFIED_AT) + '''</span></div>
-    <div class="hp-foot">✓ 8 张真实浏览器截图留证 · 279 篇文章</div>
+    <div class="hp-foot">✓ ' + str(gallery_count) + ' 张真实浏览器截图留证 · ' + str(len(records)) + ' 篇文章</div>
   </aside>
 </div></div></div>
 
@@ -433,13 +573,15 @@ home_body = '''
 <ol>
   <li>请求 <code class="inline">https://tryallapi.com/api/pricing</code>，取得 <strong>''' + str(len(records)) + '''</strong> 条模型记录，字段包含 <code class="inline">available</code>、<code class="inline">unit_price</code>、<code class="inline">enable_groups</code>、<code class="inline">supported_endpoint_types</code>、<code class="inline">created_time</code>；其中 <strong>''' + str(available_count) + ''' 条 available = true</strong>。</li>
   <li>请求 <code class="inline">https://tryallapi.com/api/status</code>，确认当前接入线路：<code class="inline">''' + e(main_url) + '''</code>（主域名）、<code class="inline">''' + e(domestic_url) + '''</code>（国内节点）、备用节点 <code class="inline">https://api.maynorai.asia</code>（已被墙）。</li>
-  <li>用真实 Chrome 打开 <code class="inline">https://tryallapi.com/pricing</code>，在搜索框输入 <code class="inline">gpt-6.3-astra</code>、<code class="inline">claude-opus-5-6</code>、<code class="inline">claude-sonnet-5-6</code>、<code class="inline">claude-opus-5-5</code> 并逐张截图，确认这些最新模型在模型广场可见、可点「立即体验」。</li>
+  <li>用真实 Chrome 打开 <code class="inline">https://tryallapi.com/pricing</code>，在搜索框输入 <code class="inline">gpt-6.3-astra</code>、<code class="inline">claude-opus-5-6</code>、<code class="inline">claude-sonnet-5-6</code>、<code class="inline">claude-opus-5-5</code> 与 <code class="inline">kling-video-v4.5-preview</code> 并逐张截图，确认这些最新模型在模型广场可见、可点「立即体验」。</li>
 </ol>
 <div class="note ok"><strong>结论：现在就能在 TryAllAPI 中使用最新 GPT 与 Claude 模型。</strong> 包括 <code class="inline">gpt-6.3-astra</code>（2026-12-12 上架）、<code class="inline">gpt-6.2-astra</code>、<code class="inline">gpt-6.2-sol</code>、<code class="inline">claude-opus-5-6</code> 与 <code class="inline">claude-sonnet-5-6</code>（2026-12-22 上架）、<code class="inline">claude-opus-5-5</code>、<code class="inline">claude-fable-5-2</code> 等；统一 OpenAI 兼容 Base URL <code class="inline">https://tryallapi.com/v1</code>，只改 <code class="inline">model</code> 字段即可切换。</div>
 <div class="note warn"><strong>注意文档旧域名：</strong><code class="inline">docs.tryallapi.com</code> 的 Getting Started 页面仍写着 <code class="inline">https://api.maynorai.asia/v1</code>，而站点 <code class="inline">/api/status</code> 已标注该线路「已被墙」。请统一使用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</div>
 
+''' + spotlight_html + '''
+
 ''' + sec('实操图库（真实浏览器截图）', '02', 'gallery') + '''
-<p>下面每张图都是 2026-12-23 现场截取，未做拼接或修饰；点击可放大核对细节。</p>
+<p>下面每张图都是 2026-12-23 / 12-24 现场截取，未做拼接或修饰；点击可放大核对细节。</p>
 <div class="gallery">''' + gallery_html + '''</div>
 
 ''' + sec('最新 GPT / Claude 旗舰速览', '03') + '''
@@ -494,7 +636,7 @@ print(resp.choices[0].message.content)''') + '''
 <details class="faq"><summary>这些截图是怎么验证的？会不会是旧图？</summary><div class="faq-body">所有图均为 ''' + e(VERIFIED_DATE) + ''' 当天用 Chrome 无头浏览器访问线上 <code class="inline">tryallapi.com/pricing</code> 并在搜索框实际输入模型名后截取；同时对照 <code class="inline">/api/pricing</code> 接口返回的 <code class="inline">available</code> 字段交叉核验。仓库中保留了 <code class="inline">capture.py</code> 与 <code class="inline">fetch_vendors.py</code> 核验脚本，可重新运行复现。</div></details>
 <details class="faq"><summary>价格怎么算？为什么会和卡片上的显示价不同？</summary><div class="faq-body">接口中的 <code class="inline">unit_price</code> 是基准单价；实际扣费还要乘以你 API Key 所属令牌分组的倍率（例如某分组 ×0.968），因此页面卡片会显示折算后的输入 / 补全价格。请以价格页与控制台实时数字为准。</div></details>
 <details class="faq"><summary>文档里写 api.maynorai.asia，还能用吗？</summary><div class="faq-body">站点状态接口已标注该备用线路「已被墙」。新接入请直接使用 <code class="inline">https://tryallapi.com/v1</code>（主线路）或 <code class="inline">https://api.tryallapi.com/v1</code>（国内节点）。</div></details>
-<details class="faq"><summary>278 个模型都能直接 chat/completions 调用吗？</summary><div class="faq-body">不能。对话类模型走 <code class="inline">/v1/chat/completions</code>（或 Responses / Anthropic Messages 端点）；图像、视频、音频、检索、rerank 类需要按各自端点或异步任务接口调用。每篇文章的「支持端点」与代码示例已分别标注。</div></details>
+<details class="faq"><summary>' + str(len(records)) + ' 个模型都能直接 chat/completions 调用吗？</summary><div class="faq-body">不能。对话类模型走 <code class="inline">/v1/chat/completions</code>（或 Responses / Anthropic Messages 端点）；图像、视频、音频、检索、rerank 类需要按各自端点或异步任务接口调用。每篇文章的「支持端点」与代码示例已分别标注。</div></details>
 
 ''' + sec('免责声明', '07') + '''
 <p style="color:var(--muted);font-size:13.5px;">TryAllAPI 是第三方 API 聚合网关，并非 OpenAI、Anthropic、Google 或其他模型厂商的官方产品。模型可用性、价格与分组倍率随时可能调整；本文为 ''' + e(VERIFIED_DATE) + ''' 的实地核验快照，正式使用前请以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">官方价格页</a> 与控制台为准。请勿在公开仓库或代码中提交真实 API Key。</p>
@@ -502,9 +644,9 @@ print(resp.choices[0].message.content)''') + '''
 
 with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
     f.write(shell(
-        "TryAllAPI 全模型实测汇总 · 278 个模型现已可用（含最新 GPT / Claude）",
+        "TryAllAPI 全模型实测汇总 · " + str(len(records)) + " 个模型现已可用（含最新 GPT / Claude / 可灵 4.5）",
         home_body,
-        "实地核验 TryAllAPI 278 个在架模型，含最新 GPT-6.3 Astra、Claude Opus 5.6 实操截图与逐模型介绍文章。",
+        "实地核验 TryAllAPI " + str(len(records)) + " 个在架模型，含最新 GPT-6.3 Astra、Claude Opus 5.6 与可灵 4.5 Preview 实操截图及逐模型介绍文章。",
         narrow=False,
         base="",
     ))
@@ -519,7 +661,7 @@ readme_lines = [
     "# TryAllAPI 全模型实测汇总",
     "",
     "> **实地核验时间：** " + VERIFIED_AT + " · **" + str(len(records)) + " 个模型全部 `available = true`** · "
-    + str(len(vendor_counter)) + " 个厂商 · 8 张真实浏览器实操截图",
+    + str(len(vendor_counter)) + " 个厂商 · " + str(gallery_count) + " 张真实浏览器实操截图",
     "",
     "📄 [打开 GitHub Pages 汇总文章](" + SITE + "/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)",
     "",
@@ -529,6 +671,8 @@ readme_lines = [
     "",
     "- **最新 GPT 已在架**：`gpt-6.3-astra`（2026-12-12 上架）、`gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-astra` 等",
     "- **最新 Claude 已在架**：`claude-opus-5-6`、`claude-sonnet-5-6`（2026-12-22 上架）、`claude-opus-5-5`、`claude-fable-5-2`、`claude-sonnet-5-5`、`claude-haiku-5-5` 等",
+    "- **可灵 4.5 Preview 已上架**：`kling-video-v4.5-preview`（2026-12-23 上架）单次直出 3～45 秒、音画一体，支持 480p 样片 → 1080p 正片，基准价 $0.066/秒（480p 档）",
+    "- **同步变更**：新增 `pixverse-video-v7`（PixVerse，2026-12-23 上架）；`gpt-4.1-2025-04-14` 已从价格接口下架，对应文章已移除",
     "- **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段",
     "- **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用",
     "",
@@ -542,6 +686,21 @@ readme_lines = [
     "|---|---|",
     "| ![gpt-6.3-astra](assets/search-gpt-6-3-astra.png) | ![claude-opus-5-6](assets/search-claude-opus-5-6.png) |",
     "| ![claude-sonnet-5-6](assets/search-claude-sonnet-5-6.png) | ![claude-opus-5-5](assets/search-claude-opus-5-5.png) |",
+    "",
+    "可灵 4.5 Preview（`kling-video-v4.5-preview`）实测搜索截图：",
+    "",
+    "![kling-video-v4.5-preview](assets/search-kling-v45-preview.png)",
+    "",
+    "## 最新上架：可灵 4.5 Preview（Kling 4.5）",
+    "",
+    "| 项目 | 内容 |",
+    "|---|---|",
+    "| 模型 ID | `kling-video-v4.5-preview`（快手可灵 2026-12-14 发布，TryAllAPI 2026-12-23 上架） |",
+    "| 能力 | 单次直出 3～45 秒；音画一体（26 种语言和方言对白）；480p 样片 → 1080p 正片两段式 |",
+    "| 端点 | 文生视频 `POST /kling/v1/videos/text2video`；图生视频 `POST /kling/v1/videos/image2video`；样片转正片 `POST /kling/v1/videos/draft2video` |",
+    "| 计价 | 按秒；480p 样片基准 $0.066/秒，1080p 正片约 $0.246/秒；Kling-2 ×1.87、Kling-3 ×2.09 |",
+    "| 可用分组 | Kling-2、Kling-3 |",
+    "| 实测文章 | [kling-video-v4.5-preview 专文（含两档计价、参数要点与可运行代码）](" + SITE + "/models/kling-video-v4.5-preview.html) |",
     "",
     "## 最新 GPT / Claude 重点文章",
     "",
@@ -593,7 +752,7 @@ readme_lines += [
     "",
     "- `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引",
     "- `models/`：每个模型一篇独立 HTML（共 " + str(len(records)) + " 篇）",
-    "- `assets/`：样式、交互脚本、8 张实操截图、精简模型数据",
+    "- `assets/`：样式、交互脚本、" + str(gallery_count) + " 张实操截图、精简模型数据",
     "- `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照",
     "- `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本",
     "- `deploy.sh`：推送仓库并开启 GitHub Pages（`main` 分支 `/` 根目录）",

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kling-video-v4.5-preview 介绍与 TryAllAPI 接入实测 · TryAllAPI 模型实测汇总</title>
+<meta name="description" content="kling-video-v4.5-preview 在 TryAllAPI 的实测可用性、价格、分组与 OpenAI 兼容接入示例。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a>
+    <a href="../index.html#gallery">实操图</a>
+    <a href="../index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article article-narrow">
+
+<div class="article-hero">
+  <div class="crumbs"><a href="../index.html">← 返回汇总文章</a> / <a href="../index.html#directory">模型目录</a> / kling-video-v4.5-preview</div>
+  <h1>kling-video-v4.5-preview <span class="badge ok">● 现已可用</span></h1>
+  <p class="lead">Kling 4.5 Preview 是快手可灵 AI 于 2026 年 12 月 14 日发布的最新视频生成模型，支持单次直出 3～45 秒、音画一体（含 26 种语言和方言对白），并可用 480p 样片模式先验证创意再出 1080p 正片。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <span class="badge blue">Kling</span>
+    <span class="badge neutral">音视频</span>
+    <span class="badge ok">$0.066 / 秒 基准价</span>
+    <span class="badge purple">异步</span><span class="badge purple">视频</span><span class="badge purple">首尾帧</span>
+  </div>
+</div>
+<div class="toc">
+  <a href="#info">基本信息</a><a href="#proof">实操图</a><a href="#code">接入代码</a><a href="#kling">4.5 要点</a>
+  <a href="#faq">常见问题</a><a href="#related">同厂商模型</a>
+</div>
+
+<div class="note ok"><strong>实测结论：</strong>本次实测于 2026-12-24 10:27 GMT+8 直接读取 <code>/api/pricing</code> 与模型广场页面，该模型状态为 <strong>available = true</strong>，支持 2 个令牌分组，端点类型：Image to video、Text to video。 这是本站重点跟踪的旗舰 / 新上架模型，已附专属搜索实测截图。</div>
+
+<h2><span class="sec-num">01</span>模型基本信息</h2>
+<div id="info"></div>
+<table class="kv">
+  <tbody>
+    <tr><th>模型 ID</th><td><code class="inline">kling-video-v4.5-preview</code></td></tr>
+    <tr><th>厂商</th><td>Kling</td></tr>
+    <tr><th>类型</th><td>音视频</td></tr>
+    <tr><th>基准单价</th><td><strong>$0.066 / 秒</strong>（实际扣费 = 基准单价 × 令牌分组倍率，以价格页实时显示为准）</td></tr>
+    <tr><th>输入 / 补全倍率</th><td>输入 <code class="inline">0</code> · 补全 <code class="inline">0</code></td></tr>
+    <tr><th>缓存倍率</th><td>命中 <code class="inline">—</code> · 创建 <code class="inline">—</code></td></tr>
+    <tr><th>能力标签</th><td>异步、视频、首尾帧</td></tr>
+    <tr><th>支持端点</th><td>Image to video、Text to video</td></tr>
+    <tr><th>可用令牌分组</th><td>Kling-2、Kling-3（共 2 个）</td></tr>
+    <tr><th>上架时间</th><td>2026-12-23</td></tr>
+  </tbody>
+</table>
+<h3>官方英文原文</h3><p style="color:var(--muted)">Kling 4.5 Preview is the latest video generation model released by Kuaishou Keling AI on December 14, 2026, supporting single outputs of 3 to 45 seconds, integrated audio and video (including dialogues in 26 languages and dialects), and allows for 480p sample mode to validate creativity before producing the 1080p final version.</p>
+
+<div id="proof"></div><h2><span class="sec-num">02</span>实操图：确认现在就能用</h2>
+<p>以下为真实浏览器打开 TryAllAPI 模型广场的截图，不是示意或脑补。点击图片可放大查看。</p>
+<div class="gallery"><figure class="shot"><img src="../assets/search-kling-v45-preview.png" alt="实操核验截图：kling-video-v4.5-preview" loading="lazy"><figcaption><strong>实操核验截图：kling-video-v4.5-preview</strong>2026-12-24 实际搜索 <code>kling-video-v4.5-preview</code>：可灵 4.5 Preview 卡片在架，显示价格 $0.1234/s（Kling-2 分组折算）、标签「异步 · 视频 · 首尾帧」与「立即体验」按钮。</figcaption></figure></div>
+<p>点击卡片上的「立即体验」会进入控制台登录 / 注册流程；登录后创建 API Key，即可用下方代码直接调用。平台当前使用美元按量计费，充值 1:1 对应美元（见首页系统公告）。</p>
+
+<div id="code"></div><h2><span class="sec-num">03</span>接入代码（可灵视频异步任务）</h2>
+<div class="note warn"><strong>域名说明：</strong>主域名 <code class="inline">https://tryallapi.com</code>，国内节点 <code class="inline">https://api.tryallapi.com</code>；文档站里残留的旧域名 <code class="inline">api.maynorai.asia</code> 已被标为「备用线路（已被墙）」，请以主域名或国内节点为准。</div>
+<div class="code-block"><div class="code-head"><span>Python（可灵视频异步任务）</span><button class="copy-btn" type="button">复制</button></div><pre>import os
+import time
+
+import requests
+
+BASE = &quot;https://tryallapi.com&quot;          # 国内节点可换 https://api.tryallapi.com
+KEY = os.environ[&quot;TRYALLAPI_KEY&quot;]
+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {KEY}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;}
+
+# 1) 先用 480p 样片模式试镜头，确认创意后再出 1080p 正片
+r = requests.post(
+    f&quot;{BASE}/kling/v1/videos/text2video&quot;,
+    headers=HEADERS,
+    json={
+        &quot;model_name&quot;: &quot;kling-video-v4.5-preview&quot;,
+        &quot;prompt&quot;: &quot;雨夜霓虹街角，镜头缓慢推近一位撑伞的女孩，电影感浅景深，环境音与对白清晰&quot;,
+        &quot;duration&quot;: 10,
+        &quot;resolution&quot;: &quot;480p&quot;,
+        &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+    },
+    timeout=60,
+)
+r.raise_for_status()
+task_id = r.json()[&quot;data&quot;][&quot;task_id&quot;]
+print(&quot;task_id:&quot;, task_id)
+
+# 2) 轮询任务，成功后取样片 URL 与 draft_id
+while True:
+    j = requests.get(
+        f&quot;{BASE}/kling/v1/videos/text2video/{task_id}&quot;, headers=HEADERS, timeout=60
+    ).json()
+    status = j[&quot;data&quot;][&quot;task_status&quot;]
+    if status == &quot;succeed&quot;:
+        result = j[&quot;data&quot;][&quot;task_result&quot;]
+        print(&quot;480p 样片:&quot;, result[&quot;videos&quot;][0][&quot;url&quot;])
+        draft_id = result[&quot;draft_id&quot;]
+        break
+    if status == &quot;failed&quot;:
+        raise SystemExit(f&quot;task failed: {j}&quot;)
+    print(&quot;status:&quot;, status)
+    time.sleep(10)</pre></div><div class="code-block"><div class="code-head"><span>cURL（提交 → 轮询 → 转正片）</span><button class="copy-btn" type="button">复制</button></div><pre># 1) 文生视频：先提交 480p 样片任务（返回 data.task_id）
+curl -X POST &quot;https://tryallapi.com/kling/v1/videos/text2video&quot; \
+  -H &quot;Authorization: Bearer YOUR_TRYALLAPI_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model_name&quot;: &quot;kling-video-v4.5-preview&quot;,
+    &quot;prompt&quot;: &quot;雨夜霓虹街角，镜头缓慢推近一位撑伞的女孩，电影感浅景深&quot;,
+    &quot;duration&quot;: 10,
+    &quot;resolution&quot;: &quot;480p&quot;,
+    &quot;aspect_ratio&quot;: &quot;16:9&quot;
+  }&#x27;
+
+# 2) 轮询任务：换成上一步返回的 task_id
+curl &quot;https://tryallapi.com/kling/v1/videos/text2video/{task_id}&quot; \
+  -H &quot;Authorization: Bearer YOUR_TRYALLAPI_KEY&quot;
+
+# 3) 样片满意后转 1080p 正片：draft_id 取自查询结果的 data.task_result.draft_id
+curl -X POST &quot;https://tryallapi.com/kling/v1/videos/draft2video&quot; \
+  -H &quot;Authorization: Bearer YOUR_TRYALLAPI_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model_name&quot;: &quot;kling-video-v4.5-preview&quot;,
+    &quot;draft_id&quot;: &quot;{{draft_id}}&quot;
+  }&#x27;
+</pre></div>
+
+<div id="kling"></div><h2><span class="sec-num">04</span>可灵 4.5 专属：样片模式、两档计费与参数要点</h2>
+<p>可灵 4.5（Kling 4.5 Preview）是快手可灵 AI 于 2026-12-14 发布的新一代视频模型，TryAllAPI 于 2026-12-23 上架，模型 ID 为 <code class="inline">kling-video-v4.5-preview</code>。它最大的变化是<strong>单次直出 3～45 秒</strong>、<strong>音画一体</strong>（模型描述为 26 种语言和方言对白），并新增<strong>「480p 样片 → 1080p 正片」两段式工作流</strong>：先用便宜的低清样片试镜头，满意后再转正片，两步独立计费。</p>
+<h3>两档计价（按秒）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>档位</th><th>触发方式</th><th>接口基准价</th><th>Kling-2 分组（×1.87）</th><th>Kling-3 分组（×2.09）</th></tr></thead>
+<tbody>
+<tr><td>480p 样片（draft_480p）</td><td><code class="inline">resolution=480p</code></td><td><strong>$0.066 / 秒</strong></td><td>约 $0.1234 / 秒</td><td>约 $0.1379 / 秒</td></tr>
+<tr><td>1080p 正片（pro_1080p）</td><td><code class="inline">resolution=1080p</code> 或 <code class="inline">draft2video</code></td><td>约 $0.246 / 秒</td><td>约 $0.460 / 秒</td><td>约 $0.514 / 秒</td></tr>
+</tbody></table></div>
+<p style="color:var(--muted);font-size:13px;">口径说明：<code class="inline">unit_price</code> 为 $0.066/秒，接口同时返回 <code class="inline">kling_v45_preview_ratios</code>（draft_480p = 6.6、pro_1080p = 24.6、draft_to_video = 24.6），按同比例折算 1080p 档约 $0.246/秒；再乘令牌分组倍率。模型广场卡片显示的 $0.1234/s 即 480p 档 × Kling-2 的折算价。实际扣费以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</p>
+<h3>参数要点（来自 TryAllAPI 接口文档）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>文生视频端点</td><td><code class="inline">POST /kling/v1/videos/text2video</code></td></tr>
+<tr><td>图生视频端点</td><td><code class="inline">POST /kling/v1/videos/image2video</code>（首帧 <code class="inline">image</code>，可选尾帧 <code class="inline">image_tail</code>）</td></tr>
+<tr><td>样片转正片</td><td><code class="inline">POST /kling/v1/videos/draft2video</code>，仅接受 <code class="inline">model_name</code> 与 <code class="inline">draft_id</code></td></tr>
+<tr><td>任务查询</td><td><code class="inline">GET /kling/v1/videos/text2video/{task_id}</code>，成功时视频在 <code class="inline">data.task_result.videos[0].url</code></td></tr>
+<tr><td>时长 duration</td><td>3～45 秒整数；<strong>省略默认 30 秒并按 30 秒计费</strong></td></tr>
+<tr><td>分辨率 resolution</td><td><code class="inline">480p</code>（样片）或 <code class="inline">1080p</code>（正片，默认）；<strong>传 <code class="inline">mode</code> 会返回 400 且不扣费</strong></td></tr>
+<tr><td>画幅 aspect_ratio</td><td>21:9、16:9（默认）、4:3、1:1、3:4、9:16、adaptive</td></tr>
+<tr><td>提示词 prompt</td><td>必填（文生 / 图生均必填），最多 2500 字符</td></tr>
+<tr><td>图片输入</td><td>文生视频接口不接受 <code class="inline">image</code> / <code class="inline">image_tail</code>，需改走 <code class="inline">image2video</code></td></tr>
+<tr><td>样片有效期</td><td>查询结果里的 <code class="inline">task_result.draft_expires_at</code>，过期后无法转正片</td></tr>
+<tr><td>失败计费</td><td>参数错误或任务失败均不扣费</td></tr>
+</tbody></table></div>
+<div class="code-block"><div class="code-head"><span>Python · 480p 样片成功后转 1080p 正片</span><button class="copy-btn" type="button">复制</button></div><pre># 接上面的 draft_id：基于 480p 样片生成 1080p 正片（按 1080p 单价另计费）
+r2 = requests.post(
+    f&quot;{BASE}/kling/v1/videos/draft2video&quot;,
+    headers=HEADERS,
+    json={&quot;model_name&quot;: &quot;kling-video-v4.5-preview&quot;, &quot;draft_id&quot;: draft_id},
+    timeout=60,
+)
+r2.raise_for_status()
+final_task_id = r2.json()[&quot;data&quot;][&quot;task_id&quot;]
+print(&quot;1080p 正片 task_id:&quot;, final_task_id)
+# 轮询 GET /kling/v1/videos/draft2video/{final_task_id} 取得最终视频 URL</pre></div>
+<div class="note warn"><strong>三个容易踩的坑：</strong>① 该模型接口拒绝 <code class="inline">mode</code> 参数，请用 <code class="inline">resolution</code> 区分样片 / 正片；② 不传 <code class="inline">duration</code> 会按 30 秒计费，试片时建议显式写成 5～10 秒；③ 480p 样片与 1080p 正片<strong>分别计费</strong>，转正片同样按 1080p 单价 × 时长收费。</div>
+
+<div id="faq"></div><h2><span class="sec-num">05</span>常见问题</h2>
+<details class="faq"><summary>调用时报模型不存在或无权限怎么办？</summary><div class="faq-body">先确认模型 ID 拼写完全一致（区分大小写与点号 / 连字符），再检查你 API Key 所属令牌分组是否包含该模型，分组列表见上方表格。</div></details>
+<details class="faq"><summary>价格以哪个页面为准？</summary><div class="faq-body">以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 与控制台实时显示为准。基准单价 × 分组倍率会随线路与上游变化，本页为 2026-12-24 的核验快照。</div></details>
+
+<div id="related"></div><h2><span class="sec-num">06</span>同厂商相关模型</h2>
+<div class="model-grid"><a class="mcard" href="kling-image-v4.html"><div class="top"><span class="name">kling-image-v4</span></div><div class="vendor">图像</div><div class="meta"><span>$0.063 / 张</span></div></a><a class="mcard" href="kling-video-v4-flash.html"><div class="top"><span class="name">kling-video-v4-flash</span></div><div class="vendor">音视频</div><div class="meta"><span>$0.094 / 秒</span></div></a><a class="mcard" href="kling-video-v4.html"><div class="top"><span class="name">kling-video-v4</span></div><div class="vendor">音视频</div><div class="meta"><span>$0.157 / 秒</span></div></a><a class="mcard" href="kling-3.0-turbo.html"><div class="top"><span class="name">kling-3.0-turbo</span></div><div class="vendor">音视频</div><div class="meta"><span>$0.117648 / 秒</span></div></a></div>
+
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2026-12-24 10:27 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

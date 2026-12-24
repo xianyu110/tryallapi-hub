@@ -276,5 +276,7 @@
   "o1-2024-12-17": "OpenAI",
   "o3": "OpenAI",
   "o3-2025-04-16": "OpenAI",
-  "o4-mini": "OpenAI"
+  "o4-mini": "OpenAI",
+  "pixverse-video-v7": "PixVerse",
+  "kling-video-v4.5-preview": "Kling"
 }
