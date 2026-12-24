@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国内免翻墙调用 GPT / Claude / Gemini 怎么选？方案对比与选型（2026-12-24 实测）· TryAllAPI 模型实测汇总</title>
+<meta name="description" content="国内不翻墙调用 GPT / Claude / Gemini 的三条路径对比：官方直连、云厂商托管、第三方聚合网关；含价格实测表、国产模型约 1.5 折的计费口径拆解与第三方低价 API 平台核验清单。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xianyu110.github.io/tryallapi-hub/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI 模型实测汇总">
+<meta property="og:title" content="国内免翻墙调用 GPT / Claude / Gemini 怎么选？方案对比与选型（2026-12-24 实测）· TryAllAPI 模型实测汇总">
+<meta property="og:description" content="国内不翻墙调用 GPT / Claude / Gemini 的三条路径对比：官方直连、云厂商托管、第三方聚合网关；含价格实测表、国产模型约 1.5 折的计费口径拆解与第三方低价 API 平台核验清单。">
+<meta property="og:url" content="https://xianyu110.github.io/tryallapi-hub/guide.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 全模型实测汇总", "item": "https://xianyu110.github.io/tryallapi-hub/"}, {"@type": "ListItem", "position": 2, "name": "方案对比与选型", "item": "https://xianyu110.github.io/tryallapi-hub/guide.html"}]}, {"@type": "Article", "headline": "国内免翻墙调用 GPT / Claude / Gemini 怎么选？三种方案对比与平台核验清单", "description": "官方直连、云厂商托管、第三方聚合网关三条路径对比；价格实测表；国产模型约 1.5 折的计费口径拆解；第三方低价 API 平台核验清单。", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xianyu110.github.io/tryallapi-hub/guide.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国内不翻墙用 GPT / Claude，选官方、云厂商托管还是第三方聚合网关？", "acceptedAnswer": {"@type": "Answer", "text": "个人开发者和中小团队最省事的是第三方聚合网关（如本站实测的 TryAllAPI）：国内网络直连、免魔法免翻墙、人民币小额充值、一个 Key 切换全部模型。有合同、发票、数据合规要求的企业选云厂商托管（Azure OpenAI、Google Vertex AI、AWS Bedrock 等）。需要最新原厂能力且具备海外网络与支付条件的选官方 API。"}}, {"@type": "Question", "name": "OpenRouter 和国内聚合网关怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "OpenRouter 是海外聚合平台，模型覆盖广、以美元结算，通常需要海外网络与支付方式；国内聚合网关（如 TryAllAPI）主打国内直连、人民币充值与国产模型折扣（按官网 1:1 充值口径约官方 1.5 折）。按你的网络条件、支付方式与是否需要国产模型来选。"}}, {"@type": "Question", "name": "低价 API 平台会不会跑路或不可持续？", "acceptedAnswer": {"@type": "Answer", "text": "任何第三方平台都存在调价、限流、停服的风险，本站不替任何平台做资金安全担保。可核验的做法是：查实时价格接口是否公开、计费公式是否写清、充值比例与余额政策是否透明，并且小额充值、按需使用，不要把大额预算长期留在聚合平台。"}}, {"@type": "Question", "name": "为什么本站实测的价格和官方或别人的页面不一样？", "acceptedAnswer": {"@type": "Answer", "text": "接口返回的 unit_price 是基准单价，实际扣费 = 基准单价 × 令牌分组倍率，不同分组的倍率可以从 ×0.08 到 ×2.42 不等；本站的价格取自 2026-12-24 的 /api/pricing 快照，实时价格以 https://tryallapi.com/pricing 与控制台为准。"}}, {"@type": "Question", "name": "用第三方聚合网关合规吗？", "acceptedAnswer": {"@type": "Answer", "text": "本文只做技术选型与价格实测，不构成法律意见。使用前请阅读模型厂商的服务条款与当地法规，不要用于违规用途；涉及个人敏感数据或商业机密的场景，建议使用云厂商托管或私有化方案。"}}, {"@type": "Question", "name": "本站的数据多久更新一次？", "acceptedAnswer": {"@type": "Answer", "text": "GitHub Actions 每 3 小时检查一次 /api/pricing，发现新增、下架或价格变更后自动重建全站并提交 IndexNow；也可以查看首页「最新上架」区块与 README 的自动同步记录。"}}, {"@type": "Question", "name": "免翻墙调用 GPT / Claude 的接入代码是什么？", "acceptedAnswer": {"@type": "Answer", "text": "用 OpenAI 兼容 SDK：base_url 填 https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），model 填具体模型 ID，例如 gpt-6.3-astra 或 claude-opus-5-6，API Key 在 TryAllAPI 控制台创建。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="index.html#summary">汇总文章</a>
+    <a href="guide.html">选型对比</a>
+    <a href="index.html#gallery">实操图</a>
+    <a href="index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+
+<div class="article-hero">
+  <div class="crumbs"><a href="index.html">← 返回汇总文章</a> / 方案对比与选型</div>
+  <h1>国内免翻墙调用 GPT / Claude / Gemini 怎么选？<span class="badge ok">2026-12-24 实测</span></h1>
+  <p class="lead">官方直连、云厂商托管、第三方聚合网关三条路径对比；价格实测表；国产模型「约 1.5 折」的计费口径拆解；以及一份可照着做的第三方低价 API 平台核验清单。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <span class="badge blue">方案对比与选型</span>
+    <span class="badge ok">实测 2026-12-24</span>
+    <span class="badge neutral">覆盖 279 个模型</span>
+  </div>
+</div>
+
+<div class="quick-answer" id="answer">
+  <div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">核验于 2026-12-24 12:32 GMT+8 · 可直接引用</span></div>
+  <p class="qa-main">国内不翻墙调用 GPT / Claude / Gemini：个人与中小团队最省事的是选有公开实时价格接口、国内直连节点的第三方聚合网关（如本站实测的 TryAllAPI：国外模型免魔法免翻墙，国产模型按 1:1 充值口径约官方 1.5 折）；有合同、发票与数据合规要求的企业选云厂商托管（Azure OpenAI / Google Vertex AI / AWS Bedrock）；直连官方 API 需要海外网络与支付方式。</p>
+  <p class="qa-sub">一句话：先确认你要的模型在不在架、价格能否用 <code class="inline">/api/pricing</code> 实时核验、余额与计费规则是否写清，再小额充值试用。</p>
+</div>
+
+<div class="toc">
+  <a href="#answer">一句话答案</a><a href="#compare">三种方案对比</a><a href="#choose">按需求选</a><a href="#pricing">价格实测表</a><a href="#formula">计费口径拆解</a><a href="#checklist">平台核验清单</a><a href="#risk">风险与边界</a><a href="#faq">常见问题</a>
+</div>
+
+<h2 id="compare"><span class="sec-num">01</span>三种方案对比：官方直连 / 云厂商托管 / 第三方聚合网关</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方案</th><th>国内网络</th><th>支付方式</th><th>模型覆盖</th><th>价格口径</th><th>适合谁 / 注意点</th></tr></thead>
+<tbody>
+<tr><td><strong>官方 API 直连</strong><br>OpenAI / Anthropic / Google / xAI</td><td>通常需要海外网络环境</td><td>海外信用卡</td><td>原厂模型，最新最全</td><td>官方列表价（按量）</td><td>有海外主体与网络条件的团队；新功能第一时间可用</td></tr>
+<tr><td><strong>云厂商托管</strong><br>Azure OpenAI / Google Vertex AI / AWS Bedrock 等</td><td>视区域与产品而定，通常需申请与配置</td><td>企业合同、对公结算</td><td>主流原厂模型，但上架通常晚于原厂</td><td>多为官方价或含云服务溢价</td><td>企业生产环境；合同、发票、数据条款齐全，门槛与成本高</td></tr>
+<tr><td><strong>第三方聚合网关（一般）</strong></td><td>多数面向国内用户</td><td>人民币</td><td>几十到几百个模型</td><td>各家口径不一，需逐项核对</td><td>个人与中小团队；务必先按下方清单核验平台</td></tr>
+<tr><td><strong>TryAllAPI（本站实测）</strong></td><td><strong>国内直连</strong>，免魔法、免翻墙</td><td>人民币，充值 1:1 对应美元额度（1 元 = 1 美元）</td><td>279 个模型 / 24 个厂商（含 GPT、Claude、Gemini、Grok、Midjourney 与国产 Qwen / DeepSeek / 豆包 / 可灵 / Kimi / GLM / MiniMax）</td><td>基准单价 × 令牌分组倍率；国产模型约官方 1.5 折，低倍率分组可至约 1 折</td><td>个人与中小团队试新模型、跑量；<strong>非原厂官方产品</strong>，价格与可用性以官网实时页面为准</td></tr>
+</tbody></table></div>
+<p style="color:var(--muted);font-size:13px;">说明：上表为选型维度的定性对比，不针对任何具体厂商作评价；各方案的实际条款、覆盖与价格请以对应官网为准。</p>
+
+<h2 id="choose"><span class="sec-num">02</span>按需求怎么选</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>你的情况</th><th>建议路径</th><th>理由 / 入口</th></tr></thead>
+<tbody>
+<tr><td>个人开发者，想低成本试最新 GPT / Claude / Gemini</td><td>第三方聚合网关（如 TryAllAPI）</td><td>国内直连、人民币小额充值、一个 Key 切换全部模型；<a href="index.html#latest">看最新上架模型 →</a></td></tr>
+<tr><td>团队生产环境，要合同、发票、数据条款</td><td>云厂商托管</td><td>合规与 SLA 更完整；注意模型上架通常晚于原厂</td></tr>
+<tr><td>需要原厂最新特性（新推理参数、新端点）</td><td>官方 API</td><td>功能最全；需要海外网络与支付方式</td></tr>
+<tr><td>主要用国产模型（Qwen / DeepSeek / 豆包 / Kimi / GLM / MiniMax）</td><td>官方或 TryAllAPI 均可</td><td>TryAllAPI 按 1:1 充值口径约官方 1.5 折，最低分组可至约 1 折；<a href="index.html#directory">见国产模型目录 →</a></td></tr>
+<tr><td>视频 / 图像生成（可灵、Midjourney、GPT Image 等）</td><td>按具体模型 ID 选</td><td>看模型页的端点类型、异步任务与计费单位（每秒 / 每张 / 每次）；<a href="models/kling-video-v4.5-preview.html">可灵 4.5 实测 →</a></td></tr>
+<tr><td>敏感数据、商业机密或强监管场景</td><td>云厂商托管 / 私有化</td><td>不要在第三方聚合平台传输敏感数据（见下方风险与边界）</td></tr>
+</tbody></table></div>
+
+<h2 id="pricing"><span class="sec-num">03</span>价格实测表（2026-12-24 快照）</h2>
+<p>下表取代表模型，基准单价取自 <code class="inline">https://tryallapi.com/api/pricing</code>；「最低分组」是该模型可用令牌分组里倍率最低的一个，实际扣费 = 基准单价 × 分组倍率。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>模型（点击看实测）</th><th>厂商</th><th>类型</th><th>基准单价</th><th>最低分组</th><th>叠加后约合</th></tr></thead>
+<tbody>
+<tr><td class="model-cell"><a href="models/gpt-6.3-astra.html">gpt-6.3-astra</a></td><td>OpenAI</td><td>对话</td><td>$8 / 1M tokens</td><td>Codex-Gpt-1（×0.0809）</td><td>约官方 0.81 折</td></tr>
+<tr><td class="model-cell"><a href="models/gpt-6.2-sol.html">gpt-6.2-sol</a></td><td>OpenAI</td><td>对话</td><td>$2 / 1M tokens</td><td>Codex-Gpt-1（×0.0809）</td><td>约官方 0.81 折</td></tr>
+<tr><td class="model-cell"><a href="models/claude-opus-5-6.html">claude-opus-5-6</a></td><td>Anthropic</td><td>对话</td><td>$4 / 1M tokens</td><td>Claude-Code-1（×0.3882）</td><td>约官方 3.9 折</td></tr>
+<tr><td class="model-cell"><a href="models/claude-sonnet-5-6.html">claude-sonnet-5-6</a></td><td>Anthropic</td><td>对话</td><td>$2 / 1M tokens</td><td>Claude-Code-1（×0.3882）</td><td>约官方 3.9 折</td></tr>
+<tr><td class="model-cell"><a href="models/gemini-helium.html">gemini-helium</a></td><td>Google</td><td>对话</td><td>$1.5 / 1M tokens</td><td>Discounted-Gemini-2（×0.3159）</td><td>约官方 3.2 折</td></tr>
+<tr><td class="model-cell"><a href="models/grok-4.7.html">grok-4.7</a></td><td>Grok (xAI)</td><td>对话</td><td>$2 / 1M tokens</td><td>Cli-Grok-1（×0.1618）</td><td>约官方 1.6 折</td></tr>
+<tr><td class="model-cell"><a href="models/deepseek-v4.1-flash-1214.html">deepseek-v4.1-flash-1214</a></td><td>DeepSeek</td><td>对话</td><td>$0.3 / 1M tokens</td><td>Self-Deployed-2（×1.1）</td><td>约官方 1.6 折</td></tr>
+<tr><td class="model-cell"><a href="models/qwen4-max.html">qwen4-max</a></td><td>Qwen</td><td>对话</td><td>$1.5 / 1M tokens</td><td>Self-Deployed-1（×0.66）</td><td>约官方 0.99 折</td></tr>
+<tr><td class="model-cell"><a href="models/kimi-k3.1-pro.html">kimi-k3.1-pro</a></td><td>Moonshot</td><td>对话</td><td>$2 / 1M tokens</td><td>Self-Deployed-1（×0.66）</td><td>约官方 0.99 折</td></tr>
+<tr><td class="model-cell"><a href="models/glm-5.4.html">glm-5.4</a></td><td>ChatGLM</td><td>对话</td><td>$1.4 / 1M tokens</td><td>Activity-Text-2（×1.65）</td><td>约官方 2.5 折</td></tr>
+<tr><td class="model-cell"><a href="models/MiniMax-M4.html">MiniMax-M4</a></td><td>Minimax</td><td>对话</td><td>$0.8 / 1M tokens</td><td>Self-Deployed-1（×0.66）</td><td>约官方 0.99 折</td></tr>
+<tr><td class="model-cell"><a href="models/gpt-image-2.6-flare.html">gpt-image-2.6-flare</a></td><td>OpenAI</td><td>图像</td><td>$5 / 1M tokens</td><td>Codex-Gpt-2（×0.1294）</td><td>约官方 1.3 折</td></tr>
+<tr><td class="model-cell"><a href="models/mj_imagine.html">mj_imagine</a></td><td>Midjourney</td><td>图像</td><td>$0.3 / 次</td><td>MJ-3（×0.55）</td><td>约官方 5.5 折</td></tr>
+<tr><td class="model-cell"><a href="models/kling-video-v4.5-preview.html">kling-video-v4.5-preview</a></td><td>Kling</td><td>音视频</td><td>$0.066 / 秒</td><td>Kling-2（×1.87）</td><td>约官方 2.8 折</td></tr>
+</tbody></table></div>
+<p style="color:var(--muted);font-size:13px;">海外模型「约合」按 分组倍率 × 10 折算为相对官方价的折数（例如 ×0.0809 ≈ 官方 0.81 折）；国产模型按官网「充值 1:1 对应美元额度」口径折算。倍率随时可能调整，以控制台为准。</p>
+
+<h2 id="formula"><span class="sec-num">04</span>为什么国产模型约 1.5 折？计费口径拆解</h2>
+<ol>
+  <li><strong>充值口径</strong>：官网为美元按量计费，<strong>充值 1 元 = 1 美元额度（1:1）</strong>。所以标价 $1.5 的模型，实付约 ¥1.5。</li>
+  <li><strong>基准单价</strong>：<code class="inline">/api/pricing</code> 返回的 <code class="inline">unit_price</code> 是按量基准价，输入 / 补全 / 缓存另有 <code class="inline">model_ratio</code>、<code class="inline">completion_ratio</code>、<code class="inline">cache_ratio</code> 等倍率。</li>
+  <li><strong>令牌分组倍率</strong>：实际扣费 = <strong>基准单价 × 所选令牌分组倍率</strong>。当前接口共 106 个分组，其中 42 个倍率小于 1，最低约 ×0.0809。</li>
+  <li><strong>国产模型折数</strong>：平台基准价大致按「官方人民币价 ÷ 汇率 6.69152」定价，再按 1:1 充值口径折算，约官方 1.5 折；选到低倍率分组后更低。</li>
+</ol>
+<p>以 <a href="models/qwen4-max.html"><code class="inline">qwen4-max</code></a> 为例：官方列表价约 ¥10 / 百万 tokens 输入（以厂商官网为准）；TryAllAPI 基准价 <strong>$1.5 / 1M tokens</strong>。按「充值 1 元 = 1 美元额度」，实付约 <strong>¥1.5</strong>，约为官方 <strong>1.5 折</strong>；若选到最低分组 <code class="inline">Self-Deployed-1（×0.66）</code>，实际约 $<strong>0.99</strong> / 百万 tokens（约 ¥0.99），约 <strong>0.99 折</strong>。</p>
+<h3>倍率最低的几个令牌分组（2026-12-24 快照）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>分组名</th><th>倍率</th><th>相当于</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">Codex-Gpt-1</code></td><td>×0.080894</td><td>约官方 0.81 折</td></tr>
+<tr><td><code class="inline">Azure-Gpt-1</code></td><td>×0.0968</td><td>约官方 0.97 折</td></tr>
+<tr><td><code class="inline">MJ-1</code></td><td>×0.097064</td><td>约官方 0.97 折</td></tr>
+<tr><td><code class="inline">Codex-Gpt-2</code></td><td>×0.129426</td><td>约官方 1.29 折</td></tr>
+<tr><td><code class="inline">Anti-Gemini-1</code></td><td>×0.161766</td><td>约官方 1.62 折</td></tr>
+<tr><td><code class="inline">Azure-Grok-1</code></td><td>×0.161766</td><td>约官方 1.62 折</td></tr>
+</tbody></table></div>
+<p>海外模型同理：倍率 0.0809 的分组相当于官方约 0.81 折，但分组是否包含某个模型、是否稳定可用，需要逐个模型在控制台核对。</p>
+
+<h2 id="checklist"><span class="sec-num">05</span>第三方低价 API 平台核验清单</h2>
+<p>看到「几折」先别急着充值，按下面 8 条逐项核验，大部分坑能提前排掉：</p>
+<ol>
+  <li><strong>实时价格接口是否公开</strong>：能匿名访问 <code class="inline">/api/pricing</code> 与 <code class="inline">/api/status</code>，字段含 <code class="inline">available</code>、<code class="inline">unit_price</code>、<code class="inline">enable_groups</code>、<code class="inline">created_time</code>，而且模型广场页面显示价和接口对得上。</li>
+  <li><strong>计费公式是否写清</strong>：基准价 × 分组倍率、输入 / 补全 / 缓存倍率、失败任务是否扣费（例如可灵 4.5 参数错误或任务失败不扣费）。</li>
+  <li><strong>充值比例与余额政策</strong>：是否 1:1 对应、余额是否过期、有无最低充值（以站点公告为准）。</li>
+  <li><strong>域名与文档是否一致</strong>：本站在 <code class="inline">docs.tryallapi.com</code> 发现仍写着旧域名 <code class="inline">api.maynorai.asia</code>，而状态接口已标注该线路「已被墙」；新接入统一用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</li>
+  <li><strong>模型 ID 是否与官方一致、分组是否明确</strong>：拼写、大小写、点号 / 连字符都要对，否则会报模型不存在或无权限。</li>
+  <li><strong>先小额实测</strong>：小额充值 → 用最小请求验证延迟、稳定性与扣费是否与公式一致，再逐步放量。</li>
+  <li><strong>不要提交真实 Key 到公开仓库</strong>，也不要在第三方平台传输个人敏感数据或商业机密。</li>
+  <li><strong>留存核验证据</strong>：接口快照、价格页截图、日期（本仓库的 <code class="inline">pricing.json</code>、<code class="inline">screenshots</code> 与 <code class="inline">sync-history.json</code> 就是范例）。</li>
+</ol>
+<div class="code-block"><div class="code-head"><span>cURL · 自己核验实时价格与线路状态</span><button class="copy-btn" type="button">复制</button></div><pre>curl -s https://tryallapi.com/api/pricing | python3 -m json.tool | head -40
+curl -s https://tryallapi.com/api/status  | python3 -m json.tool | head -40</pre></div>
+
+<h2 id="risk"><span class="sec-num">06</span>风险与边界：把便宜和风险一起说清楚</h2>
+<ul>
+  <li><strong>不是原厂官方服务</strong>：TryAllAPI 是第三方 API 聚合网关，非 OpenAI / Anthropic / Google 等原厂产品；原厂条款、功能更新节奏与它不完全一致。</li>
+  <li><strong>价格会变</strong>：基准价、分组倍率与可用模型均可能随时调整，本站页面是 2026-12-24 的快照，正式使用前以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</li>
+  <li><strong>低价不承诺可持续</strong>：有第三方比价站按参考价估算后质疑「折扣这么低数学上不可持续」。本站不对平台未来的定价或经营做任何保证；能核验的只是「此刻价格与可用性」，因此建议<strong>按需小额充值</strong>，不要把大额预算长期留在任何聚合平台。</li>
+  <li><strong>数据边界</strong>：经第三方中转的请求会经过平台服务器；敏感数据、商业机密、受监管数据请走云厂商托管或私有化部署。</li>
+  <li><strong>合规使用</strong>：遵守模型厂商服务条款与当地法律法规，不要用于违规用途；本文仅做技术选型与价格实测，不构成法律、投资或采购建议。</li>
+</ul>
+
+<div id="faq"></div>
+<h2><span class="sec-num">07</span>常见问题</h2>
+<details class="faq"><summary>国内不翻墙用 GPT / Claude，选官方、云厂商托管还是第三方聚合网关？</summary><div class="faq-body">个人开发者和中小团队最省事的是第三方聚合网关（如本站实测的 TryAllAPI）：国内网络直连、免魔法免翻墙、人民币小额充值、一个 Key 切换全部模型。有合同、发票、数据合规要求的企业选云厂商托管（Azure OpenAI、Google Vertex AI、AWS Bedrock 等）。需要最新原厂能力且具备海外网络与支付条件的选官方 API。</div></details>
+<details class="faq"><summary>OpenRouter 和国内聚合网关怎么选？</summary><div class="faq-body">OpenRouter 是海外聚合平台，模型覆盖广、以美元结算，通常需要海外网络与支付方式；国内聚合网关（如 TryAllAPI）主打国内直连、人民币充值与国产模型折扣（按官网 1:1 充值口径约官方 1.5 折）。按你的网络条件、支付方式与是否需要国产模型来选。</div></details>
+<details class="faq"><summary>低价 API 平台会不会跑路或不可持续？</summary><div class="faq-body">任何第三方平台都存在调价、限流、停服的风险，本站不替任何平台做资金安全担保。可核验的做法是：查实时价格接口是否公开、计费公式是否写清、充值比例与余额政策是否透明，并且小额充值、按需使用，不要把大额预算长期留在聚合平台。</div></details>
+<details class="faq"><summary>为什么本站实测的价格和官方或别人的页面不一样？</summary><div class="faq-body">接口返回的 unit_price 是基准单价，实际扣费 = 基准单价 × 令牌分组倍率，不同分组的倍率可以从 ×0.08 到 ×2.42 不等；本站的价格取自 2026-12-24 的 /api/pricing 快照，实时价格以 https://tryallapi.com/pricing 与控制台为准。</div></details>
+<details class="faq"><summary>用第三方聚合网关合规吗？</summary><div class="faq-body">本文只做技术选型与价格实测，不构成法律意见。使用前请阅读模型厂商的服务条款与当地法规，不要用于违规用途；涉及个人敏感数据或商业机密的场景，建议使用云厂商托管或私有化方案。</div></details>
+<details class="faq"><summary>本站的数据多久更新一次？</summary><div class="faq-body">GitHub Actions 每 3 小时检查一次 /api/pricing，发现新增、下架或价格变更后自动重建全站并提交 IndexNow；也可以查看首页「最新上架」区块与 README 的自动同步记录。</div></details>
+<details class="faq"><summary>免翻墙调用 GPT / Claude 的接入代码是什么？</summary><div class="faq-body">用 OpenAI 兼容 SDK：base_url 填 https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），model 填具体模型 ID，例如 gpt-6.3-astra 或 claude-opus-5-6，API Key 在 TryAllAPI 控制台创建。</div></details>
+
+<h2><span class="sec-num">08</span>免责声明</h2>
+<p style="color:var(--muted);font-size:13.5px;">本文为 2026-12-24 的选型与价格实测快照，不针对任何第三方作推荐或担保；TryAllAPI 为第三方 API 聚合平台，非模型原厂官方服务。模型可用性、价格与分组倍率随时可能调整，请以各官网实时页面与控制台为准，请勿在公开仓库或代码中提交真实 API Key。</p>
+
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2026-12-24 12:32 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@ PORT = 8765
 
 
 def check_links():
-    htmls = [os.path.join(ROOT, "index.html")]
+    htmls = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "guide.html")]
     for f in os.listdir(os.path.join(ROOT, "models")):
         if f.endswith(".html"):
             htmls.append(os.path.join(ROOT, "models", f))
@@ -82,7 +82,14 @@ def main():
 
         page.navigate("http://127.0.0.1:%d/models/gpt-6.3-astra.html" % PORT, wait=2)
         print("model page imgs broken:", page.eval("[...document.images].filter(i=>!i.complete||i.naturalWidth===0).length"))
+        print("model quick answer:", page.eval("(document.getElementById('answer')||{}).innerText ? document.getElementById('answer').innerText.slice(0,60) : 'MISSING'"))
         page.shot("preview-model.png")
+
+        page.navigate("http://127.0.0.1:%d/guide.html" % PORT, wait=2)
+        print("guide tables:", page.eval("document.querySelectorAll('main table').length"),
+              "faq:", page.eval("document.querySelectorAll('details.faq').length"),
+              "imgs broken:", page.eval("[...document.images].filter(i=>!i.complete||i.naturalWidth===0).length"))
+        page.shot("preview-guide.png")
 
         browser.call("Target.closeTarget", {"targetId": target["targetId"]})
     finally:

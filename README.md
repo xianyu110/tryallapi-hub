@@ -1,8 +1,8 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-24 11:14 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-24 12:32 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
-📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
+📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🧭 [方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html) ｜ 🤖 [llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
 > 🌍 **国外模型（GPT / Claude / Gemini / Grok / Midjourney 等）**：国内直接使用，**免魔法、免翻墙**，无需海外信用卡。
 >
@@ -14,6 +14,13 @@
 |---|---|---|
 | 国外模型 | **免魔法 · 免翻墙 · 国内直连** | 国内网络直接调用 `https://tryallapi.com/v1`（国内节点 `https://api.tryallapi.com/v1`），无需 VPN / 代理、无需海外信用卡或海外手机号，一个 Key 切换全部国外模型 |
 | 国产模型 | **官方价约 1.5 折 · 便宜实惠稳定** | 官网「充值 1:1 对应美元额度」（1 元 = 1 美元额度），平台基准价折算约官方 1.5 折；如 Qwen4-Max 官方约 ¥10/百万 tokens，平台 $1.5 即约 ¥1.5；最低分组（如 ×0.66）可至约 1 折；官方同源、国内节点低延迟、价格透明稳定 |
+
+## 方案对比与选型（面向搜索与 AI 引用）
+
+- 🧭 **[《国内免翻墙调用 GPT / Claude / Gemini 怎么选？》](https://xianyu110.github.io/tryallapi-hub/guide.html)**：官方直连 / 云厂商托管 / 第三方聚合网关三条路径对比、代表模型价格实测表、国产模型「约 1.5 折」的计费口径拆解、第三方低价 API 平台核验清单、风险与边界。
+- 🤖 **[llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt)**：按 llmstxt.org 约定写给 AI 爬虫 / AI 搜索的站点摘要（关键事实 + 全部模型索引）。
+- 每个模型页顶部都有 **「一句话答案」** 区块（是否可用、是否免翻墙、几折、基准价、实测日期）+ FAQ 结构化数据（JSON-LD）+ canonical / Open Graph，方便搜索引擎与 AI 摘要直接抽取引用。
+- 首页顶部有 **「一句话结论」** TL;DR 区块，并输出 WebSite / Organization / FAQPage JSON-LD。
 
 ## 实测结论
 
@@ -472,7 +479,9 @@ print(resp.choices[0].message.content)
 ## 仓库文件
 
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
-- `models/`：每个模型一篇独立 HTML（共 279 篇）
+- `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
+- `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
+- `models/`：每个模型一篇独立 HTML（共 279 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本

@@ -1,0 +1,334 @@
+# TryAllAPI 全模型实测汇总
+
+> 实地核验 TryAllAPI（第三方 API 聚合平台）279 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-24 12:32 GMT+8。
+
+## 关键事实
+
+- 站点主页：https://xianyu110.github.io/tryallapi-hub/
+- 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://xianyu110.github.io/tryallapi-hub/guide.html
+- 在架模型：279 个（available = 279），覆盖 24 个厂商，最近上架日期 2026-12-23
+- 国外模型（143 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
+- 国产模型（136 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
+- 统一入口：https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），OpenAI 兼容，切换模型只改 model 字段
+- 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
+- 数据来源：https://tryallapi.com/api/pricing 与 https://tryallapi.com/api/status；GitHub Actions 每 3 小时自动比对，新模型上线后自动重建站点并提交 IndexNow
+- 免责声明：TryAllAPI 是第三方 API 聚合平台，非 OpenAI / Anthropic / Google 等原厂官方产品；模型、价格与分组以官网实时页面为准
+- 文档旧域名提醒：docs.tryallapi.com 仍写着 api.maynorai.asia，站点状态接口已标注该线路已被墙；请使用 tryallapi.com/v1 或 api.tryallapi.com/v1
+
+## 推荐优先阅读
+
+- [国内免翻墙调用 GPT / Claude / Gemini 怎么选？方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html): 三条路径对比、价格实测表、国产模型约 1.5 折的计费口径拆解、第三方平台核验清单
+- [gpt-6.3-astra](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.3-astra.html): OpenAI · 对话 · 基准价 $8 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [gpt-6.2-sol](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.2-sol.html): OpenAI · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [claude-opus-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html): Anthropic · 对话 · 基准价 $4 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [claude-sonnet-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html): Anthropic · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [gemini-helium](https://xianyu110.github.io/tryallapi-hub/models/gemini-helium.html): Google · 对话 · 基准价 $1.5 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [grok-4.7](https://xianyu110.github.io/tryallapi-hub/models/grok-4.7.html): Grok (xAI) · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [deepseek-v4.1-flash-1214](https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4.1-flash-1214.html): DeepSeek · 对话 · 基准价 $0.3 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+- [qwen4-max](https://xianyu110.github.io/tryallapi-hub/models/qwen4-max.html): Qwen · 对话 · 基准价 $1.5 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+- [kimi-k3.1-pro](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.1-pro.html): Moonshot · 对话 · 基准价 $2 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+- [glm-5.4](https://xianyu110.github.io/tryallapi-hub/models/glm-5.4.html): ChatGLM · 对话 · 基准价 $1.4 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+- [MiniMax-M4](https://xianyu110.github.io/tryallapi-hub/models/MiniMax-M4.html): Minimax · 对话 · 基准价 $0.8 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+- [gpt-image-2.6-flare](https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.6-flare.html): OpenAI · 图像 · 基准价 $5 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [mj_imagine](https://xianyu110.github.io/tryallapi-hub/models/mj_imagine.html): Midjourney · 图像 · 基准价 $0.3 / 次 · 国内直连 · 免魔法 · 免翻墙
+- [kling-video-v4.5-preview](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html): Kling · 音视频 · 基准价 $0.066 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
+
+## 最新上架（最近 6 个，按 created_time 倒序，自动更新）
+
+- [pixverse-video-v7](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html): 2026-12-23 上架 · PixVerse · 音视频 · 基准价 $0.036 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
+- [kling-video-v4.5-preview](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html): 2026-12-23 上架 · Kling · 音视频 · 基准价 $0.066 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
+- [muse-video-2.0](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html): 2026-12-22 上架 · Muse · 音视频 · 基准价 $0.05 / 秒 · 国内直连 · 免魔法 · 免翻墙
+- [claude-sonnet-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html): 2026-12-22 上架 · Anthropic · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [claude-opus-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html): 2026-12-22 上架 · Anthropic · 对话 · 基准价 $4 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
+- [doubao-seedance-2-6-261215](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-261215.html): 2026-12-22 上架 · Doubao · 音视频 · 基准价 $11.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+
+## 全部模型索引（279 篇，按上架时间倒序）
+
+| 模型 ID | 厂商 | 类型 | 基准单价 | 定位 / 卖点 | 实测文章 |
+|---|---|---|---|---|---|
+| pixverse-video-v7 | PixVerse | 音视频 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html |
+| kling-video-v4.5-preview | Kling | 音视频 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html |
+| muse-video-2.0 | Muse | 音视频 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html |
+| claude-sonnet-5-6 | Anthropic | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html |
+| claude-opus-5-6 | Anthropic | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html |
+| doubao-seedance-2-6-261215 | Doubao | 音视频 | $11.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-261215.html |
+| gemini-helium | Google | 对话 | $1.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-helium.html |
+| jev-1.16.0 | TypeSafe | 对话 | $0.021 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/jev-1.16.0.html |
+| deepseek-v4.1-flash-1214 | DeepSeek | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4.1-flash-1214.html |
+| kling-image-v4 | Kling | 图像 | $0.063 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-image-v4.html |
+| gpt-6.3-astra | OpenAI | 对话 | $8 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6.3-astra.html |
+| gemini-nano-banana-3 | Google | 图像 | $0.12923 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-nano-banana-3.html |
+| happywan-prime | Qwen | 音视频 | $0.068 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happywan-prime.html |
+| happywan | Qwen | 音视频 | $0.05 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happywan.html |
+| magi-2 | Sand | 音视频 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/magi-2.html |
+| MiniMax-M4 | Minimax | 对话 | $0.8 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-M4.html |
+| glm-5.4 | ChatGLM | 对话 | $1.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/glm-5.4.html |
+| scribe_v3 | ElevenLabs | 音视频 | $5.55556e-05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/scribe_v3.html |
+| scribe_v2 | ElevenLabs | 音视频 | $5.55556e-05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/scribe_v2.html |
+| gemini-4-neon | Google | 对话 | $3 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-4-neon.html |
+| doubao-seedance-2-5-flash-261115 | Doubao | 音视频 | $7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-5-flash-261115.html |
+| qwen4-max | Qwen | 对话 | $1.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen4-max.html |
+| minimax-h3-z | Minimax | 音视频 | $0.0495 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/minimax-h3-z.html |
+| doubao-seedream-5-5-261028 | Doubao | 图像 | $0.02 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-5-5-261028.html |
+| gpt-6.2-sol | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6.2-sol.html |
+| gpt-6.2-astra | OpenAI | 对话 | $8 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6.2-astra.html |
+| hy4-flash | 腾讯 | 对话 | $0.07 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/hy4-flash.html |
+| gemini-4-hydrogen | Google | 对话 | $1.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-4-hydrogen.html |
+| kling-video-v4-flash | Kling | 音视频 | $0.094 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4-flash.html |
+| gemini-4-carbon | Google | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-4-carbon.html |
+| claude-fable-5-2 | Anthropic | 对话 | $8 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5-2.html |
+| hy4 | 腾讯 | 对话 | $0.834 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/hy4.html |
+| gpt-image-2.6-sunburst-c | OpenAI | 图像 | $0.16 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.6-sunburst-c.html |
+| gpt-image-2.6-flare-c | OpenAI | 图像 | $0.16 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.6-flare-c.html |
+| gpt-image-2.6-flare | OpenAI | 图像 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.6-flare.html |
+| gpt-image-2.6-sunburst | OpenAI | 图像 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.6-sunburst.html |
+| muse-video | Muse | 音视频 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/muse-video.html |
+| muse-image | Muse | 图像 | $0.01 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/muse-image.html |
+| eleven_v4_turbo | ElevenLabs | 音视频 | $0.4 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_v4_turbo.html |
+| eleven_v4 | ElevenLabs | 音视频 | $0.8 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_v4.html |
+| eleven_v3_conversational | ElevenLabs | 音视频 | $0.4 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_v3_conversational.html |
+| eleven_v3 | ElevenLabs | 音视频 | $0.8 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_v3.html |
+| eleven_multilingual_v2 | ElevenLabs | 音视频 | $0.8 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_multilingual_v2.html |
+| eleven_flash_v2_5 | ElevenLabs | 音视频 | $0.4 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_flash_v2_5.html |
+| eleven_flash_v2 | ElevenLabs | 音视频 | $0.4 / 10k_chars | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/eleven_flash_v2.html |
+| kling-video-v4 | Kling | 音视频 | $0.157 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.html |
+| kimi-k3.1-pro | Moonshot | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.1-pro.html |
+| gpt-6.1-terra | OpenAI | 对话 | $1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6.1-terra.html |
+| qwen3.8-omni-flash-realtime | Qwen | 音视频 | $0.23 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.8-omni-flash-realtime.html |
+| qwen3.8-omni-flash | Qwen | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.8-omni-flash.html |
+| MiniMax-M3.1-Flash | Minimax | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-M3.1-Flash.html |
+| viduq4-preview | Vidu | 音视频 | $0.045 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq4-preview.html |
+| jev-1.14.0 | TypeSafe | 文本 | $0.042 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/jev-1.14.0.html |
+| gemini-3.8-flash-tts | Google | 音视频 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.8-flash-tts.html |
+| MiniMax-H3 | Minimax | 音视频 | $0.08 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-H3.html |
+| claude-haiku-5-5 | Anthropic | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-haiku-5-5.html |
+| gemini-nano-banana-2.1 | Google | 图像 | $0.12923 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-nano-banana-2.1.html |
+| gpt-6.1-sol | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6.1-sol.html |
+| claude-sonnet-5-5 | Anthropic | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-5.html |
+| vidu-image-q2 | Vidu | 图像 | $0.03 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/vidu-image-q2.html |
+| doubao-seedance-2-0-mini-260615 | Doubao | 音视频 | $3.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-0-mini-260615.html |
+| hy4-preview | 腾讯 | 对话 | $0.834 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/hy4-preview.html |
+| jev-1.13.0 | TypeSafe | 文本 | $0.042 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/jev-1.13.0.html |
+| mimo-v2.6-flash | XiaomiMiMo | 对话 | $0.14 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/mimo-v2.6-flash.html |
+| mimo-v2.6-pro | XiaomiMiMo | 对话 | $0.435 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/mimo-v2.6-pro.html |
+| gpt-6-luna | OpenAI | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6-luna.html |
+| gpt-6-sol | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6-sol.html |
+| claude-opus-5-5 | Anthropic | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-5.html |
+| grok-4.7 | Grok (xAI) | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-4.7.html |
+| doubao-seed-2-1-pro-260915 | Doubao | 对话 | $0.9 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-1-pro-260915.html |
+| deepseek-v4.1-flash | DeepSeek | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4.1-flash.html |
+| gpt-image-2.5-sunburst-c | OpenAI | 图像 | $0.16 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.5-sunburst-c.html |
+| gpt-image-2.5-flare-c | OpenAI | 图像 | $0.16 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.5-flare-c.html |
+| gpt-image-2.5-sunburst | OpenAI | 图像 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.5-sunburst.html |
+| gpt-image-2.5-flare | OpenAI | 图像 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.5-flare.html |
+| gpt-6-astra | OpenAI | 对话 | $10 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-6-astra.html |
+| doubao-seedance-2-5-260628 | Doubao | 音视频 | $10.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-5-260628.html |
+| wan3.0-video | Qwen | 音视频 | $0.05 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/wan3.0-video.html |
+| qwen3.8-max-0902 | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.8-max-0902.html |
+| gemini-3.8-flash | Google | 对话 | $0.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.8-flash.html |
+| claude-fable-5-1 | Anthropic | 对话 | $10 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5-1.html |
+| qwen3.8-flash | Qwen | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.8-flash.html |
+| glm-5.3-flash | ChatGLM | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/glm-5.3-flash.html |
+| doubao-seed-2-1-pro-260628 | Doubao | 对话 | $0.9 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-1-pro-260628.html |
+| grok-4.5 | Grok (xAI) | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-4.5.html |
+| qwen3.8-max | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.8-max.html |
+| qwen3.8-27b | Qwen | 对话 | $0.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.8-27b.html |
+| grok-4.6 | Grok (xAI) | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-4.6.html |
+| kimi-k3 | Moonshot | 对话 | $3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.html |
+| glm-5.3 | ChatGLM | 对话 | $1.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/glm-5.3.html |
+| gemini-3.5-flash-lite | Google | 对话 | $0.3 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.5-flash-lite.html |
+| gpt-5.6-terra | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.6-terra.html |
+| claude-sonnet-5 | Anthropic | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5.html |
+| gemini-3.7-flash | Google | 对话 | $0.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.7-flash.html |
+| deepseek-v4-flash-0731 | DeepSeek | 对话 | $0.44 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4-flash-0731.html |
+| deepseek-v4-pro-0813 | DeepSeek | 对话 | $1.32 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4-pro-0813.html |
+| claude-opus-5 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5.html |
+| gpt-5.6-sol | OpenAI | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.6-sol.html |
+| gpt-5.6-luna | OpenAI | 对话 | $0.2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.6-luna.html |
+| grok-1.5-video | Grok (xAI) | 音视频 | $3.30002 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-1.5-video.html |
+| happyhorse-1.1-r2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.1-r2v.html |
+| happyhorse-1.1-i2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.1-i2v.html |
+| happyhorse-1.1-t2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.1-t2v.html |
+| qwen-image-3.0 | Qwen | 图像 | $0.03 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-image-3.0.html |
+| qwen-image-3.0-pro | Qwen | 图像 | $0.04 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-image-3.0-pro.html |
+| kling-3.0-turbo | Kling | 音视频 | $0.117648 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-3.0-turbo.html |
+| doubao-seedream-5-0-pro-260628 | Doubao | 图像 | $0.04413 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-5-0-pro-260628.html |
+| doubao-seedance-2-0-fast-260128 | Doubao | 音视频 | $5.6 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-0-fast-260128.html |
+| doubao-seedance-2-0-260128 | Doubao | 音视频 | $7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-0-260128.html |
+| gemini-3.1-flash-lite-image | Google | 图像 | $0.12923 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-flash-lite-image.html |
+| gpt-image-2-c | OpenAI Plus | 图像 | $0.12 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2-c.html |
+| doubao-seed-2-1-turbo-260628 | Doubao | 对话 | $0.45 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-1-turbo-260628.html |
+| glm-5.2 | ChatGLM | 对话 | $1.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/glm-5.2.html |
+| kimi-k2.7-code | Moonshot | 对话 | $0.95 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k2.7-code.html |
+| gemini-3.1-flash-image | Google | 图像 | $0.1655 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-flash-image.html |
+| gemini-3-pro-image | Google | 图像 | $0.33 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3-pro-image.html |
+| claude-fable-5 | Anthropic | 对话 | $10 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5.html |
+| qwen3.7-plus | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.7-plus.html |
+| MiniMax-M3 | Minimax | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-M3.html |
+| suno_music_open | Suno | 音视频 | $0.240003 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/suno_music_open.html |
+| claude-opus-4-8 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-8.html |
+| pixverse-image-template | PixVerse | 图像 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-image-template.html |
+| pixverse-modify | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-modify.html |
+| pixverse-mimic | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-mimic.html |
+| pixverse-multi-transition | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-multi-transition.html |
+| pixverse-swap | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-swap.html |
+| pixverse-mask-selection | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-mask-selection.html |
+| pixverse-restyle | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-restyle.html |
+| pixverse-sound-effect | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-sound-effect.html |
+| pixverse-lipsync | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-lipsync.html |
+| pixverse-video | PixVerse | 音视频 | $0.00431003 / credit | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-video.html |
+| qwen3.7-max | Qwen | 对话 | $2.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.7-max.html |
+| qwen-image-2.0-2026-03-03 | Qwen | 图像 | $0.029412 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-image-2.0-2026-03-03.html |
+| gemini-3.5-flash | Google | 对话 | $1.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.5-flash.html |
+| grok-4.3 | Grok (xAI) | 对话 | $1.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-4.3.html |
+| gpt-chat-latest | OpenAI | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-chat-latest.html |
+| gemini-3.1-flash-lite | Google | 对话 | $0.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-flash-lite.html |
+| happyhorse-1.0-video-edit | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.0-video-edit.html |
+| happyhorse-1.0-t2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.0-t2v.html |
+| happyhorse-1.0-r2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.0-r2v.html |
+| happyhorse-1.0-i2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/happyhorse-1.0-i2v.html |
+| doubao-seed-2-0-lite-260428 | Doubao | 对话 | $0.09 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-0-lite-260428.html |
+| deepseek-v4-pro | DeepSeek | 对话 | $1.32 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4-pro.html |
+| gpt-5.5 | OpenAI | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.5.html |
+| qwen3.6-27b | Qwen | 对话 | $0.6 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.6-27b.html |
+| qwen3.6-35b-a3b | Qwen | 对话 | $0.375 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.6-35b-a3b.html |
+| gemini-3.1-flash-tts-preview | Google | 音视频 | $1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-flash-tts-preview.html |
+| kimi-k2.6 | Moonshot | 对话 | $0.95 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k2.6.html |
+| gpt-image-2 | OpenAI | 图像 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2.html |
+| MiniMax-Voice-Design | Minimax | 音视频 | $0.29412 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-Voice-Design.html |
+| glm-5.1 | ChatGLM | 对话 | $1.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/glm-5.1.html |
+| claude-opus-4-7 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-7.html |
+| qwen3.6-plus | Qwen | 对话 | $0.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.6-plus.html |
+| qwen3.6-plus-2026-04-02 | Qwen | 对话 | $0.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.6-plus-2026-04-02.html |
+| doubao-seed-2-0-pro-260215 | Doubao | 对话 | $0.48 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-0-pro-260215.html |
+| doubao-seed-2-0-lite-260215 | Doubao | 对话 | $0.09 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-0-lite-260215.html |
+| doubao-seed-2-0-code-preview-260215 | Doubao | 对话 | $0.48 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-2-0-code-preview-260215.html |
+| kling-advanced-custom-elements | Kling | 音视频 | $0.0014706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-advanced-custom-elements.html |
+| speech-2.8-turbo | Minimax | 音视频 | $0.29412 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/speech-2.8-turbo.html |
+| speech-2.8-hd | Minimax | 音视频 | $0.51471 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/speech-2.8-hd.html |
+| grok-imagine-image | Grok (xAI) | 图像 | $0.02 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-imagine-image.html |
+| MiniMax-M2.7 | Minimax | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-M2.7.html |
+| gpt-5.4-nano-2026-03-17 | OpenAI | 对话 | $0.2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.4-nano-2026-03-17.html |
+| gpt-5.4-nano | OpenAI | 对话 | $0.2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.4-nano.html |
+| gpt-5.4-mini | OpenAI | 对话 | $0.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.4-mini.html |
+| qwen3.5-122b-a10b | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-122b-a10b.html |
+| qwen3.5-27b | Qwen | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-27b.html |
+| qwen3.5-35b-a3b | Qwen | 对话 | $0.25 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-35b-a3b.html |
+| viduq3-turbo | Vidu | 音视频 | $0.036765 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq3-turbo.html |
+| gpt-5.4-pro | OpenAI | 对话 | $30 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.4-pro.html |
+| gpt-5.4 | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.4.html |
+| gemini-3.1-flash-lite-preview | Google | 对话 | $0.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-flash-lite-preview.html |
+| speech-2.6-hd | Minimax | 音视频 | $0.51471 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/speech-2.6-hd.html |
+| speech-2.6-turbo | Minimax | 音视频 | $0.29412 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/speech-2.6-turbo.html |
+| speech-02-turbo | Minimax | 音视频 | $0.29412 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/speech-02-turbo.html |
+| gemini-3.1-flash-image-preview | Google | 图像 | $0.1655 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-flash-image-preview.html |
+| speech-02-hd | Minimax | 音视频 | $0.51471 / 10k_chars | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/speech-02-hd.html |
+| doubao-seedream-5-0-260128 | Doubao | 图像 | $0.033 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-5-0-260128.html |
+| MiniMax-M2.5 | Minimax | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/MiniMax-M2.5.html |
+| gemini-3.1-pro-preview | Google | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3.1-pro-preview.html |
+| qwen3.5-397b-a17b | Qwen | 对话 | $0.6 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-397b-a17b.html |
+| qwen3.5-plus | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-plus.html |
+| qwen3.5-plus-2026-02-15 | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3.5-plus-2026-02-15.html |
+| claude-sonnet-4-6 | Anthropic | 对话 | $3 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-4-6.html |
+| glm-5 | ChatGLM | 对话 | $1 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/glm-5.html |
+| viduq3-pro | Vidu | 音视频 | $0.0643388 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq3-pro.html |
+| viduq2-turbo | Vidu | 音视频 | $0.0275738 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq2-turbo.html |
+| viduq2-pro | Vidu | 音视频 | $0.036765 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq2-pro.html |
+| viduq2 | Vidu | 音视频 | $0.0459562 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq2.html |
+| gpt-5.3-codex | OpenAI Plus | 对话 | $1.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.3-codex.html |
+| claude-opus-4-6 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-6.html |
+| kimi-k2.5 | Moonshot | 对话 | $0.6 / 1M tokens | 官方价约 0.75 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k2.5.html |
+| qwen3-rerank | Qwen | rerank | $0.1 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3-rerank.html |
+| aigc-video-hailuo | AIGC | 音视频 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/aigc-video-hailuo.html |
+| qwen-image-max-2025-12-30 | Qwen | 图像 | $0.075 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-image-max-2025-12-30.html |
+| z-image-turbo | Qwen | 图像 | $0.015 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/z-image-turbo.html |
+| qwen-image-max | Qwen | 图像 | $0.075 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-image-max.html |
+| qwen-plus-character | Qwen | 对话 | $0.5 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-plus-character.html |
+| kling-custom-elements | Kling | 音视频 | $0.0014706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-custom-elements.html |
+| kling-omni-video | Kling | 音视频 | $0.088236 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-omni-video.html |
+| kling-motion-control | Kling | 音视频 | $0.07355 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-motion-control.html |
+| doubao-seed-1-8-251228 | Doubao | 对话 | $0.12 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-1-8-251228.html |
+| gpt-5.1-2025-11-13 | OpenAI | 对话 | $1.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.1-2025-11-13.html |
+| qwen-plus-2025-12-01 | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-plus-2025-12-01.html |
+| doubao-seedream-4-5-251128 | Doubao | 图像 | $0.0375 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-4-5-251128.html |
+| gpt-5.2-codex | OpenAI Plus | 对话 | $1.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.2-codex.html |
+| kling-custom-voices | Kling | 音视频 | $0.007353 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-custom-voices.html |
+| gemini-3-flash-preview | Google | 对话 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3-flash-preview.html |
+| kling-audio | Kling | 音视频 | $0.007353 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-audio.html |
+| kling-advanced-lip-sync | Kling | 音视频 | $0.07353 / 5_seconds | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-advanced-lip-sync.html |
+| kling-multi-elements | Kling | 音视频 | $0.44118 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-multi-elements.html |
+| kling-avatar-image2video | Kling | 音视频 | $0.058824 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-avatar-image2video.html |
+| kling-image-recognize | Kling | chat | $0.014706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-image-recognize.html |
+| qwen-flash | Qwen | 对话 | $0.05 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-flash.html |
+| gpt-5.2 | OpenAI | 对话 | $1.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.2.html |
+| claude-opus-4-5-20251101 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-5-20251101.html |
+| gemini-3-pro-image-preview | Google | 图像 | $0.33 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3-pro-image-preview.html |
+| gemini-3-pro-preview | Google | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3-pro-preview.html |
+| gpt-5.1 | OpenAI | 对话 | $1.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.1.html |
+| deepseek-v3-1 | DeepSeek | 对话 | $0.5798 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/deepseek-v3-1.html |
+| llama-2-7b | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-2-7b.html |
+| llama-3.1-70b | Ollama | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.1-70b.html |
+| llama-3-8b | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3-8b.html |
+| kling-effects | Kling | 音视频 | $0.14706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-effects.html |
+| qwen-plus | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-plus.html |
+| qwen3-vl-plus | Qwen | 对话 | $0.2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3-vl-plus.html |
+| mj_custom_zoom | Midjourney | 图像 | 按分组计费 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_custom_zoom.html |
+| llama-3.2-90b-vision-instruct | Ollama | 对话 | $6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-90b-vision-instruct.html |
+| gpt-4.1 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1.html |
+| gpt-4.1-mini | OpenAI | 对话 | $0.4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-mini.html |
+| claude-haiku-4-5-20251001 | Anthropic | 对话 | $1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-haiku-4-5-20251001.html |
+| gpt-4.1-nano | OpenAI | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-nano.html |
+| gpt-4o-2024-05-13 | OpenAI | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-2024-05-13.html |
+| o3-mini | OpenAI | 对话 | $1.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o3-mini.html |
+| mj_imagine | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_imagine.html |
+| gpt-4o | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o.html |
+| o3-mini-2025-01-31 | OpenAI | 对话 | $1.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o3-mini-2025-01-31.html |
+| doubao-seed-1-6-250615 | Doubao | 对话 | $0.12 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seed-1-6-250615.html |
+| wan2.5-i2v-preview | Qwen | 音视频 | $0.143353 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/wan2.5-i2v-preview.html |
+| llama-3.2-3b-instruct | Ollama | 对话 | $1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-3b-instruct.html |
+| qwen-max | Qwen | 对话 | $1.6 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-max.html |
+| mj_high_variation | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_high_variation.html |
+| grok-4 | Grok (xAI) | 对话 | $3 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/grok-4.html |
+| gemini-2.5-flash-image | Google | 图像 | $0.15 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-2.5-flash-image.html |
+| gpt-4o-mini | OpenAI | 对话 | $0.15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini.html |
+| mj_low_variation | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_low_variation.html |
+| o1 | OpenAI | 对话 | $15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o1.html |
+| llama-3.1-405b | Ollama | 对话 | $6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.1-405b.html |
+| gpt-4.1-mini-2025-04-14 | OpenAI | 对话 | $0.4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-mini-2025-04-14.html |
+| doubao-seedream-4-0-250828 | Doubao | 图像 | $0.03 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-4-0-250828.html |
+| gpt-4o-2024-08-06 | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-2024-08-06.html |
+| mj_upscale | Midjourney | 图像 | $0.15 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_upscale.html |
+| suno_uploads | Suno | 音视频 | $0.01 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/suno_uploads.html |
+| text-embedding-3-small | OpenAI | 检索 | $0.02 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-small.html |
+| llama-3.1-8b | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.1-8b.html |
+| gpt-4o-mini-tts | OpenAI | 音视频 | $0.6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-tts.html |
+| text-embedding-3-large | OpenAI | 检索 | $0.13 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-large.html |
+| qwq-32b | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwq-32b.html |
+| text-embedding-ada-002 | OpenAI | 检索 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-ada-002.html |
+| llama-3-70b | Ollama | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3-70b.html |
+| mj_reroll | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_reroll.html |
+| llama-2-70b | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-2-70b.html |
+| o4-mini | OpenAI | 对话 | $1.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o4-mini.html |
+| mj_blend | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_blend.html |
+| mj_modal | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_modal.html |
+| doubao-seedream-3-0-t2i-250415 | Doubao | 图像 | $0.015 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-3-0-t2i-250415.html |
+| o1-2024-12-17 | OpenAI | 对话 | $15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o1-2024-12-17.html |
+| kling-video | Kling | 音视频 | $0.14706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video.html |
+| mj_upload | Midjourney | 图像 | $0.003 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_upload.html |
+| mj_inpaint | Midjourney | 图像 | 按分组计费 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_inpaint.html |
+| llama-3.2-11b-vision-instruct | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-11b-vision-instruct.html |
+| o3 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o3.html |
+| mj_variation | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_variation.html |
+| gpt-4o-2024-11-20 | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-2024-11-20.html |
+| llama-3.2-1b-instruct | Ollama | 对话 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.2-1b-instruct.html |
+| o3-2025-04-16 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o3-2025-04-16.html |
+| mj_zoom | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_zoom.html |
+| mj_pan | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_pan.html |
+| gpt-4o-mini-2024-07-18 | OpenAI | 对话 | $0.15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-2024-07-18.html |
+
+## 复现与核验
+
+- 价格快照：https://raw.githubusercontent.com/xianyu110/tryallapi-hub/main/pricing.json
+- 状态快照：https://raw.githubusercontent.com/xianyu110/tryallapi-hub/main/status.json
+- 自动同步记录：https://raw.githubusercontent.com/xianyu110/tryallapi-hub/main/sync-history.json
+- 站点地图：https://xianyu110.github.io/tryallapi-hub/sitemap.xml
