@@ -230,6 +230,28 @@ li { margin: 6px 0; }
 .flag-item .fi-meta { font-size: 11.5px; color: var(--faint); margin-top: 2px; }
 .flag-item .fi-price { font-size: 11.5px; font-weight: 700; color: var(--brand); white-space: nowrap; }
 
+/* Latest releases (auto-rendered from pricing.json created_time) */
+.latest-block { margin: 24px 0 10px; }
+.latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.latest-head h3 { margin: 0; font-size: 17px; }
+.latest-sub { font-size: 12px; color: var(--faint); }
+.latest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.latest-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px 15px 13px;
+  border: 1px solid var(--border); border-radius: 13px; background: var(--surface);
+  position: relative; overflow: hidden; color: inherit;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.latest-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #2563eb, #06b6d4); }
+.latest-card.dom::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.latest-card:hover { border-color: var(--brand); transform: translateY(-2px); text-decoration: none; box-shadow: var(--shadow); }
+.latest-card .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.latest-card .lc-date { font-size: 11.5px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.latest-card .lc-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; font-size: 13.5px; color: var(--text); word-break: break-all; }
+.latest-card .lc-meta { font-size: 12px; color: var(--muted); }
+.latest-card .lc-tag { font-size: 11.5px; color: var(--faint); line-height: 1.55; }
+.latest-card .lc-link { margin-top: auto; padding-top: 2px; font-size: 12px; font-weight: 700; color: var(--brand); }
+
 /* Tables */
 .table-wrap { overflow-x: auto; margin: 16px 0 22px; border: 1px solid var(--border); border-radius: 12px; }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }

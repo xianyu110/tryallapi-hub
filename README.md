@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-24 11:00 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-24 11:14 GMT+8 · **279 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -53,7 +53,20 @@
 
 ![kling-video-v4.5-preview](assets/search-kling-v45-preview.png)
 
-## 最新上架：可灵 4.5 Preview（Kling 4.5）
+## 最新上架（最近 6 个 · 自动更新）
+
+> 按 [`https://tryallapi.com/api/pricing`](https://tryallapi.com/api/pricing) 返回的 `created_time` 倒序自动渲染，每次模型同步后随站点一起重建。
+
+| 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |
+|---|---|---|---|---|---|---|
+| `pixverse-video-v7` | PixVerse | 音视频 | 2026-12-23 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html) |
+| `kling-video-v4.5-preview` | Kling | 音视频 | 2026-12-23 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html) |
+| `muse-video-2.0` | Muse | 音视频 | 2026-12-22 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html) |
+| `claude-sonnet-5-6` | Anthropic | 对话 | 2026-12-22 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html) |
+| `claude-opus-5-6` | Anthropic | 对话 | 2026-12-22 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html) |
+| `doubao-seedance-2-6-261215` | Doubao | 音视频 | 2026-12-22 | $11.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-261215.html) |
+
+### 新品要点：可灵 4.5 Preview（Kling 4.5）
 
 | 项目 | 内容 |
 |---|---|

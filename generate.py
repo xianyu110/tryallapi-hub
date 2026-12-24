@@ -21,6 +21,9 @@ group_ratio = pricing_doc.get("group_ratio") or {}
 status = json.load(open(os.path.join(ROOT, "status.json"), encoding="utf-8"))["data"]
 vendor_map = json.load(open(os.path.join(ROOT, "vendor_map.json"), encoding="utf-8"))
 
+# 首页「最新上架」区块自动渲染的模型数（按 created_time 倒序取前 N 个）
+LATEST_N = int(os.environ.get("LATEST_N", "6") or 6)
+
 # 官网口径：余额与消费用美元展示，充值按 1:1 对应美元（1 元 = 1 美元额度）
 USD_CNY = 6.69152
 # 国产模型厂商（其余按海外模型处理：国内直连、免魔法、免翻墙）
@@ -621,14 +624,34 @@ gallery = [
 gallery_html = "\n".join(shot_figure(g[0], g[1], g[2], wide=g[3], idx=i) for i, g in enumerate(gallery, 1))
 gallery_count = len(gallery)
 
-kling_rec = next((r for r in records if r["model_name"] == "kling-video-v4.5-preview"), None)
-spotlight_html = ""
-if kling_rec:
-    spotlight_html = (
-        '<div class="note ok"><strong>🆕 最新上架：' + e(kling_rec["model_name"]) + '（Kling 4.5 Preview / 可灵 4.5）</strong><br>'
-        + '' + e(kling_rec["created_str"]) + ' 上架，单次直出 <strong>3～45 秒</strong>、音画一体（26 种语言和方言对白），支持 '
-        + '<strong>480p 样片 → 1080p 正片</strong>两段式生成；基准价 <strong>$0.066/秒</strong>（480p 样片档），Kling-2 分组折算约 $0.1234/秒。<br>'
-        + '<a href="models/' + e(kling_rec["file"]) + '"><strong>查看可灵 4.5 专文（参数、两档计价与可运行调用代码）→</strong></a></div>'
+latest_n = [r for r in records if (r.get("created_time") or 0) > 0][:max(0, LATEST_N)]
+
+
+def latest_card(r):
+    kind = "dom" if r["domestic"] else "overseas"
+    badge_cls = "gold" if r["domestic"] else "blue"
+    meta = e(r["vendor"]) + " · " + e(r["model_type"]) + " · " + e(price_str(r))
+    return (
+        '<a class="latest-card ' + kind + '" href="models/' + e(r["file"]) + '">' +
+        '<div class="lc-top"><span class="lc-date">' + e(r["created_str"]) + ' 上架</span>' +
+        '<span class="badge ' + badge_cls + '">' + e(r["badge"]) + '</span></div>' +
+        '<div class="lc-name">' + e(r["model_name"]) + '</div>' +
+        '<div class="lc-meta">' + meta + '</div>' +
+        '<div class="lc-tag">' + e(r["tagline"]) + '</div>' +
+        '<div class="lc-link">查看实测文章 →</div>' +
+        '</a>'
+    )
+
+
+latest_html = ""
+if latest_n:
+    latest_html = (
+        '<div class="latest-block" id="latest">'
+        '<div class="latest-head"><h3>🆕 最新上架（最近 ' + str(len(latest_n)) + ' 个）</h3>'
+        '<span class="latest-sub">按 <code class="inline">/api/pricing</code> 的 '
+        '<code class="inline">created_time</code> 倒序自动渲染 · 每次同步后自动更新</span></div>'
+        '<div class="latest-grid">' + "".join(latest_card(r) for r in latest_n) + '</div>'
+        '</div>'
     )
 
 
@@ -729,7 +752,7 @@ home_body = '''
 <div class="note ok"><strong>结论：现在就能在 TryAllAPI 中使用最新 GPT 与 Claude 模型。</strong> 包括 <code class="inline">gpt-6.3-astra</code>（2026-12-12 上架）、<code class="inline">gpt-6.2-astra</code>、<code class="inline">gpt-6.2-sol</code>、<code class="inline">claude-opus-5-6</code> 与 <code class="inline">claude-sonnet-5-6</code>（2026-12-22 上架）、<code class="inline">claude-opus-5-5</code>、<code class="inline">claude-fable-5-2</code> 等；统一 OpenAI 兼容 Base URL <code class="inline">https://tryallapi.com/v1</code>，只改 <code class="inline">model</code> 字段即可切换。</div>
 <div class="note warn"><strong>注意文档旧域名：</strong><code class="inline">docs.tryallapi.com</code> 的 Getting Started 页面仍写着 <code class="inline">https://api.maynorai.asia/v1</code>，而站点 <code class="inline">/api/status</code> 已标注该线路「已被墙」。请统一使用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</div>
 
-''' + spotlight_html + '''
+''' + latest_html + '''
 
 ''' + sec('实操图库（真实浏览器截图）', '02', 'gallery') + '''
 <p>下面每张图都是 2026-12-23 / 12-24 现场截取，未做拼接或修饰；点击可放大核对细节。</p>
@@ -849,6 +872,21 @@ def _sync_section():
 
 sync_lines = _sync_section()
 
+latest_readme_lines = [
+    "## 最新上架（最近 " + str(len(latest_n)) + " 个 · 自动更新）",
+    "",
+    "> 按 [`https://tryallapi.com/api/pricing`](https://tryallapi.com/api/pricing) 返回的 `created_time` 倒序自动渲染，每次模型同步后随站点一起重建。",
+    "",
+    "| 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |",
+    "|---|---|---|---|---|---|---|",
+]
+for _r in latest_n:
+    latest_readme_lines.append(
+        "| `" + _r["model_name"] + "` | " + _r["vendor"] + " | " + _r["model_type"] + " | " + _r["created_str"] +
+        " | " + price_str(_r) + " | " + _r["tagline"] + " | [查看实测](" + SITE + "/models/" + _r["file"] + ") |"
+    )
+latest_readme_lines += ["", "### 新品要点：可灵 4.5 Preview（Kling 4.5）"]
+
 readme_lines = [
     "# TryAllAPI 全模型实测汇总",
     "",
@@ -897,7 +935,7 @@ readme_lines = [
     "",
     "![kling-video-v4.5-preview](assets/search-kling-v45-preview.png)",
     "",
-    "## 最新上架：可灵 4.5 Preview（Kling 4.5）",
+    *latest_readme_lines,
     "",
     "| 项目 | 内容 |",
     "|---|---|",
