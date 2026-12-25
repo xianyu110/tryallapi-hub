@@ -2,8 +2,11 @@ name: Sync new models & notify IndexNow
 
 on:
   schedule:
-    # 每 3 小时检查一次 TryAllAPI 模型目录（UTC 00:23 / 03:23 / ... / 21:23，即北京时间 08:23 / 11:23 / ...）
-    - cron: "23 */3 * * *"
+    # 每 30 分钟探测一次（UTC 每小时 :17 / :47，即北京时间 :17 / :47）。
+    # 原因：GitHub 的 schedule 是 best-effort，实测每 3 小时一档会被丢弃（实际间隔 6–8 小时）；
+    # 改为高频探测后，无变化时 sync_models.py 直接退出（约 30–40 秒，不提交、不部署、不发 IndexNow），
+    # 有变化才重建并部署，因此实际同步间隔稳定在约 3 小时以内（多数 1 小时内）。
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       force:
