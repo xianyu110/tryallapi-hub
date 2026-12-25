@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-25 19:39 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-26 01:57 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🧭 [方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html) ｜ 🤖 [llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-26 01:57 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 15 项 |
 | 2026-12-25 19:39 | `gpt-4.1-nano-2025-04-14`、`kimi-k3.2-flash`、`kling-image`、`omni-1.2-flash` | `gpt-5.2-codex`、`gpt-5.3-codex` | `deepseek-v4.1-flash-1214`、`gemini-4-neon`、`gemini-nano-banana-3`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4o-2024-05-13` 等 18 项 |
 | 2026-12-25 12:10 | `doubao-seedance-2-6-flash-261215` | — | `gemini-3.1-flash-lite-preview`、`gemini-3.5-flash-lite`、`gemini-3.8-flash-tts`、`gpt-4.1` |
 | 2026-12-25 09:24 | — | — | `gemini-3-flash-preview`、`gemini-4-neon` |

@@ -121,5 +121,28 @@
       "o3-mini",
       "o4-mini"
     ]
+  },
+  {
+    "at": "2026-12-26 01:57",
+    "total": 283,
+    "added": [],
+    "removed": [],
+    "modified": [
+      "claude-haiku-4-5-20251001",
+      "claude-haiku-5-5",
+      "claude-opus-4-6",
+      "claude-opus-4-7",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-opus-5-5",
+      "claude-sonnet-4-6",
+      "claude-sonnet-5",
+      "claude-sonnet-5-5",
+      "deepseek-v4.1-flash-1214",
+      "gemini-3-flash-preview",
+      "gemini-3.1-flash-lite-preview",
+      "gemini-4-carbon",
+      "gpt-6.1-terra"
+    ]
   }
 ]
