@@ -63,5 +63,15 @@
       "text-embedding-3-small",
       "text-embedding-ada-002"
     ]
+  },
+  {
+    "at": "2026-12-25 09:24",
+    "total": 280,
+    "added": [],
+    "removed": [],
+    "modified": [
+      "gemini-3-flash-preview",
+      "gemini-4-neon"
+    ]
   }
 ]
