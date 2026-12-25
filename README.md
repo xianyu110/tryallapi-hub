@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-25 09:24 GMT+8 · **280 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-25 12:10 GMT+8 · **281 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🧭 [方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html) ｜ 🤖 [llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-25 12:10 | `doubao-seedance-2-6-flash-261215` | — | `gemini-3.1-flash-lite-preview`、`gemini-3.5-flash-lite`、`gemini-3.8-flash-tts`、`gpt-4.1` |
 | 2026-12-25 09:24 | — | — | `gemini-3-flash-preview`、`gemini-4-neon` |
 | 2026-12-25 02:50 | `gpt-4.1-2025-04-14` | — | `deepseek-v4.1-flash-1214`、`gemini-3-flash-preview`、`gpt-4.1`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4o-2024-08-06`、`gpt-4o-2024-11-20`、`gpt-4o-mini` 等 15 项 |
 | 2026-12-24 18:32 | — | — | `deepseek-v4.1-flash-1214`、`doubao-seedance-2-6-261215`、`gemini-3-flash-preview`、`gemini-3.8-flash`、`gemini-4-hydrogen`、`gemini-helium`、`gemini-nano-banana-2.1`、`gpt-4.1` 等 20 项 |
@@ -69,12 +70,12 @@
 
 | 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|---|
+| `doubao-seedance-2-6-flash-261215` | Doubao | 音视频 | 2026-12-25 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html) |
 | `pixverse-video-v7` | PixVerse | 音视频 | 2026-12-23 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html) |
 | `kling-video-v4.5-preview` | Kling | 音视频 | 2026-12-23 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html) |
 | `muse-video-2.0` | Muse | 音视频 | 2026-12-22 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html) |
 | `claude-sonnet-5-6` | Anthropic | 对话 | 2026-12-22 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html) |
 | `claude-opus-5-6` | Anthropic | 对话 | 2026-12-22 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html) |
-| `doubao-seedance-2-6-261215` | Doubao | 音视频 | 2026-12-22 | $11.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-261215.html) |
 
 ### 新品要点：可灵 4.5 Preview（Kling 4.5）
 
@@ -111,7 +112,7 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（280 篇）
+## 全部模型介绍文章（281 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
@@ -243,8 +244,9 @@
 - [`gemini-3-pro-preview`](https://xianyu110.github.io/tryallapi-hub/models/gemini-3-pro-preview.html) — Gemini 3 是谷歌迄今为止最智能的模型系列，基于先进的推理能力。它旨在通过掌握代理工作流程、自主编码和复杂的多模态任务，将任何想法变为现实…（$2 / 1M tokens · 2025-11-19）
 - [`gemini-2.5-flash-image`](https://xianyu110.github.io/tryallapi-hub/models/gemini-2.5-flash-image.html) — 我们的标准模型，升级了图像生成和对话多轮编辑，优化了快速创意工作流程。（$0.15 / 次 · 2025-11-01）
 
-### Doubao（21 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+### Doubao（22 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
+- [`doubao-seedance-2-6-flash-261215`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html) — 豆包视频生成模型家族中面向高频、批量生产场景的轻量级成员，延续 Seedance 2.6 的多模态参考、视频编辑与指令遵循能力，支持 4–30 …（$4.7 / 1M tokens · 2026-12-25）
 - [`doubao-seedance-2-6-261215`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-261215.html) — Seedance 2.6 是豆包大模型团队推出的新一代旗舰视频生成模型，已迈入“真 4K、原生音、强编辑、久续航”的全能创作新阶段。（$11.7 / 1M tokens · 2026-12-22）
 - [`doubao-seedance-2-5-flash-261115`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-5-flash-261115.html) — Seedance 2.5 flash (doubao-seedance-2-5-flash-261115) 是字节跳动豆包推出的高效多模态视频生…（$7 / 1M tokens · 2026-11-19）
 - [`doubao-seedream-5-5-261028`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-5-5-261028.html) — Doubao Seedream 5.5（以下简称 Seedream 5.5）支持文生图、单图生图和多参考图生图，并进一步增强多轮编辑一致性、原生…（$0.02 / 张 · 2026-11-18）
@@ -485,7 +487,7 @@ print(resp.choices[0].message.content)
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
 - `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
-- `models/`：每个模型一篇独立 HTML（共 280 篇，含「一句话答案」与 JSON-LD）
+- `models/`：每个模型一篇独立 HTML（共 281 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
