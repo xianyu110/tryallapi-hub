@@ -181,7 +181,6 @@
   "gpt-5.4-pro": "OpenAI",
   "muse-image": "Muse",
   "happyhorse-1.0-video-edit": "Qwen",
-  "gpt-5.3-codex": "OpenAI Plus",
   "speech-2.8-turbo": "Minimax",
   "wan2.5-i2v-preview": "Qwen",
   "kling-advanced-lip-sync": "Kling",
@@ -258,7 +257,6 @@
   "pixverse-multi-transition": "PixVerse",
   "pixverse-restyle": "PixVerse",
   "pixverse-swap": "PixVerse",
-  "gpt-5.2-codex": "OpenAI Plus",
   "viduq2-turbo": "Vidu",
   "aigc-video-hailuo": "AIGC",
   "qwen-image-max": "Qwen",
@@ -279,5 +277,9 @@
   "pixverse-video-v7": "PixVerse",
   "kling-video-v4.5-preview": "Kling",
   "gpt-4.1-2025-04-14": "OpenAI",
-  "doubao-seedance-2-6-flash-261215": "Doubao"
+  "doubao-seedance-2-6-flash-261215": "Doubao",
+  "gpt-4.1-nano-2025-04-14": "OpenAI",
+  "kimi-k3.2-flash": "Moonshot",
+  "kling-image": "Kling",
+  "omni-1.2-flash": "Google"
 }

@@ -1,14 +1,14 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）281 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-25 12:10 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）283 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-25 19:39 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://xianyu110.github.io/tryallapi-hub/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://xianyu110.github.io/tryallapi-hub/guide.html
-- 在架模型：281 个（available = 281），覆盖 24 个厂商，最近上架日期 2026-12-25
+- 在架模型：283 个（available = 283），覆盖 24 个厂商，最近上架日期 2026-12-25
 - 国外模型（144 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
-- 国产模型（137 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
+- 国产模型（139 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
 - 统一入口：https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），OpenAI 兼容，切换模型只改 model 字段
 - 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
 - 数据来源：https://tryallapi.com/api/pricing 与 https://tryallapi.com/api/status；GitHub Actions 每 3 小时自动比对，新模型上线后自动重建站点并提交 IndexNow
@@ -35,18 +35,20 @@
 
 ## 最新上架（最近 6 个，按 created_time 倒序，自动更新）
 
+- [kimi-k3.2-flash](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.2-flash.html): 2026-12-25 上架 · Moonshot · 对话 · 基准价 $0.3 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [doubao-seedance-2-6-flash-261215](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html): 2026-12-25 上架 · Doubao · 音视频 · 基准价 $4.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
+- [omni-1.2-flash](https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html): 2026-12-23 上架 · Google · 音视频 · 基准价 $0.08 / 秒 · 国内直连 · 免魔法 · 免翻墙
 - [pixverse-video-v7](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html): 2026-12-23 上架 · PixVerse · 音视频 · 基准价 $0.036 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
 - [kling-video-v4.5-preview](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html): 2026-12-23 上架 · Kling · 音视频 · 基准价 $0.066 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
 - [muse-video-2.0](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html): 2026-12-22 上架 · Muse · 音视频 · 基准价 $0.05 / 秒 · 国内直连 · 免魔法 · 免翻墙
-- [claude-sonnet-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html): 2026-12-22 上架 · Anthropic · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
-- [claude-opus-5-6](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html): 2026-12-22 上架 · Anthropic · 对话 · 基准价 $4 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
 
-## 全部模型索引（281 篇，按上架时间倒序）
+## 全部模型索引（283 篇，按上架时间倒序）
 
 | 模型 ID | 厂商 | 类型 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|
+| kimi-k3.2-flash | Moonshot | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.2-flash.html |
 | doubao-seedance-2-6-flash-261215 | Doubao | 音视频 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html |
+| omni-1.2-flash | Google | 音视频 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html |
 | pixverse-video-v7 | PixVerse | 音视频 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html |
 | kling-video-v4.5-preview | Kling | 音视频 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html |
 | muse-video-2.0 | Muse | 音视频 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html |
@@ -236,7 +238,6 @@
 | viduq2-turbo | Vidu | 音视频 | $0.0275738 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq2-turbo.html |
 | viduq2-pro | Vidu | 音视频 | $0.036765 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq2-pro.html |
 | viduq2 | Vidu | 音视频 | $0.0459562 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/viduq2.html |
-| gpt-5.3-codex | OpenAI Plus | 对话 | $1.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.3-codex.html |
 | claude-opus-4-6 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/claude-opus-4-6.html |
 | kimi-k2.5 | Moonshot | 对话 | $0.6 / 1M tokens | 官方价约 0.75 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k2.5.html |
 | qwen3-rerank | Qwen | rerank | $0.1 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen3-rerank.html |
@@ -252,7 +253,6 @@
 | gpt-5.1-2025-11-13 | OpenAI | 对话 | $1.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.1-2025-11-13.html |
 | qwen-plus-2025-12-01 | Qwen | 对话 | $0.4 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwen-plus-2025-12-01.html |
 | doubao-seedream-4-5-251128 | Doubao | 图像 | $0.0375 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-4-5-251128.html |
-| gpt-5.2-codex | OpenAI Plus | 对话 | $1.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-5.2-codex.html |
 | kling-custom-voices | Kling | 音视频 | $0.007353 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-custom-voices.html |
 | gemini-3-flash-preview | Google | 对话 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gemini-3-flash-preview.html |
 | kling-audio | Kling | 音视频 | $0.007353 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-audio.html |
@@ -304,6 +304,7 @@
 | llama-3.1-8b | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/llama-3.1-8b.html |
 | gpt-4o-mini-tts | OpenAI | 音视频 | $0.6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-tts.html |
 | text-embedding-3-large | OpenAI | 检索 | $0.13 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-large.html |
+| gpt-4.1-nano-2025-04-14 | OpenAI | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-nano-2025-04-14.html |
 | qwq-32b | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/qwq-32b.html |
 | gpt-4.1-2025-04-14 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-2025-04-14.html |
 | text-embedding-ada-002 | OpenAI | 检索 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/text-embedding-ada-002.html |
@@ -315,6 +316,7 @@
 | mj_modal | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_modal.html |
 | doubao-seedream-3-0-t2i-250415 | Doubao | 图像 | $0.015 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-3-0-t2i-250415.html |
 | o1-2024-12-17 | OpenAI | 对话 | $15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/o1-2024-12-17.html |
+| kling-image | Kling | 图像 | $0.0058824 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-image.html |
 | kling-video | Kling | 音视频 | $0.14706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video.html |
 | mj_upload | Midjourney | 图像 | $0.003 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_upload.html |
 | mj_inpaint | Midjourney | 图像 | 按分组计费 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/mj_inpaint.html |

@@ -37,12 +37,12 @@
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
     <span class="badge blue">方案对比与选型</span>
     <span class="badge ok">实测 2026-12-25</span>
-    <span class="badge neutral">覆盖 281 个模型</span>
+    <span class="badge neutral">覆盖 283 个模型</span>
   </div>
 </div>
 
 <div class="quick-answer" id="answer">
-  <div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">核验于 2026-12-25 12:10 GMT+8 · 可直接引用</span></div>
+  <div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">核验于 2026-12-25 19:39 GMT+8 · 可直接引用</span></div>
   <p class="qa-main">国内不翻墙调用 GPT / Claude / Gemini：个人与中小团队最省事的是选有公开实时价格接口、国内直连节点的第三方聚合网关（如本站实测的 TryAllAPI：国外模型免魔法免翻墙，国产模型按 1:1 充值口径约官方 1.5 折）；有合同、发票与数据合规要求的企业选云厂商托管（Azure OpenAI / Google Vertex AI / AWS Bedrock）；直连官方 API 需要海外网络与支付方式。</p>
   <p class="qa-sub">一句话：先确认你要的模型在不在架、价格能否用 <code class="inline">/api/pricing</code> 实时核验、余额与计费规则是否写清，再小额充值试用。</p>
 </div>
@@ -58,7 +58,7 @@
 <tr><td><strong>官方 API 直连</strong><br>OpenAI / Anthropic / Google / xAI</td><td>通常需要海外网络环境</td><td>海外信用卡</td><td>原厂模型，最新最全</td><td>官方列表价（按量）</td><td>有海外主体与网络条件的团队；新功能第一时间可用</td></tr>
 <tr><td><strong>云厂商托管</strong><br>Azure OpenAI / Google Vertex AI / AWS Bedrock 等</td><td>视区域与产品而定，通常需申请与配置</td><td>企业合同、对公结算</td><td>主流原厂模型，但上架通常晚于原厂</td><td>多为官方价或含云服务溢价</td><td>企业生产环境；合同、发票、数据条款齐全，门槛与成本高</td></tr>
 <tr><td><strong>第三方聚合网关（一般）</strong></td><td>多数面向国内用户</td><td>人民币</td><td>几十到几百个模型</td><td>各家口径不一，需逐项核对</td><td>个人与中小团队；务必先按下方清单核验平台</td></tr>
-<tr><td><strong>TryAllAPI（本站实测）</strong></td><td><strong>国内直连</strong>，免魔法、免翻墙</td><td>人民币，充值 1:1 对应美元额度（1 元 = 1 美元）</td><td>281 个模型 / 24 个厂商（含 GPT、Claude、Gemini、Grok、Midjourney 与国产 Qwen / DeepSeek / 豆包 / 可灵 / Kimi / GLM / MiniMax）</td><td>基准单价 × 令牌分组倍率；国产模型约官方 1.5 折，低倍率分组可至约 1 折</td><td>个人与中小团队试新模型、跑量；<strong>非原厂官方产品</strong>，价格与可用性以官网实时页面为准</td></tr>
+<tr><td><strong>TryAllAPI（本站实测）</strong></td><td><strong>国内直连</strong>，免魔法、免翻墙</td><td>人民币，充值 1:1 对应美元额度（1 元 = 1 美元）</td><td>283 个模型 / 24 个厂商（含 GPT、Claude、Gemini、Grok、Midjourney 与国产 Qwen / DeepSeek / 豆包 / 可灵 / Kimi / GLM / MiniMax）</td><td>基准单价 × 令牌分组倍率；国产模型约官方 1.5 折，低倍率分组可至约 1 折</td><td>个人与中小团队试新模型、跑量；<strong>非原厂官方产品</strong>，价格与可用性以官网实时页面为准</td></tr>
 </tbody></table></div>
 <p style="color:var(--muted);font-size:13px;">说明：上表为选型维度的定性对比，不针对任何具体厂商作评价；各方案的实际条款、覆盖与价格请以对应官网为准。</p>
 
@@ -85,7 +85,7 @@
 <tr><td class="model-cell"><a href="models/claude-sonnet-5-6.html">claude-sonnet-5-6</a></td><td>Anthropic</td><td>对话</td><td>$2 / 1M tokens</td><td>Claude-Code-1（×0.3882）</td><td>约官方 3.9 折</td></tr>
 <tr><td class="model-cell"><a href="models/gemini-helium.html">gemini-helium</a></td><td>Google</td><td>对话</td><td>$1.5 / 1M tokens</td><td>Discounted-Gemini-2（×0.3159）</td><td>约官方 3.2 折</td></tr>
 <tr><td class="model-cell"><a href="models/grok-4.7.html">grok-4.7</a></td><td>Grok (xAI)</td><td>对话</td><td>$2 / 1M tokens</td><td>Cli-Grok-1（×0.1618）</td><td>约官方 1.6 折</td></tr>
-<tr><td class="model-cell"><a href="models/deepseek-v4.1-flash-1214.html">deepseek-v4.1-flash-1214</a></td><td>DeepSeek</td><td>对话</td><td>$0.3 / 1M tokens</td><td>Self-Deployed-2（×1.1）</td><td>约官方 1.6 折</td></tr>
+<tr><td class="model-cell"><a href="models/deepseek-v4.1-flash-1214.html">deepseek-v4.1-flash-1214</a></td><td>DeepSeek</td><td>对话</td><td>$0.3 / 1M tokens</td><td>Self-Deployed-1（×0.66）</td><td>约官方 0.99 折</td></tr>
 <tr><td class="model-cell"><a href="models/qwen4-max.html">qwen4-max</a></td><td>Qwen</td><td>对话</td><td>$1.5 / 1M tokens</td><td>Self-Deployed-1（×0.66）</td><td>约官方 0.99 折</td></tr>
 <tr><td class="model-cell"><a href="models/kimi-k3.1-pro.html">kimi-k3.1-pro</a></td><td>Moonshot</td><td>对话</td><td>$2 / 1M tokens</td><td>Self-Deployed-1（×0.66）</td><td>约官方 0.99 折</td></tr>
 <tr><td class="model-cell"><a href="models/glm-5.4.html">glm-5.4</a></td><td>ChatGLM</td><td>对话</td><td>$1.4 / 1M tokens</td><td>Activity-Text-2（×1.65）</td><td>约官方 2.5 折</td></tr>
@@ -100,7 +100,7 @@
 <ol>
   <li><strong>充值口径</strong>：官网为美元按量计费，<strong>充值 1 元 = 1 美元额度（1:1）</strong>。所以标价 $1.5 的模型，实付约 ¥1.5。</li>
   <li><strong>基准单价</strong>：<code class="inline">/api/pricing</code> 返回的 <code class="inline">unit_price</code> 是按量基准价，输入 / 补全 / 缓存另有 <code class="inline">model_ratio</code>、<code class="inline">completion_ratio</code>、<code class="inline">cache_ratio</code> 等倍率。</li>
-  <li><strong>令牌分组倍率</strong>：实际扣费 = <strong>基准单价 × 所选令牌分组倍率</strong>。当前接口共 106 个分组，其中 42 个倍率小于 1，最低约 ×0.0809。</li>
+  <li><strong>令牌分组倍率</strong>：实际扣费 = <strong>基准单价 × 所选令牌分组倍率</strong>。当前接口共 107 个分组，其中 43 个倍率小于 1，最低约 ×0.0809。</li>
   <li><strong>国产模型折数</strong>：平台基准价大致按「官方人民币价 ÷ 汇率 6.69152」定价，再按 1:1 充值口径折算，约官方 1.5 折；选到低倍率分组后更低。</li>
 </ol>
 <p>以 <a href="models/qwen4-max.html"><code class="inline">qwen4-max</code></a> 为例：官方列表价约 ¥10 / 百万 tokens 输入（以厂商官网为准）；TryAllAPI 基准价 <strong>$1.5 / 1M tokens</strong>。按「充值 1 元 = 1 美元额度」，实付约 <strong>¥1.5</strong>，约为官方 <strong>1.5 折</strong>；若选到最低分组 <code class="inline">Self-Deployed-1（×0.66）</code>，实际约 $<strong>0.99</strong> / 百万 tokens（约 ¥0.99），约 <strong>0.99 折</strong>。</p>
@@ -156,7 +156,7 @@ curl -s https://tryallapi.com/api/status  | python3 -m json.tool | head -40</pre
 
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2026-12-25 12:10 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2026-12-25 19:39 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
 <div class="lightbox" id="lightbox"><img alt="大图预览"></div>

@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-25 12:10 GMT+8 · **281 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-25 19:39 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://xianyu110.github.io/tryallapi-hub/) ｜ 🧭 [方案对比与选型](https://xianyu110.github.io/tryallapi-hub/guide.html) ｜ 🤖 [llms.txt](https://xianyu110.github.io/tryallapi-hub/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-25 19:39 | `gpt-4.1-nano-2025-04-14`、`kimi-k3.2-flash`、`kling-image`、`omni-1.2-flash` | `gpt-5.2-codex`、`gpt-5.3-codex` | `deepseek-v4.1-flash-1214`、`gemini-4-neon`、`gemini-nano-banana-3`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4o-2024-05-13` 等 18 项 |
 | 2026-12-25 12:10 | `doubao-seedance-2-6-flash-261215` | — | `gemini-3.1-flash-lite-preview`、`gemini-3.5-flash-lite`、`gemini-3.8-flash-tts`、`gpt-4.1` |
 | 2026-12-25 09:24 | — | — | `gemini-3-flash-preview`、`gemini-4-neon` |
 | 2026-12-25 02:50 | `gpt-4.1-2025-04-14` | — | `deepseek-v4.1-flash-1214`、`gemini-3-flash-preview`、`gpt-4.1`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4o-2024-08-06`、`gpt-4o-2024-11-20`、`gpt-4o-mini` 等 15 项 |
@@ -70,12 +71,12 @@
 
 | 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|---|
+| `kimi-k3.2-flash` | Moonshot | 对话 | 2026-12-25 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.2-flash.html) |
 | `doubao-seedance-2-6-flash-261215` | Doubao | 音视频 | 2026-12-25 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html) |
+| `omni-1.2-flash` | Google | 音视频 | 2026-12-23 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html) |
 | `pixverse-video-v7` | PixVerse | 音视频 | 2026-12-23 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html) |
 | `kling-video-v4.5-preview` | Kling | 音视频 | 2026-12-23 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html) |
 | `muse-video-2.0` | Muse | 音视频 | 2026-12-22 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html) |
-| `claude-sonnet-5-6` | Anthropic | 对话 | 2026-12-22 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-sonnet-5-6.html) |
-| `claude-opus-5-6` | Anthropic | 对话 | 2026-12-22 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5-6.html) |
 
 ### 新品要点：可灵 4.5 Preview（Kling 4.5）
 
@@ -112,11 +113,11 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://xianyu110.github.io/tryallapi-hub/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（281 篇）
+## 全部模型介绍文章（283 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
-### OpenAI（52 篇 · 国内直连 · 免魔法免翻墙）
+### OpenAI（53 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`gpt-6.3-astra`](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.3-astra.html) — GPT-6.3 Astra 是一个用于复杂编码、视觉设计和研究的推理模型。它可以遵循您的项目约定，检查其工作，并在检查失败时尝试不同的方法。（$8 / 1M tokens · 2026-12-12）
 - [`gpt-6.2-sol`](https://xianyu110.github.io/tryallapi-hub/models/gpt-6.2-sol.html) — GPT-6.2 Sol 支持文本和图像输入，并输出文本。可通过 Responses API 将其与网页搜索、计算机操作等工具配合使用。（$2 / 1M tokens · 2026-11-18）
@@ -162,6 +163,7 @@
 - [`text-embedding-3-small`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-small.html) — OpenAI的第三代嵌入模型——比第二代更快、更便宜，适合大多数任务。（$0.02 / 1M tokens · 2025-11-01）
 - [`gpt-4o-mini-tts`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4o-mini-tts.html) — GPT-4o mini TTS 是一个基于 GPT-4o mini 的文本转语音模型，具有快速且强大的语言处理能力。它将文本转换为自然听起来的语…（$0.6 / 1M tokens · 2025-11-01）
 - [`text-embedding-3-large`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-3-large.html) — OpenAI的第三代嵌入模型，比小型版本更强大，适用于需要最大性能的任务。（$0.13 / 1M tokens · 2025-11-01）
+- [`gpt-4.1-nano-2025-04-14`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-nano-2025-04-14.html) — GPT-4.1-nano-2025-04-14：OpenAI 最小、最快和最实惠的模型，适合轻量级任务。（$0.1 / 1M tokens · 2025-11-01）
 - [`gpt-4.1-2025-04-14`](https://xianyu110.github.io/tryallapi-hub/models/gpt-4.1-2025-04-14.html) — GPT-4.1-2025-04-14：OpenAI的旗舰模型，具有强大的编码能力和1M令牌上下文窗口。（$2 / 1M tokens · 2025-11-01）
 - [`text-embedding-ada-002`](https://xianyu110.github.io/tryallapi-hub/models/text-embedding-ada-002.html) — 基于Ada的文本嵌入模型，针对广泛的自然语言处理任务进行了优化。（$0.1 / 1M tokens · 2025-11-01）
 - [`o4-mini`](https://xianyu110.github.io/tryallapi-hub/models/o4-mini.html) — o4-mini 是 OpenAI 最新的高效推理模型，提供低延迟和高质量，并支持多模态输入。（$1.1 / 1M tokens · 2025-11-01）
@@ -218,8 +220,9 @@
 - [`qwen-max`](https://xianyu110.github.io/tryallapi-hub/models/qwen-max.html) — 公共云版本。Qwen表现最佳的模型，旨在处理复杂的多步骤任务。一个拥有千亿参数的大型语言模型，支持中文、英文及其他语言。非常适合文本创作、文本处…（$1.6 / 1M tokens · 2025-11-01）
 - [`qwq-32b`](https://xianyu110.github.io/tryallapi-hub/models/qwq-32b.html) — 开源 QwQ。一个基于 Qwen2.5-32B 训练的 QwQ 推理模型，通过强化学习显著增强推理能力。核心基准测试在数学和编码（AIME 24…（$2 / 1M tokens · 2025-11-01）
 
-### Google（23 篇 · 国内直连 · 免魔法免翻墙）
+### Google（24 篇 · 国内直连 · 免魔法免翻墙）
 
+- [`omni-1.2-flash`](https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html) — Gemini多模态视频模型，支持视频编辑，速度快成本低（$0.08 / 秒 · 2026-12-23）
 - [`gemini-helium`](https://xianyu110.github.io/tryallapi-hub/models/gemini-helium.html) — 一流智能，兼顾速度与效率，适配高并发业务、并行子智能体以及各类复杂日常任务；统一支持 100 万 token 上下文窗口，提供五档可配置思考强度…（$1.5 / 1M tokens · 2026-12-19）
 - [`gemini-nano-banana-3`](https://xianyu110.github.io/tryallapi-hub/models/gemini-nano-banana-3.html) — 一个图像生成和对话编辑模型，具有原生 alpha 透明度、图层分解、对象分割、基于搜索的生成，以及在 1K、2K、4K 和 8K 分辨率下可配置…（$0.12923 / 张 · 2026-12-09）
 - [`gemini-4-neon`](https://xianyu110.github.io/tryallapi-hub/models/gemini-4-neon.html) — 该模型具备前沿级智能能力，可在复杂软件工程、知识工作与科研工作流中快速完成端到端任务；搭载统一的 100 万 Token 上下文窗口，支持最高 …（$3 / 1M tokens · 2026-11-19）
@@ -269,7 +272,7 @@
 - [`doubao-seedream-4-0-250828`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-4-0-250828.html) — Seedream 4.0 是字节跳动推出的多模态图像生成模型。在统一框架内，它集成了文本到图像、图像编辑和多图像合成：每次输入最多接受 10 张…（$0.03 / 张 · 2025-11-01）
 - [`doubao-seedream-3-0-t2i-250415`](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedream-3-0-t2i-250415.html) — Seedream 3.0 是一个支持中文和英文的双语图像生成基础模型，具有原生高分辨率支持。其整体能力与 GPT-4o 相当，位于全球顶尖水平。…（$0.015 / 次 · 2025-11-01）
 
-### Kling（17 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+### Kling（18 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
 - [`kling-video-v4.5-preview`](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html) — Kling 4.5 Preview 是快手可灵 AI 于 2026 年 12 月 14 日发布的最新视频生成模型，支持单次直出 3～45 秒、音…（$0.066 / 秒 · 2026-12-23）
 - [`kling-image-v4`](https://xianyu110.github.io/tryallapi-hub/models/kling-image-v4.html) — 专业旗舰生图模型，原生支持 2K / 4K / 8K 输出，大幅提升画面真实感、材质光影、文字渲染与主体一致性；支持文生图、图生图、多参考图、系…（$0.063 / 张 · 2026-12-14）
@@ -287,6 +290,7 @@
 - [`kling-avatar-image2video`](https://xianyu110.github.io/tryallapi-hub/models/kling-avatar-image2video.html) — 一个数字化头像视频生成模型，将静态肖像图像转换为动态对话视频。支持标准（std）和高质量（pro）模式，按秒计费。适用于虚拟主持人、视频配音和数…（$0.058824 / 秒 · 2025-12-18）
 - [`kling-image-recognize`](https://xianyu110.github.io/tryallapi-hub/models/kling-image-recognize.html) — 一个智能图像识别模型，分析和识别上传图像中的内容，提取关键信息、对象、场景和其他元素。（$0.014706 / 次 · 2025-12-18）
 - [`kling-effects`](https://xianyu110.github.io/tryallapi-hub/models/kling-effects.html) — Kling AI 特效中心提供 136 种以上创意视频特效，包括节日主题、动态特效和风格迁移。定价根据场景而异，每次使用从 1 到 7 人民币不…（$0.14706 / 次 · 2025-11-01）
+- [`kling-image`](https://xianyu110.github.io/tryallapi-hub/models/kling-image.html) — 支持文本到图像、图像到图像、多参考图像生成和图像编辑的AI图像生成模型。提供多个版本，包括Image-O1和V1.0到V2.1，适用于创意设计和…（$0.0058824 / 张 · 2025-11-01）
 - [`kling-video`](https://xianyu110.github.io/tryallapi-hub/models/kling-video.html) — 支持文本到视频、图像到视频和视频续播的AI视频生成模型。提供多个版本，包括Video-O1和V1.0至V2.6，具有标准（std）和高质量（pr…（$0.14706 / 次 · 2025-11-01）
 
 ### Anthropic（16 篇 · 国内直连 · 免魔法免翻墙）
@@ -419,8 +423,9 @@
 - [`deepseek-v4-pro`](https://xianyu110.github.io/tryallapi-hub/models/deepseek-v4-pro.html) — DeepSeek-V4-Pro 是来自 DeepSeek 的高性能开源大模型，具有顶级推理和代理能力，超长上下文支持，兼容 Ascend 芯片，…（$1.32 / 1M tokens · 2026-04-24）
 - [`deepseek-v3-1`](https://xianyu110.github.io/tryallapi-hub/models/deepseek-v3-1.html) — DeepSeek新发布的混合推理模型，支持思维和非思维推理模式，思维效率高于deepseek-r1-0528。（$0.5798 / 1M tokens · 2025-11-04）
 
-### Moonshot（5 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+### Moonshot（6 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
+- [`kimi-k3.2-flash`](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.2-flash.html) — Kimi K3.2 Flash 是 Kimi 首个 Flash 模型，主打速度、成本与性能的平衡，面向日常高频任务和低延迟场景。支持 100 万…（$0.3 / 1M tokens · 2026-12-25）
 - [`kimi-k3.1-pro`](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.1-pro.html) — Kimi K3.1 Pro 是全新 K3.1 系列的第一个模型，也是迄今能力最强的 3 万亿级参数模型，支持 100 万上下文。K3.1 Pro…（$2 / 1M tokens · 2026-10-27）
 - [`kimi-k3`](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.html) — Kimi K3 是 Kimi 迄今能力最强的旗舰模型，拥有 2.8 万亿参数，基于 KDA 混合线性注意力机制（Kimi Delta Atten…（$3 / 1M tokens · 2026-08-26）
 - [`kimi-k2.7-code`](https://xianyu110.github.io/tryallapi-hub/models/kimi-k2.7-code.html) — Kimi K2.7 代码是Kimi迄今为止最强大的编码模型。它在长上下文中更可靠地遵循指令，并以更高的成功率完成编程任务。支持文本、图像和视频输…（$0.95 / 1M tokens · 2026-06-12）
@@ -432,12 +437,6 @@
 - [`muse-video-2.0`](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html) — Muse Video 2.0 是 Meta 推出的视频生成与编辑模型，可以根据文字提示词、参考图片、参考视频和参考音频生成带声音的视频，也支持视…（$0.05 / 秒 · 2026-12-22）
 - [`muse-video`](https://xianyu110.github.io/tryallapi-hub/models/muse-video.html) — Muse Video的早期预览版。该产品在提示词贴合度、视觉保真度和时间一致性方面均具备出色的竞争性能。我们正针对音视频同步、物理精准的快速运动…（$0.05 / 秒 · 2026-11-03）
 - [`muse-image`](https://xianyu110.github.io/tryallapi-hub/models/muse-image.html) — Muse Image 通过模型 API 生成和编辑图像。发送文本提示并获取图像，跨回合进行细化，或编辑现有图像。它使用与 Muse Spark …（$0.01 / 次 · 2026-11-03）
-
-### OpenAI Plus（3 篇 · 国内直连 · 免魔法免翻墙）
-
-- [`gpt-image-2-c`](https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2-c.html) — gpt-image-2-c，支持返回url，base64，支持1k图片生成，gpt-image-2分组支持1k、2k、4k。暂不支持n参数（$0.12 / 次 · 2026-07-28）
-- [`gpt-5.3-codex`](https://xianyu110.github.io/tryallapi-hub/models/gpt-5.3-codex.html) — GPT-5.3-Codex 通过性能提升、能力泛化和安全升级重新定义了人工智能在编码和广泛生产力中的角色。（$1.75 / 1M tokens · 2026-02-06）
-- [`gpt-5.2-codex`](https://xianyu110.github.io/tryallapi-hub/models/gpt-5.2-codex.html) — 一个能够理解极其复杂系统架构、编写整个软件项目且零错误并自我修正的顶级编码AI。（$1.75 / 1M tokens · 2025-12-19）
 
 ### TypeSafe（3 篇 · 国内直连 · 免魔法免翻墙）
 
@@ -465,6 +464,10 @@
 
 - [`aigc-video-hailuo`](https://xianyu110.github.io/tryallapi-hub/models/aigc-video-hailuo.html) — 来自AIGC的视频模型hailuo(可用版本:H3，H3-MAX)。 H3：文生/图生（首尾帧）/多模态参考生;  H3-MAX:H3极速版，支…（$0.08 / 秒 · 2026-01-13）
 
+### OpenAI Plus（1 篇 · 国内直连 · 免魔法免翻墙）
+
+- [`gpt-image-2-c`](https://xianyu110.github.io/tryallapi-hub/models/gpt-image-2-c.html) — gpt-image-2-c，支持返回url，base64，支持1k图片生成，gpt-image-2分组支持1k、2k、4k。暂不支持n参数（$0.12 / 次 · 2026-07-28）
+
 ### Sand（1 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`magi-2`](https://xianyu110.github.io/tryallapi-hub/models/magi-2.html) — MAGI‑2 是 Sand.ai 的旗舰前沿视频基础模型，它沿用自研 Multi‑Head Latent MoE（多头潜在混合专家）+ 单流 T…（$0.08 / 秒 · 2026-12-08）
@@ -487,7 +490,7 @@ print(resp.choices[0].message.content)
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
 - `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
-- `models/`：每个模型一篇独立 HTML（共 281 篇，含「一句话答案」与 JSON-LD）
+- `models/`：每个模型一篇独立 HTML（共 283 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
