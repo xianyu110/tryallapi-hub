@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-26 14:00 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-26 18:08 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-26 18:08 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 12 项 |
 | 2026-12-26 11:05 | — | — | `omni-1.2-flash` |
 | 2026-12-26 01:57 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 15 项 |
 | 2026-12-25 19:39 | `gpt-4.1-nano-2025-04-14`、`kimi-k3.2-flash`、`kling-image`、`omni-1.2-flash` | `gpt-5.2-codex`、`gpt-5.3-codex` | `deepseek-v4.1-flash-1214`、`gemini-4-neon`、`gemini-nano-banana-3`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4o-2024-05-13` 等 18 项 |
@@ -50,7 +51,6 @@
 | 2026-12-25 09:24 | — | — | `gemini-3-flash-preview`、`gemini-4-neon` |
 | 2026-12-25 02:50 | `gpt-4.1-2025-04-14` | — | `deepseek-v4.1-flash-1214`、`gemini-3-flash-preview`、`gpt-4.1`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4o-2024-08-06`、`gpt-4o-2024-11-20`、`gpt-4o-mini` 等 15 项 |
 | 2026-12-24 18:32 | — | — | `deepseek-v4.1-flash-1214`、`doubao-seedance-2-6-261215`、`gemini-3-flash-preview`、`gemini-3.8-flash`、`gemini-4-hydrogen`、`gemini-helium`、`gemini-nano-banana-2.1`、`gpt-4.1` 等 20 项 |
-| 2026-12-24 10:28 | `kling-video-v4.5-preview`、`pixverse-video-v7` | `gpt-4.1-2025-04-14` | — |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -75,7 +75,7 @@
 |---|---|---|---|---|---|---|
 | `kimi-k3.2-flash` | Moonshot | 对话 | 2026-12-25 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kimi-k3.2-flash.html) |
 | `doubao-seedance-2-6-flash-261215` | Doubao | 音视频 | 2026-12-25 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html) |
-| `omni-1.2-flash` | Google | 音视频 | 2026-12-23 | $0.64 / 次 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/omni-1.2-flash.html) |
+| `omni-1.2-flash` | Google | 音视频 | 2026-12-23 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/omni-1.2-flash.html) |
 | `pixverse-video-v7` | PixVerse | 音视频 | 2026-12-23 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/pixverse-video-v7.html) |
 | `kling-video-v4.5-preview` | Kling | 音视频 | 2026-12-23 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kling-video-v4.5-preview.html) |
 | `muse-video-2.0` | Muse | 音视频 | 2026-12-22 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/muse-video-2.0.html) |
@@ -224,7 +224,7 @@
 
 ### Google（24 篇 · 国内直连 · 免魔法免翻墙）
 
-- [`omni-1.2-flash`](https://doc.tryallapi.com/models/omni-1.2-flash.html) — Gemini多模态视频模型，支持视频编辑，速度快成本低（$0.64 / 次 · 2026-12-23）
+- [`omni-1.2-flash`](https://doc.tryallapi.com/models/omni-1.2-flash.html) — Gemini多模态视频模型，支持视频编辑，速度快成本低（$0.08 / 秒 · 2026-12-23）
 - [`gemini-helium`](https://doc.tryallapi.com/models/gemini-helium.html) — 一流智能，兼顾速度与效率，适配高并发业务、并行子智能体以及各类复杂日常任务；统一支持 100 万 token 上下文窗口，提供五档可配置思考强度…（$1.5 / 1M tokens · 2026-12-19）
 - [`gemini-nano-banana-3`](https://doc.tryallapi.com/models/gemini-nano-banana-3.html) — 一个图像生成和对话编辑模型，具有原生 alpha 透明度、图层分解、对象分割、基于搜索的生成，以及在 1K、2K、4K 和 8K 分辨率下可配置…（$0.12923 / 张 · 2026-12-09）
 - [`gemini-4-neon`](https://doc.tryallapi.com/models/gemini-4-neon.html) — 该模型具备前沿级智能能力，可在复杂软件工程、知识工作与科研工作流中快速完成端到端任务；搭载统一的 100 万 Token 上下文窗口，支持最高 …（$3 / 1M tokens · 2026-11-19）
