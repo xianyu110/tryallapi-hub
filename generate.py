@@ -690,7 +690,7 @@ print("1080p 正片 task_id:", final_task_id)
 <p>点击卡片上的「立即体验」会进入控制台登录 / 注册流程；登录后创建 API Key，即可用下方代码直接调用。平台当前使用美元按量计费，充值 1:1 对应美元（见首页系统公告）。</p>
 
 ''' + '<div id="code"></div>' + sec(code_title, '03') + '''
-<div class="note warn"><strong>域名说明：</strong>主域名 <code class="inline">https://tryallapi.com</code>，国内节点 <code class="inline">https://api.tryallapi.com</code>；文档站里残留的旧域名 <code class="inline">api.maynorai.asia</code> 已被标为「备用线路（已被墙）」，请以主域名或国内节点为准。</div>
+<div class="note warn"><strong>域名说明：</strong>主域名 <code class="inline">https://tryallapi.com</code>，国内节点 <code class="inline">https://api.tryallapi.com</code>；旧备用域名 <code class="inline">api.maynorai.asia</code> 国内已被墙、不可用，请统一使用主域名或国内节点。</div>
 ''' + code_block(ptitle, pcode) + code_block(ctitle, ccode) + '''
 
 ''' + kling_extra + '''
@@ -906,11 +906,11 @@ home_body = '''
 <p>核验分三步，全部可复现：</p>
 <ol>
   <li>请求 <code class="inline">https://tryallapi.com/api/pricing</code>，取得 <strong>''' + str(len(records)) + '''</strong> 条模型记录，字段包含 <code class="inline">available</code>、<code class="inline">unit_price</code>、<code class="inline">enable_groups</code>、<code class="inline">supported_endpoint_types</code>、<code class="inline">created_time</code>；其中 <strong>''' + str(available_count) + ''' 条 available = true</strong>。</li>
-  <li>请求 <code class="inline">https://tryallapi.com/api/status</code>，确认当前接入线路：<code class="inline">''' + e(main_url) + '''</code>（主域名）、<code class="inline">''' + e(domestic_url) + '''</code>（国内节点）、备用节点 <code class="inline">https://api.maynorai.asia</code>（已被墙）。</li>
+  <li>请求 <code class="inline">https://tryallapi.com/api/status</code>，确认当前接入线路：<code class="inline">''' + e(main_url) + '''</code>（主域名）、<code class="inline">''' + e(domestic_url) + '''</code>（国内节点）；旧备用域名 <code class="inline">https://api.maynorai.asia</code> 国内已被墙，不可用。</li>
   <li>用真实 Chrome 打开 <code class="inline">https://tryallapi.com/pricing</code>，在搜索框输入 <code class="inline">gpt-6.3-astra</code>、<code class="inline">claude-opus-5-6</code>、<code class="inline">claude-sonnet-5-6</code>、<code class="inline">claude-opus-5-5</code> 与 <code class="inline">kling-video-v4.5-preview</code> 并逐张截图，确认这些最新模型在模型广场可见、可点「立即体验」。</li>
 </ol>
 <div class="note ok"><strong>结论：现在就能在 TryAllAPI 中使用最新 GPT 与 Claude 模型。</strong> 包括 <code class="inline">gpt-6.3-astra</code>（2026-12-12 上架）、<code class="inline">gpt-6.2-astra</code>、<code class="inline">gpt-6.2-sol</code>、<code class="inline">claude-opus-5-6</code> 与 <code class="inline">claude-sonnet-5-6</code>（2026-12-22 上架）、<code class="inline">claude-opus-5-5</code>、<code class="inline">claude-fable-5-2</code> 等；统一 OpenAI 兼容 Base URL <code class="inline">https://tryallapi.com/v1</code>，只改 <code class="inline">model</code> 字段即可切换。</div>
-<div class="note warn"><strong>注意文档旧域名：</strong><code class="inline">docs.tryallapi.com</code> 的 Getting Started 页面仍写着 <code class="inline">https://api.maynorai.asia/v1</code>，而站点 <code class="inline">/api/status</code> 已标注该线路「已被墙」。请统一使用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</div>
+<div class="note warn"><strong>旧域名提醒：</strong>如果你在别处看到 <code class="inline">https://api.maynorai.asia/v1</code>，请勿使用——该旧备用域名国内已被墙、不可用。统一使用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</div>
 
 ''' + latest_html + '''
 
@@ -971,7 +971,7 @@ print(resp.choices[0].message.content)''') + '''
 <details class="faq"><summary>国产模型是官方的几折？为什么说便宜实惠稳定？</summary><div class="faq-body">官网按「充值 1:1 对应美元额度」计费（1 元 = 1 美元额度），平台基准价与官方人民币价折算后约<strong>官方 1.5 折</strong>；例如 Qwen4-Max 官方约 ¥10/百万 tokens，平台 $1.5 即约 ¥1.5/百万 tokens。若模型支持低倍率分组（如 ×0.66），最低可至约 1 折。国产模型同样走官方同源能力与国内节点，延迟低、供应稳定、价格透明；实际扣费 = 基准价 × 所选令牌分组倍率，以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">价格页</a>与控制台为准。</div></details>
 <details class="faq"><summary>这些截图是怎么验证的？会不会是旧图？</summary><div class="faq-body">所有图均为 ''' + e(VERIFIED_DATE) + ''' 当天用 Chrome 无头浏览器访问线上 <code class="inline">tryallapi.com/pricing</code> 并在搜索框实际输入模型名后截取；同时对照 <code class="inline">/api/pricing</code> 接口返回的 <code class="inline">available</code> 字段交叉核验。仓库中保留了 <code class="inline">capture.py</code> 与 <code class="inline">fetch_vendors.py</code> 核验脚本，可重新运行复现。</div></details>
 <details class="faq"><summary>价格怎么算？为什么会和卡片上的显示价不同？</summary><div class="faq-body">接口中的 <code class="inline">unit_price</code> 是基准单价；实际扣费还要乘以你 API Key 所属令牌分组的倍率（例如某分组 ×0.968），因此页面卡片会显示折算后的输入 / 补全价格。请以价格页与控制台实时数字为准。</div></details>
-<details class="faq"><summary>文档里写 api.maynorai.asia，还能用吗？</summary><div class="faq-body">站点状态接口已标注该备用线路「已被墙」。新接入请直接使用 <code class="inline">https://tryallapi.com/v1</code>（主线路）或 <code class="inline">https://api.tryallapi.com/v1</code>（国内节点）。</div></details>
+<details class="faq"><summary>看到有人写 api.maynorai.asia，还能用吗？</summary><div class="faq-body">不能。该旧备用域名国内已被墙、不可用。新接入请直接使用 <code class="inline">https://tryallapi.com/v1</code>（主线路）或 <code class="inline">https://api.tryallapi.com/v1</code>（国内节点）。</div></details>
 <details class="faq"><summary>''' + str(len(records)) + ''' 个模型都能直接 chat/completions 调用吗？</summary><div class="faq-body">不能。对话类模型走 <code class="inline">/v1/chat/completions</code>（或 Responses / Anthropic Messages 端点）；图像、视频、音频、检索、rerank 类需要按各自端点或异步任务接口调用。每篇文章的「支持端点」与代码示例已分别标注。</div></details>
 
 ''' + sec('免责声明', '07') + '''
@@ -987,8 +987,8 @@ home_faq_pairs = [
      "所有截图均为 " + VERIFIED_DATE + " 用 Chrome 无头浏览器访问线上 tryallapi.com/pricing 搜索模型名后截取，并与 /api/pricing 返回的 available 字段交叉核验。"),
     ("价格怎么算？为什么会和卡片上的显示价不同？",
      "接口中的 unit_price 是基准单价；实际扣费 = 基准单价 × 你的 API Key 所属令牌分组倍率，请以价格页与控制台实时数字为准。"),
-    ("文档里写 api.maynorai.asia，还能用吗？",
-     "站点状态接口已标注该备用线路已被墙。新接入请使用 https://tryallapi.com/v1（主线路）或 https://api.tryallapi.com/v1（国内节点）。"),
+    ("看到有人写 api.maynorai.asia，还能用吗？",
+     "不能。该旧备用域名国内已被墙、不可用。新接入请使用 https://tryallapi.com/v1（主线路）或 https://api.tryallapi.com/v1（国内节点）。"),
     (str(len(records)) + " 个模型都能直接 chat/completions 调用吗？",
      "不能。对话类模型走 /v1/chat/completions 或对应端点；图像、视频、音频、检索类需要按各自端点或异步任务接口调用。"),
 ]
@@ -1165,7 +1165,7 @@ guide_body = '''
   <li><strong>实时价格接口是否公开</strong>：能匿名访问 <code class="inline">/api/pricing</code> 与 <code class="inline">/api/status</code>，字段含 <code class="inline">available</code>、<code class="inline">unit_price</code>、<code class="inline">enable_groups</code>、<code class="inline">created_time</code>，而且模型广场页面显示价和接口对得上。</li>
   <li><strong>计费公式是否写清</strong>：基准价 × 分组倍率、输入 / 补全 / 缓存倍率、失败任务是否扣费（例如可灵 4.5 参数错误或任务失败不扣费）。</li>
   <li><strong>充值比例与余额政策</strong>：是否 1:1 对应、余额是否过期、有无最低充值（以站点公告为准）。</li>
-  <li><strong>域名与文档是否一致</strong>：本站在 <code class="inline">docs.tryallapi.com</code> 发现仍写着旧域名 <code class="inline">api.maynorai.asia</code>，而状态接口已标注该线路「已被墙」；新接入统一用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</li>
+  <li><strong>域名与文档是否一致</strong>：以状态接口 <code class="inline">/api/status</code> 返回的当前线路为准；旧备用域名 <code class="inline">api.maynorai.asia</code> 国内已被墙、不可用，新接入统一用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</li>
   <li><strong>模型 ID 是否与官方一致、分组是否明确</strong>：拼写、大小写、点号 / 连字符都要对，否则会报模型不存在或无权限。</li>
   <li><strong>先小额实测</strong>：小额充值 → 用最小请求验证延迟、稳定性与扣费是否与公式一致，再逐步放量。</li>
   <li><strong>不要提交真实 Key 到公开仓库</strong>，也不要在第三方平台传输个人敏感数据或商业机密。</li>
@@ -1320,7 +1320,7 @@ readme_lines = [
     "- **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段",
     "- **国外模型国内直连**：`gpt-6.3-astra`、`claude-opus-5-6`、`gemini-helium`、`grok-4.7`、`mj_imagine` 等**免魔法、免翻墙**，无需 VPN 与海外信用卡，国内网络直接调用",
     "- **国产模型官方约 1.5 折**：`qwen4-max`、`deepseek-v4.1-flash-1214`、`glm-5.4`、`MiniMax-M4`、`kimi-k3.1-pro`、`kling-video-v4.5-preview` 等按 1:1 充值口径折算约官方 1.5 折，最低分组可至约 1 折，便宜、实惠、稳定",
-    "- **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用",
+    "- **旧备用域名提醒**：`api.maynorai.asia` 国内已被墙、不可用，请统一使用 `https://tryallapi.com/v1` 或国内节点 `https://api.tryallapi.com/v1`",
     "",
     *sync_lines,
     "## 实操截图（真实浏览器现场截取）",
@@ -1458,7 +1458,7 @@ llms = [
     "- 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 " + str(USD_CNY),
     "- 数据来源：https://tryallapi.com/api/pricing 与 https://tryallapi.com/api/status；GitHub Actions 每 3 小时自动比对，新模型上线后自动重建站点并提交 IndexNow",
     "- 免责声明：TryAllAPI 是第三方 API 聚合平台，非 OpenAI / Anthropic / Google 等原厂官方产品；模型、价格与分组以官网实时页面为准",
-    "- 文档旧域名提醒：docs.tryallapi.com 仍写着 api.maynorai.asia，站点状态接口已标注该线路已被墙；请使用 tryallapi.com/v1 或 api.tryallapi.com/v1",
+    "- 旧备用域名提醒：api.maynorai.asia 国内已被墙、不可用；请使用 tryallapi.com/v1 或国内节点 api.tryallapi.com/v1",
     "",
     "## 推荐优先阅读",
     "",

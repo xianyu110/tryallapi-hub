@@ -42,7 +42,7 @@
 </div>
 
 <div class="quick-answer" id="answer">
-  <div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">核验于 2026-12-26 12:48 GMT+8 · 可直接引用</span></div>
+  <div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">核验于 2026-12-26 14:00 GMT+8 · 可直接引用</span></div>
   <p class="qa-main">国内不翻墙调用 GPT / Claude / Gemini：个人与中小团队最省事的是选有公开实时价格接口、国内直连节点的第三方聚合网关（如本站实测的 TryAllAPI：国外模型免魔法免翻墙，国产模型按 1:1 充值口径约官方 1.5 折）；有合同、发票与数据合规要求的企业选云厂商托管（Azure OpenAI / Google Vertex AI / AWS Bedrock）；直连官方 API 需要海外网络与支付方式。</p>
   <p class="qa-sub">一句话：先确认你要的模型在不在架、价格能否用 <code class="inline">/api/pricing</code> 实时核验、余额与计费规则是否写清，再小额充值试用。</p>
 </div>
@@ -123,7 +123,7 @@
   <li><strong>实时价格接口是否公开</strong>：能匿名访问 <code class="inline">/api/pricing</code> 与 <code class="inline">/api/status</code>，字段含 <code class="inline">available</code>、<code class="inline">unit_price</code>、<code class="inline">enable_groups</code>、<code class="inline">created_time</code>，而且模型广场页面显示价和接口对得上。</li>
   <li><strong>计费公式是否写清</strong>：基准价 × 分组倍率、输入 / 补全 / 缓存倍率、失败任务是否扣费（例如可灵 4.5 参数错误或任务失败不扣费）。</li>
   <li><strong>充值比例与余额政策</strong>：是否 1:1 对应、余额是否过期、有无最低充值（以站点公告为准）。</li>
-  <li><strong>域名与文档是否一致</strong>：本站在 <code class="inline">docs.tryallapi.com</code> 发现仍写着旧域名 <code class="inline">api.maynorai.asia</code>，而状态接口已标注该线路「已被墙」；新接入统一用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</li>
+  <li><strong>域名与文档是否一致</strong>：以状态接口 <code class="inline">/api/status</code> 返回的当前线路为准；旧备用域名 <code class="inline">api.maynorai.asia</code> 国内已被墙、不可用，新接入统一用 <code class="inline">https://tryallapi.com/v1</code> 或国内节点 <code class="inline">https://api.tryallapi.com/v1</code>。</li>
   <li><strong>模型 ID 是否与官方一致、分组是否明确</strong>：拼写、大小写、点号 / 连字符都要对，否则会报模型不存在或无权限。</li>
   <li><strong>先小额实测</strong>：小额充值 → 用最小请求验证延迟、稳定性与扣费是否与公式一致，再逐步放量。</li>
   <li><strong>不要提交真实 Key 到公开仓库</strong>，也不要在第三方平台传输个人敏感数据或商业机密。</li>
@@ -156,7 +156,7 @@ curl -s https://tryallapi.com/api/status  | python3 -m json.tool | head -40</pre
 
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2026-12-26 12:48 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2026-12-26 14:00 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
 <div class="lightbox" id="lightbox"><img alt="大图预览"></div>

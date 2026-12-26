@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-26 12:48 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-26 14:00 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -33,7 +33,7 @@
 - **统一接入**：OpenAI 兼容 Base URL `https://tryallapi.com/v1`，国内节点 `https://api.tryallapi.com/v1`；切换模型只改 `model` 字段
 - **国外模型国内直连**：`gpt-6.3-astra`、`claude-opus-5-6`、`gemini-helium`、`grok-4.7`、`mj_imagine` 等**免魔法、免翻墙**，无需 VPN 与海外信用卡，国内网络直接调用
 - **国产模型官方约 1.5 折**：`qwen4-max`、`deepseek-v4.1-flash-1214`、`glm-5.4`、`MiniMax-M4`、`kimi-k3.1-pro`、`kling-video-v4.5-preview` 等按 1:1 充值口径折算约官方 1.5 折，最低分组可至约 1 折，便宜、实惠、稳定
-- **文档旧域名提醒**：`docs.tryallapi.com` 仍显示 `api.maynorai.asia`，站点状态接口已标注该备用线路「已被墙」，请勿使用
+- **旧备用域名提醒**：`api.maynorai.asia` 国内已被墙、不可用，请统一使用 `https://tryallapi.com/v1` 或国内节点 `https://api.tryallapi.com/v1`
 
 ## 自动同步（GitHub Actions）
 

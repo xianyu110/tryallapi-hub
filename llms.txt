@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）283 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-26 12:48 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）283 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-26 14:00 GMT+8。
 
 ## 关键事实
 
@@ -13,7 +13,7 @@
 - 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
 - 数据来源：https://tryallapi.com/api/pricing 与 https://tryallapi.com/api/status；GitHub Actions 每 3 小时自动比对，新模型上线后自动重建站点并提交 IndexNow
 - 免责声明：TryAllAPI 是第三方 API 聚合平台，非 OpenAI / Anthropic / Google 等原厂官方产品；模型、价格与分组以官网实时页面为准
-- 文档旧域名提醒：docs.tryallapi.com 仍写着 api.maynorai.asia，站点状态接口已标注该线路已被墙；请使用 tryallapi.com/v1 或 api.tryallapi.com/v1
+- 旧备用域名提醒：api.maynorai.asia 国内已被墙、不可用；请使用 tryallapi.com/v1 或国内节点 api.tryallapi.com/v1
 
 ## 推荐优先阅读
 
