@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xianyu110.github.io/tryallapi-hub/sitemap.xml
+Sitemap: https://doc.tryallapi.com/sitemap.xml

@@ -6,15 +6,15 @@
 <title>TryAllAPI 全模型实测汇总 · 283 个模型现已可用（国外模型免魔法免翻墙 · 国产模型官方约 1.5 折）</title>
 <meta name="description" content="实地核验 TryAllAPI 283 个在架模型：国外模型国内直连免魔法免翻墙（无需 VPN），国产模型官方价约 1.5 折；含最新 GPT-6.3 Astra、Claude Opus 5.6 与可灵 4.5 Preview 实操截图、接入代码及逐模型实测文章。">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://xianyu110.github.io/tryallapi-hub/">
+<link rel="canonical" href="https://doc.tryallapi.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TryAllAPI 模型实测汇总">
 <meta property="og:title" content="TryAllAPI 全模型实测汇总 · 283 个模型现已可用（国外模型免魔法免翻墙 · 国产模型官方约 1.5 折）">
 <meta property="og:description" content="实地核验 TryAllAPI 283 个在架模型：国外模型国内直连免魔法免翻墙（无需 VPN），国产模型官方价约 1.5 折；含最新 GPT-6.3 Astra、Claude Opus 5.6 与可灵 4.5 Preview 实操截图、接入代码及逐模型实测文章。">
-<meta property="og:url" content="https://xianyu110.github.io/tryallapi-hub/">
+<meta property="og:url" content="https://doc.tryallapi.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "TryAllAPI 模型实测汇总", "url": "https://xianyu110.github.io/tryallapi-hub/", "inLanguage": "zh-CN", "description": "实地核验 TryAllAPI 283 个在架模型的实测汇总：国外模型国内直连免魔法免翻墙，国产模型官方价约 1.5 折。"}, {"@type": "Organization", "name": "TryAllAPI 模型实测汇总", "url": "https://xianyu110.github.io/tryallapi-hub/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国外模型国内可以直接用吗？需要魔法 / 翻墙吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。TryAllAPI 提供国内可直连的 API 入口 https://tryallapi.com/v1 与国内节点 https://api.tryallapi.com/v1，免魔法、免翻墙，也无需海外信用卡或海外手机号。"}}, {"@type": "Question", "name": "国产模型是官方的几折？为什么说便宜实惠稳定？", "acceptedAnswer": {"@type": "Answer", "text": "官网按「充值 1:1 对应美元额度」计费（1 元 = 1 美元额度），平台基准价折算约官方 1.5 折；例如 Qwen4-Max 官方约 ¥10/百万 tokens，平台 $1.5 即约 ¥1.5/百万 tokens；低倍率分组最低可至约 1 折。"}}, {"@type": "Question", "name": "这些截图是怎么验证的？会不会是旧图？", "acceptedAnswer": {"@type": "Answer", "text": "所有截图均为 2026-12-26 用 Chrome 无头浏览器访问线上 tryallapi.com/pricing 搜索模型名后截取，并与 /api/pricing 返回的 available 字段交叉核验。"}}, {"@type": "Question", "name": "价格怎么算？为什么会和卡片上的显示价不同？", "acceptedAnswer": {"@type": "Answer", "text": "接口中的 unit_price 是基准单价；实际扣费 = 基准单价 × 你的 API Key 所属令牌分组倍率，请以价格页与控制台实时数字为准。"}}, {"@type": "Question", "name": "文档里写 api.maynorai.asia，还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "站点状态接口已标注该备用线路已被墙。新接入请使用 https://tryallapi.com/v1（主线路）或 https://api.tryallapi.com/v1（国内节点）。"}}, {"@type": "Question", "name": "283 个模型都能直接 chat/completions 调用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。对话类模型走 /v1/chat/completions 或对应端点；图像、视频、音频、检索类需要按各自端点或异步任务接口调用。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "TryAllAPI 模型实测汇总", "url": "https://doc.tryallapi.com/", "inLanguage": "zh-CN", "description": "实地核验 TryAllAPI 283 个在架模型的实测汇总：国外模型国内直连免魔法免翻墙，国产模型官方价约 1.5 折。"}, {"@type": "Organization", "name": "TryAllAPI 模型实测汇总", "url": "https://doc.tryallapi.com/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国外模型国内可以直接用吗？需要魔法 / 翻墙吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。TryAllAPI 提供国内可直连的 API 入口 https://tryallapi.com/v1 与国内节点 https://api.tryallapi.com/v1，免魔法、免翻墙，也无需海外信用卡或海外手机号。"}}, {"@type": "Question", "name": "国产模型是官方的几折？为什么说便宜实惠稳定？", "acceptedAnswer": {"@type": "Answer", "text": "官网按「充值 1:1 对应美元额度」计费（1 元 = 1 美元额度），平台基准价折算约官方 1.5 折；例如 Qwen4-Max 官方约 ¥10/百万 tokens，平台 $1.5 即约 ¥1.5/百万 tokens；低倍率分组最低可至约 1 折。"}}, {"@type": "Question", "name": "这些截图是怎么验证的？会不会是旧图？", "acceptedAnswer": {"@type": "Answer", "text": "所有截图均为 2026-12-26 用 Chrome 无头浏览器访问线上 tryallapi.com/pricing 搜索模型名后截取，并与 /api/pricing 返回的 available 字段交叉核验。"}}, {"@type": "Question", "name": "价格怎么算？为什么会和卡片上的显示价不同？", "acceptedAnswer": {"@type": "Answer", "text": "接口中的 unit_price 是基准单价；实际扣费 = 基准单价 × 你的 API Key 所属令牌分组倍率，请以价格页与控制台实时数字为准。"}}, {"@type": "Question", "name": "文档里写 api.maynorai.asia，还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "站点状态接口已标注该备用线路已被墙。新接入请使用 https://tryallapi.com/v1（主线路）或 https://api.tryallapi.com/v1（国内节点）。"}}, {"@type": "Question", "name": "283 个模型都能直接 chat/completions 调用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。对话类模型走 /v1/chat/completions 或对应端点；图像、视频、音频、检索类需要按各自端点或异步任务接口调用。"}}]}]}</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
@@ -32,7 +32,7 @@
 
 <div class="hero"><div class="wrap"><div class="hero-grid">
   <div>
-    <div class="eyebrow"><span class="dot"></span> 实地核验 · 2026-12-26 11:05 GMT+8</div>
+    <div class="eyebrow"><span class="dot"></span> 实地核验 · 2026-12-26 12:48 GMT+8</div>
     <h1>TryAllAPI 全模型实测汇总：<span class="grad">283 个模型现已可用</span></h1>
     <p class="sub"><strong>国外模型国内直接使用，免魔法、免翻墙</strong>；<strong>国产模型官方价约 1.5 折，便宜、实惠、稳定</strong>。不是二手转述：直接读取实时价格接口与站点状态，并用真实 Chrome 逐一搜索最新 GPT、Claude 与可灵 4.5 Preview 等新模型、留存实操截图。每个模型都配一篇独立介绍文章与可一键复制的接入代码。</p>
     <div class="hero-actions">
@@ -57,12 +57,12 @@
     <div class="hp-row"><span>最新 GPT</span><span>gpt-6.3-astra</span></div>
     <div class="hp-row"><span>最新 Claude</span><span>opus-5-6 / sonnet-5-6</span></div>
     <div class="hp-row"><span>最新视频</span><span>kling-video-v4.5-preview</span></div>
-    <div class="hp-row"><span>核验时间</span><span>2026-12-26 11:05 GMT+8</span></div>
+    <div class="hp-row"><span>核验时间</span><span>2026-12-26 12:48 GMT+8</span></div>
     <div class="hp-foot">✓ 9 张真实浏览器截图留证 · 283 篇文章</div>
   </aside>
 </div></div></div>
 
-<div class="quick-answer" id="tldr"><div class="qa-head"><span class="qa-label">一句话结论</span><span class="qa-src">核验于 2026-12-26 11:05 GMT+8 · 可直接引用</span></div><ul class="qa-list"><li><strong>TryAllAPI 是什么？</strong>第三方 API 聚合网关，非 OpenAI / Anthropic / Google 官方产品；一个 API Key、一个 OpenAI 兼容 Base URL 可调用 283 个模型，覆盖 24 个厂商。</li><li><strong>国外模型国内能用吗？</strong>能。GPT、Claude、Gemini、Grok、Midjourney 等 144 个国外模型国内网络直连，<strong>免魔法、免翻墙</strong>，无需 VPN / 代理、海外信用卡或海外手机号。</li><li><strong>国产模型几折？</strong>按官网「充值 1:1 对应美元额度」口径约<strong>官方 1.5 折</strong>（最低分组可低至约 1 折），便宜、实惠、稳定。</li><li><strong>怎么接入？</strong>base_url 填 <code class="inline">https://tryallapi.com/v1</code>（国内节点 <code class="inline">https://api.tryallapi.com/v1</code>），model 填模型 ID；实际扣费 = 基准单价 × 令牌分组倍率，价格以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 实时显示为准。</li></ul></div>
+<div class="quick-answer" id="tldr"><div class="qa-head"><span class="qa-label">一句话结论</span><span class="qa-src">核验于 2026-12-26 12:48 GMT+8 · 可直接引用</span></div><ul class="qa-list"><li><strong>TryAllAPI 是什么？</strong>第三方 API 聚合网关，非 OpenAI / Anthropic / Google 官方产品；一个 API Key、一个 OpenAI 兼容 Base URL 可调用 283 个模型，覆盖 24 个厂商。</li><li><strong>国外模型国内能用吗？</strong>能。GPT、Claude、Gemini、Grok、Midjourney 等 144 个国外模型国内网络直连，<strong>免魔法、免翻墙</strong>，无需 VPN / 代理、海外信用卡或海外手机号。</li><li><strong>国产模型几折？</strong>按官网「充值 1:1 对应美元额度」口径约<strong>官方 1.5 折</strong>（最低分组可低至约 1 折），便宜、实惠、稳定。</li><li><strong>怎么接入？</strong>base_url 填 <code class="inline">https://tryallapi.com/v1</code>（国内节点 <code class="inline">https://api.tryallapi.com/v1</code>），model 填模型 ID；实际扣费 = 基准单价 × 令牌分组倍率，价格以 <a href="https://tryallapi.com/pricing" target="_blank" rel="noopener">tryallapi.com/pricing</a> 实时显示为准。</li></ul></div>
 
 <div class="value-grid"><div class="value-card overseas"><div class="vc-tag">国外模型 · 国内直连</div><h3>免魔法、免翻墙，直接调用 GPT / Claude / Gemini</h3><p>无需 VPN / 代理、无需海外信用卡或海外手机号；国内网络直连 <code class="inline">https://tryallapi.com/v1</code>，一个 Key 切换 144 个国外模型（OpenAI、Anthropic、Google、xAI、Midjourney 等）。</p><span class="badge blue">免魔法 · 免翻墙</span></div><div class="value-card domestic"><div class="vc-tag">国产模型 · 官方价约 1.5 折</div><h3>便宜、实惠、稳定，官方同源能力</h3><p>Qwen / DeepSeek / 豆包 / 可灵 / Kimi / GLM / MiniMax 等 139 个国产模型，按充值 1:1 对应美元额度口径折算约<strong>官方 1.5 折</strong>；最低分组可低至约 1 折，国内节点低延迟、价格透明稳定。</p><span class="badge gold">官方 ≈1.5 折</span></div></div>
 
@@ -199,7 +199,7 @@ print(resp.choices[0].message.content)</pre></div>
 
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2026-12-26 11:05 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2026-12-26 12:48 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
 <div class="lightbox" id="lightbox"><img alt="大图预览"></div>

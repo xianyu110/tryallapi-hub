@@ -53,7 +53,7 @@ def read_sitemap_urls():
 
 
 def url_to_page_path(url):
-    """https://xianyu110.github.io/tryallapi-hub/models/x.html -> models/x.html"""
+    """https://doc.tryallapi.com/models/x.html -> models/x.html"""
     path = url.split("://", 1)[-1]
     path = path.split("/", 1)[1] if "/" in path else ""
     if not path:

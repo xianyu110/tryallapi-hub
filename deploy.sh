@@ -13,7 +13,7 @@ curl -s -o /dev/null -X POST \
   -H "Authorization: Bearer ${GITHUB_TOKEN}" \
   -H "Accept: application/vnd.github+json" \
   https://api.github.com/user/repos \
-  -d '{"name":"tryallapi-hub","description":"TryAllAPI 全模型实测汇总：278 个在架模型 + 逐模型介绍 + 真实操作截图","homepage":"https://xianyu110.github.io/tryallapi-hub/","public":true}' || true
+  -d '{"name":"tryallapi-hub","description":"TryAllAPI 全模型实测汇总：278 个在架模型 + 逐模型介绍 + 真实操作截图","homepage":"https://doc.tryallapi.com/","public":true}' || true
 
 git init -q
 git checkout -q -B main
@@ -33,4 +33,4 @@ curl -s -X POST \
   https://api.github.com/repos/${REPO}/pages \
   -d '{"build_type":"workflow"}' | python -c "import sys,json; d=json.load(sys.stdin); print('Pages:', d.get('html_url') or d.get('message'))"
 
-echo "完成：https://xianyu110.github.io/tryallapi-hub/"
+echo "完成：https://doc.tryallapi.com/"

@@ -24,7 +24,7 @@ vendor_map = json.load(open(os.path.join(ROOT, "vendor_map.json"), encoding="utf
 # 首页「最新上架」区块自动渲染的模型数（按 created_time 倒序取前 N 个）
 LATEST_N = int(os.environ.get("LATEST_N", "6") or 6)
 
-SITE_ROOT = "https://xianyu110.github.io/tryallapi-hub"
+SITE_ROOT = "https://doc.tryallapi.com"
 SITE_NAME = "TryAllAPI 模型实测汇总"
 
 # 官网口径：余额与消费用美元展示，充值按 1:1 对应美元（1 元 = 1 美元额度）
@@ -1224,7 +1224,7 @@ with open(os.path.join(ROOT, "guide.html"), "w", encoding="utf-8") as f:
     ))
 
 # ---------- README with complete article index ----------
-SITE = "https://xianyu110.github.io/tryallapi-hub"
+SITE = SITE_ROOT
 by_vendor = defaultdict(list)
 for r in records:
     by_vendor[r["vendor"]].append(r)
@@ -1498,7 +1498,7 @@ with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8", newline="\n") a
 print("llms.txt lines:", len(llms))
 
 # ---------- sitemap.xml ----------
-SITE_ROOT = "https://xianyu110.github.io/tryallapi-hub"
+SITE_ROOT = "https://doc.tryallapi.com"
 sm = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
