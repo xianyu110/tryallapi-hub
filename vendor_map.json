@@ -105,7 +105,6 @@
   "doubao-seedance-2-0-fast-260128": "Doubao",
   "mimo-v2.6-pro": "XiaomiMiMo",
   "doubao-seedance-2-6-261215": "Doubao",
-  "jev-1.13.0": "TypeSafe",
   "gpt-4o-mini-2024-07-18": "OpenAI",
   "gemini-3.1-flash-tts-preview": "Google",
   "gpt-4.1-mini-2025-04-14": "OpenAI",
@@ -281,5 +280,6 @@
   "gpt-4.1-nano-2025-04-14": "OpenAI",
   "kimi-k3.2-flash": "Moonshot",
   "kling-image": "Kling",
-  "omni-1.2-flash": "Google"
+  "omni-1.2-flash": "Google",
+  "hy4.1-flash": "腾讯"
 }

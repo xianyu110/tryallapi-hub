@@ -1,5 +1,22 @@
 [
  {
+  "name": "hy4.1-flash",
+  "vendor": "腾讯",
+  "type": "对话",
+  "desc": "腾讯混元 2026 年 12 月发布并开源的新一代 flash 模型，专注高频生产力任务，在办公文档、前端编程和自动电脑操作上较 Hy4 flash 明显提升、提速约 25%",
+  "tags": "对话,工具,识图",
+  "price": 0.07,
+  "unit": "1M_tokens",
+  "groups": 3,
+  "created": 1798291129,
+  "file": "hy4.1-flash.html",
+  "hot": false,
+  "dom": true,
+  "badge": "官方 ≈1.5 折",
+  "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
+  "fold": "1.5"
+ },
+ {
   "name": "kimi-k3.2-flash",
   "vendor": "Moonshot",
   "type": "对话",
@@ -160,7 +177,7 @@
   "tags": "对话,识图,工具,1M",
   "price": 1.5,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 8,
   "created": 1797643096,
   "file": "gemini-helium.html",
   "hot": true,
@@ -381,7 +398,7 @@
   "tags": "对话,识图,工具,1M,联网",
   "price": 3,
   "unit": "1M_tokens",
-  "groups": 5,
+  "groups": 7,
   "created": 1795093068,
   "file": "gemini-4-neon.html",
   "hot": false,
@@ -1103,23 +1120,6 @@
   "badge": "官方 ≈1.5 折",
   "tagline": "官方价约 1.5 折 · 便宜实惠稳定",
   "fold": "1.5"
- },
- {
-  "name": "jev-1.13.0",
-  "vendor": "TypeSafe",
-  "type": "文本",
-  "desc": "TypeSafe 推出的“System One 结构化决策模型，不生成自由文本”，用于程序内分类、工单分诊、风险打分、路由判断。最大上下文上限：32k token。",
-  "tags": "文本",
-  "price": 0.042,
-  "unit": "1M_tokens",
-  "groups": 1,
-  "created": 1790239856,
-  "file": "jev-1.13.0.html",
-  "hot": false,
-  "dom": false,
-  "badge": "免魔法 · 免翻墙",
-  "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "13.2"
  },
  {
   "name": "mimo-v2.6-flash",
@@ -3944,23 +3944,6 @@
   "fold": "2.2"
  },
  {
-  "name": "gpt-4.1-nano",
-  "vendor": "OpenAI",
-  "type": "对话",
-  "desc": "GPT-4.1 nano 是由 OpenAI 提供的 AI 模型。",
-  "tags": "工具,对话,识图,1M",
-  "price": 0.1,
-  "unit": "1M_tokens",
-  "groups": 3,
-  "created": 1761935912,
-  "file": "gpt-4.1-nano.html",
-  "hot": false,
-  "dom": false,
-  "badge": "免魔法 · 免翻墙",
-  "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "9.7"
- },
- {
   "name": "gpt-4o-2024-05-13",
   "vendor": "OpenAI",
   "type": "对话",
@@ -3976,6 +3959,23 @@
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
   "fold": "0.97"
+ },
+ {
+  "name": "gpt-4.1-nano",
+  "vendor": "OpenAI",
+  "type": "对话",
+  "desc": "GPT-4.1 nano 是由 OpenAI 提供的 AI 模型。",
+  "tags": "工具,对话,识图,1M",
+  "price": 0.1,
+  "unit": "1M_tokens",
+  "groups": 3,
+  "created": 1761935912,
+  "file": "gpt-4.1-nano.html",
+  "hot": false,
+  "dom": false,
+  "badge": "免魔法 · 免翻墙",
+  "tagline": "国内直连 · 免魔法 · 免翻墙",
+  "fold": "9.7"
  },
  {
   "name": "o3-mini",

@@ -173,5 +173,19 @@
       "gpt-5.6-sol",
       "omni-1.2-flash"
     ]
+  },
+  {
+    "at": "2026-12-27 00:28",
+    "total": 283,
+    "added": [
+      "hy4.1-flash"
+    ],
+    "removed": [
+      "jev-1.13.0"
+    ],
+    "modified": [
+      "gemini-4-neon",
+      "gemini-helium"
+    ]
   }
 ]

@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-26 18:08 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-27 00:28 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-27 00:28 | `hy4.1-flash` | `jev-1.13.0` | `gemini-4-neon`、`gemini-helium` |
 | 2026-12-26 18:08 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 12 项 |
 | 2026-12-26 11:05 | — | — | `omni-1.2-flash` |
 | 2026-12-26 01:57 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 15 项 |
@@ -50,7 +51,6 @@
 | 2026-12-25 12:10 | `doubao-seedance-2-6-flash-261215` | — | `gemini-3.1-flash-lite-preview`、`gemini-3.5-flash-lite`、`gemini-3.8-flash-tts`、`gpt-4.1` |
 | 2026-12-25 09:24 | — | — | `gemini-3-flash-preview`、`gemini-4-neon` |
 | 2026-12-25 02:50 | `gpt-4.1-2025-04-14` | — | `deepseek-v4.1-flash-1214`、`gemini-3-flash-preview`、`gpt-4.1`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4o-2024-08-06`、`gpt-4o-2024-11-20`、`gpt-4o-mini` 等 15 项 |
-| 2026-12-24 18:32 | — | — | `deepseek-v4.1-flash-1214`、`doubao-seedance-2-6-261215`、`gemini-3-flash-preview`、`gemini-3.8-flash`、`gemini-4-hydrogen`、`gemini-helium`、`gemini-nano-banana-2.1`、`gpt-4.1` 等 20 项 |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -73,12 +73,12 @@
 
 | 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|---|
+| `hy4.1-flash` | 腾讯 | 对话 | 2026-12-26 | $0.07 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/hy4.1-flash.html) |
 | `kimi-k3.2-flash` | Moonshot | 对话 | 2026-12-25 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kimi-k3.2-flash.html) |
 | `doubao-seedance-2-6-flash-261215` | Doubao | 音视频 | 2026-12-25 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html) |
 | `omni-1.2-flash` | Google | 音视频 | 2026-12-23 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/omni-1.2-flash.html) |
 | `pixverse-video-v7` | PixVerse | 音视频 | 2026-12-23 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/pixverse-video-v7.html) |
 | `kling-video-v4.5-preview` | Kling | 音视频 | 2026-12-23 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kling-video-v4.5-preview.html) |
-| `muse-video-2.0` | Muse | 音视频 | 2026-12-22 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/muse-video-2.0.html) |
 
 ### 新品要点：可灵 4.5 Preview（Kling 4.5）
 
@@ -153,8 +153,8 @@
 - [`gpt-5.1`](https://doc.tryallapi.com/models/gpt-5.1.html) — GPT-5.1：一个更智能、更具对话性的ChatGPT。最常用的模型，现在更加温暖、更智能，并且更擅长遵循您的指示。（$1.25 / 1M tokens · 2025-11-13）
 - [`gpt-4.1`](https://doc.tryallapi.com/models/gpt-4.1.html) — GPT-4.1 是由 OpenAI 提供的 AI 模型。（$2 / 1M tokens · 2025-11-01）
 - [`gpt-4.1-mini`](https://doc.tryallapi.com/models/gpt-4.1-mini.html) — GPT-4.1 mini 是由 OpenAI 提供的 AI 模型。（$0.4 / 1M tokens · 2025-11-01）
-- [`gpt-4.1-nano`](https://doc.tryallapi.com/models/gpt-4.1-nano.html) — GPT-4.1 nano 是由 OpenAI 提供的 AI 模型。（$0.1 / 1M tokens · 2025-11-01）
 - [`gpt-4o-2024-05-13`](https://doc.tryallapi.com/models/gpt-4o-2024-05-13.html) — GPT-4o 是 OpenAI 最先进的多模态模型，比 GPT-4 Turbo 更快、更便宜，并具有更强的视觉能力。该模型具有 128K 的上下…（$5 / 1M tokens · 2025-11-01）
+- [`gpt-4.1-nano`](https://doc.tryallapi.com/models/gpt-4.1-nano.html) — GPT-4.1 nano 是由 OpenAI 提供的 AI 模型。（$0.1 / 1M tokens · 2025-11-01）
 - [`o3-mini`](https://doc.tryallapi.com/models/o3-mini.html) — o3-mini 是 OpenAI 最新的小型推理模型，针对编码、数学和科学任务进行了优化。它的响应速度比 o1-mini 更快，并且在更高的推理…（$1.1 / 1M tokens · 2025-11-01）
 - [`gpt-4o`](https://doc.tryallapi.com/models/gpt-4o.html) — GPT-4o 是 OpenAI 提供的 AI 模型。（$2.5 / 1M tokens · 2025-11-01）
 - [`o3-mini-2025-01-31`](https://doc.tryallapi.com/models/o3-mini-2025-01-31.html) — o3-mini 是 OpenAI 最新的小型推理模型，针对编码、数学和科学任务进行了优化。o3-mini 的响应速度比 o1-mini 更快，并…（$1.1 / 1M tokens · 2025-11-01）
@@ -434,28 +434,28 @@
 - [`kimi-k2.6`](https://doc.tryallapi.com/models/kimi-k2.6.html) — Kimi K2.6 是 Kimi 最新和最智能的模型，具有更强大和更稳定的远程代码编写能力，显著改善的指令跟随和自我纠正，支持文本、图像和视频输…（$0.95 / 1M tokens · 2026-04-22）
 - [`kimi-k2.5`](https://doc.tryallapi.com/models/kimi-k2.5.html) — kimi-k2.5 是 Kimi 迄今为止最强大的模型，基于原生多模态架构，支持视觉和文本输入、思考和非思考模式，以及对话和代理任务。（$0.6 / 1M tokens · 2026-01-30）
 
+### 腾讯（4 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+
+- [`hy4.1-flash`](https://doc.tryallapi.com/models/hy4.1-flash.html) — 腾讯混元 2026 年 12 月发布并开源的新一代 flash 模型，专注高频生产力任务，在办公文档、前端编程和自动电脑操作上较 Hy4 fla…（$0.07 / 1M tokens · 2026-12-26）
+- [`hy4-flash`](https://doc.tryallapi.com/models/hy4-flash.html) — 腾讯自研高性价比 MoE 多模态文本模型，支持 1M 超大上下文，具备保留式深度思考、Function Calling 工具调用、结构化 JSO…（$0.07 / 1M tokens · 2026-11-16）
+- [`hy4`](https://doc.tryallapi.com/models/hy4.html) — Hy4 正式版整体相比 Hy4 preview 实现了全面大幅提升，尤其强化了 Agent 能力和各类长程和真实生产力任务的能力，并首次引入了视…（$0.834 / 1M tokens · 2026-11-05）
+- [`hy4-preview`](https://doc.tryallapi.com/models/hy4-preview.html) — 混元Hy4 preview总参数770B、激活参数49B，重点面向Agent、Coding与生产力场景优化，强化复杂任务中的理解、规划、工具调用…（$0.834 / 1M tokens · 2026-09-24）
+
 ### Muse（3 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`muse-video-2.0`](https://doc.tryallapi.com/models/muse-video-2.0.html) — Muse Video 2.0 是 Meta 推出的视频生成与编辑模型，可以根据文字提示词、参考图片、参考视频和参考音频生成带声音的视频，也支持视…（$0.05 / 秒 · 2026-12-22）
 - [`muse-video`](https://doc.tryallapi.com/models/muse-video.html) — Muse Video的早期预览版。该产品在提示词贴合度、视觉保真度和时间一致性方面均具备出色的竞争性能。我们正针对音视频同步、物理精准的快速运动…（$0.05 / 秒 · 2026-11-03）
 - [`muse-image`](https://doc.tryallapi.com/models/muse-image.html) — Muse Image 通过模型 API 生成和编辑图像。发送文本提示并获取图像，跨回合进行细化，或编辑现有图像。它使用与 Muse Spark …（$0.01 / 次 · 2026-11-03）
 
-### TypeSafe（3 篇 · 国内直连 · 免魔法免翻墙）
-
-- [`jev-1.16.0`](https://doc.tryallapi.com/models/jev-1.16.0.html) — jev-1.16.0 是 TypeSafe AI 首款 LTSafe 结构化决策模型，输出附带置信度结果，支持锁定模型版本，不受别名切换影响。 …（$0.021 / 1M tokens · 2026-12-17）
-- [`jev-1.14.0`](https://doc.tryallapi.com/models/jev-1.14.0.html) — Jev‑1.14.0 是 TypeSafe AI 的非生成式结构化决策模型，输出带置信度结果，相比 1.13 提升多语言能力、开放 256k 上…（$0.042 / 1M tokens · 2026-10-20）
-- [`jev-1.13.0`](https://doc.tryallapi.com/models/jev-1.13.0.html) — TypeSafe 推出的“System One 结构化决策模型，不生成自由文本”，用于程序内分类、工单分诊、风险打分、路由判断。最大上下文上限：…（$0.042 / 1M tokens · 2026-09-24）
-
-### 腾讯（3 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
-
-- [`hy4-flash`](https://doc.tryallapi.com/models/hy4-flash.html) — 腾讯自研高性价比 MoE 多模态文本模型，支持 1M 超大上下文，具备保留式深度思考、Function Calling 工具调用、结构化 JSO…（$0.07 / 1M tokens · 2026-11-16）
-- [`hy4`](https://doc.tryallapi.com/models/hy4.html) — Hy4 正式版整体相比 Hy4 preview 实现了全面大幅提升，尤其强化了 Agent 能力和各类长程和真实生产力任务的能力，并首次引入了视…（$0.834 / 1M tokens · 2026-11-05）
-- [`hy4-preview`](https://doc.tryallapi.com/models/hy4-preview.html) — 混元Hy4 preview总参数770B、激活参数49B，重点面向Agent、Coding与生产力场景优化，强化复杂任务中的理解、规划、工具调用…（$0.834 / 1M tokens · 2026-09-24）
-
 ### Suno（2 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`suno_music_open`](https://doc.tryallapi.com/models/suno_music_open.html) — Suno API用于构建一个与官方Suno网站等效的平台，支持所有官方站点操作。该模型用于歌曲生成，支持自定义模式、灵感模式和歌曲续写。（$0.240003 / 次 · 2026-06-01）
 - [`suno_uploads`](https://doc.tryallapi.com/models/suno_uploads.html) — Suno音频上传服务（$0.01 / 次 · 2025-11-01）
+
+### TypeSafe（2 篇 · 国内直连 · 免魔法免翻墙）
+
+- [`jev-1.16.0`](https://doc.tryallapi.com/models/jev-1.16.0.html) — jev-1.16.0 是 TypeSafe AI 首款 LTSafe 结构化决策模型，输出附带置信度结果，支持锁定模型版本，不受别名切换影响。 …（$0.021 / 1M tokens · 2026-12-17）
+- [`jev-1.14.0`](https://doc.tryallapi.com/models/jev-1.14.0.html) — Jev‑1.14.0 是 TypeSafe AI 的非生成式结构化决策模型，输出带置信度结果，相比 1.13 提升多语言能力、开放 256k 上…（$0.042 / 1M tokens · 2026-10-20）
 
 ### XiaomiMiMo（2 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
