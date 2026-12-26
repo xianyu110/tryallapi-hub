@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）283 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-26 01:57 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）283 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-26 11:05 GMT+8。
 
 ## 关键事实
 
@@ -37,7 +37,7 @@
 
 - [kimi-k3.2-flash](https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.2-flash.html): 2026-12-25 上架 · Moonshot · 对话 · 基准价 $0.3 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [doubao-seedance-2-6-flash-261215](https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html): 2026-12-25 上架 · Doubao · 音视频 · 基准价 $4.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
-- [omni-1.2-flash](https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html): 2026-12-23 上架 · Google · 音视频 · 基准价 $0.08 / 秒 · 国内直连 · 免魔法 · 免翻墙
+- [omni-1.2-flash](https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html): 2026-12-23 上架 · Google · 音视频 · 基准价 $0.64 / 次 · 国内直连 · 免魔法 · 免翻墙
 - [pixverse-video-v7](https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html): 2026-12-23 上架 · PixVerse · 音视频 · 基准价 $0.036 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
 - [kling-video-v4.5-preview](https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html): 2026-12-23 上架 · Kling · 音视频 · 基准价 $0.066 / 秒 · 官方价约 1.5 折 · 便宜实惠稳定
 - [muse-video-2.0](https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html): 2026-12-22 上架 · Muse · 音视频 · 基准价 $0.05 / 秒 · 国内直连 · 免魔法 · 免翻墙
@@ -48,7 +48,7 @@
 |---|---|---|---|---|---|
 | kimi-k3.2-flash | Moonshot | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kimi-k3.2-flash.html |
 | doubao-seedance-2-6-flash-261215 | Doubao | 音视频 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/doubao-seedance-2-6-flash-261215.html |
-| omni-1.2-flash | Google | 音视频 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html |
+| omni-1.2-flash | Google | 音视频 | $0.64 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/omni-1.2-flash.html |
 | pixverse-video-v7 | PixVerse | 音视频 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/pixverse-video-v7.html |
 | kling-video-v4.5-preview | Kling | 音视频 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://xianyu110.github.io/tryallapi-hub/models/kling-video-v4.5-preview.html |
 | muse-video-2.0 | Muse | 音视频 | $0.05 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://xianyu110.github.io/tryallapi-hub/models/muse-video-2.0.html |
