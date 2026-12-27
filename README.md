@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-27 00:28 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-27 13:52 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-27 13:52 | — | — | `gemini-2.5-flash-image`、`gemini-3.1-flash-lite-image`、`gemini-3.7-flash` |
 | 2026-12-27 00:28 | `hy4.1-flash` | `jev-1.13.0` | `gemini-4-neon`、`gemini-helium` |
 | 2026-12-26 18:08 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 12 项 |
 | 2026-12-26 11:05 | — | — | `omni-1.2-flash` |
@@ -50,7 +51,6 @@
 | 2026-12-25 19:39 | `gpt-4.1-nano-2025-04-14`、`kimi-k3.2-flash`、`kling-image`、`omni-1.2-flash` | `gpt-5.2-codex`、`gpt-5.3-codex` | `deepseek-v4.1-flash-1214`、`gemini-4-neon`、`gemini-nano-banana-3`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4o-2024-05-13` 等 18 项 |
 | 2026-12-25 12:10 | `doubao-seedance-2-6-flash-261215` | — | `gemini-3.1-flash-lite-preview`、`gemini-3.5-flash-lite`、`gemini-3.8-flash-tts`、`gpt-4.1` |
 | 2026-12-25 09:24 | — | — | `gemini-3-flash-preview`、`gemini-4-neon` |
-| 2026-12-25 02:50 | `gpt-4.1-2025-04-14` | — | `deepseek-v4.1-flash-1214`、`gemini-3-flash-preview`、`gpt-4.1`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4o-2024-08-06`、`gpt-4o-2024-11-20`、`gpt-4o-mini` 等 15 项 |
 
 ## 实操截图（真实浏览器现场截取）
 

@@ -1639,14 +1639,14 @@
   "tags": "对话,识图,工具,1M",
   "price": 0.75,
   "unit": "1M_tokens",
-  "groups": 3,
+  "groups": 2,
   "created": 1787709226,
   "file": "gemini-3.7-flash.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "8.2"
+  "fold": "13.2"
  },
  {
   "name": "deepseek-v4-flash-0731",
@@ -1911,7 +1911,7 @@
   "tags": "绘画",
   "price": 0.12923,
   "unit": "call",
-  "groups": 6,
+  "groups": 4,
   "created": 1785222903,
   "file": "gemini-3.1-flash-lite-image.html",
   "hot": false,
@@ -4155,14 +4155,14 @@
   "tags": "绘画",
   "price": 0.15,
   "unit": "call",
-  "groups": 7,
+  "groups": 5,
   "created": 1761935436,
   "file": "gemini-2.5-flash-image.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "6.6"
+  "fold": "8.2"
  },
  {
   "name": "gpt-4o-mini",
