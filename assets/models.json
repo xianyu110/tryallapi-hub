@@ -262,14 +262,14 @@
   "tags": "绘画",
   "price": 0.12923,
   "unit": "image",
-  "groups": 6,
+  "groups": 7,
   "created": 1796819282,
   "file": "gemini-nano-banana-3.html",
   "hot": true,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "2.3"
+  "fold": "1.6"
  },
  {
   "name": "happywan-prime",
@@ -432,7 +432,7 @@
   "tags": "对话,工具,识图,1M",
   "price": 1.5,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1795076809,
   "file": "qwen4-max.html",
   "hot": true,
