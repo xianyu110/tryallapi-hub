@@ -217,5 +217,17 @@
       "gemini-nano-banana-3",
       "qwen4-max"
     ]
+  },
+  {
+    "at": "2026-12-28 10:25",
+    "total": 283,
+    "added": [],
+    "removed": [],
+    "modified": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.1-pro-preview",
+      "gemini-3.5-flash-lite",
+      "qwen4-max"
+    ]
   }
 ]
