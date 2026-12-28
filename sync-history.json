@@ -229,5 +229,53 @@
       "gemini-3.5-flash-lite",
       "qwen4-max"
     ]
+  },
+  {
+    "at": "2026-12-28 18:26",
+    "total": 285,
+    "added": [
+      "doubao-seed-audio-1-5-261128",
+      "seed-audio-1.0"
+    ],
+    "removed": [],
+    "modified": [
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1214",
+      "gemini-3.1-flash-lite",
+      "gemini-3.1-pro-preview",
+      "gemini-3.5-flash-lite",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "glm-5.4",
+      "gpt-4.1-2025-04-14",
+      "gpt-4.1-mini",
+      "gpt-4.1-mini-2025-04-14",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-mini",
+      "gpt-4o-mini-2024-07-18",
+      "gpt-5.4-nano-2026-03-17",
+      "gpt-5.4-pro",
+      "gpt-6.1-terra",
+      "gpt-image-2",
+      "hy4-flash",
+      "hy4.1-flash",
+      "kimi-k2.5",
+      "kimi-k3.1-pro",
+      "mimo-v2.6-flash",
+      "mimo-v2.6-pro",
+      "qwen-flash",
+      "qwen-max",
+      "qwen-plus",
+      "qwen-plus-2025-12-01",
+      "qwen-plus-character",
+      "qwen3-rerank",
+      "qwen3-vl-plus",
+      "qwen3.8-max",
+      "qwen4-max",
+      "text-embedding-3-large",
+      "text-embedding-3-small",
+      "text-embedding-ada-002"
+    ]
   }
 ]

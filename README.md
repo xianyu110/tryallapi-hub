@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-28 10:25 GMT+8 · **283 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-28 18:26 GMT+8 · **285 个模型全部 `available = true`** · 24 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-28 18:26 | `doubao-seed-audio-1-5-261128`、`seed-audio-1.0` | — | `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1214`、`gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`glm-5.2`、`glm-5.3`、`glm-5.3-flash` 等 37 项 |
 | 2026-12-28 10:25 | — | — | `gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`qwen4-max` |
 | 2026-12-28 02:37 | — | — | `gemini-nano-banana-3`、`qwen4-max` |
 | 2026-12-27 21:26 | — | — | `gemini-nano-banana-3` |
@@ -50,7 +51,6 @@
 | 2026-12-27 00:28 | `hy4.1-flash` | `jev-1.13.0` | `gemini-4-neon`、`gemini-helium` |
 | 2026-12-26 18:08 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 12 项 |
 | 2026-12-26 11:05 | — | — | `omni-1.2-flash` |
-| 2026-12-26 01:57 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 15 项 |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -73,12 +73,12 @@
 
 | 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|---|
+| `seed-audio-1.0` | Doubao | 音视频 | 2026-12-28 | $0.15 / minute | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/seed-audio-1.0.html) |
+| `doubao-seed-audio-1-5-261128` | Doubao | 音视频 | 2026-12-28 | $0.05 / minute | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/doubao-seed-audio-1-5-261128.html) |
 | `hy4.1-flash` | 腾讯 | 对话 | 2026-12-26 | $0.07 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/hy4.1-flash.html) |
 | `kimi-k3.2-flash` | Moonshot | 对话 | 2026-12-25 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kimi-k3.2-flash.html) |
 | `doubao-seedance-2-6-flash-261215` | Doubao | 音视频 | 2026-12-25 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html) |
 | `omni-1.2-flash` | Google | 音视频 | 2026-12-23 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/omni-1.2-flash.html) |
-| `pixverse-video-v7` | PixVerse | 音视频 | 2026-12-23 | $0.036 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/pixverse-video-v7.html) |
-| `kling-video-v4.5-preview` | Kling | 音视频 | 2026-12-23 | $0.066 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kling-video-v4.5-preview.html) |
 
 ### 新品要点：可灵 4.5 Preview（Kling 4.5）
 
@@ -115,7 +115,7 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://doc.tryallapi.com/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://doc.tryallapi.com/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（283 篇）
+## 全部模型介绍文章（285 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
@@ -222,6 +222,33 @@
 - [`qwen-max`](https://doc.tryallapi.com/models/qwen-max.html) — 公共云版本。Qwen表现最佳的模型，旨在处理复杂的多步骤任务。一个拥有千亿参数的大型语言模型，支持中文、英文及其他语言。非常适合文本创作、文本处…（$1.6 / 1M tokens · 2025-11-01）
 - [`qwq-32b`](https://doc.tryallapi.com/models/qwq-32b.html) — 开源 QwQ。一个基于 Qwen2.5-32B 训练的 QwQ 推理模型，通过强化学习显著增强推理能力。核心基准测试在数学和编码（AIME 24…（$2 / 1M tokens · 2025-11-01）
 
+### Doubao（24 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+
+- [`seed-audio-1.0`](https://doc.tryallapi.com/models/seed-audio-1.0.html) — 豆包音频生成模型，支持文生音频和参考音频生成，单次最长 120 秒，按输出音频时长计费。（$0.15 / minute · 2026-12-28）
+- [`doubao-seed-audio-1-5-261128`](https://doc.tryallapi.com/models/doubao-seed-audio-1-5-261128.html) — 豆包音频生成模型，支持文生音频、参考音频或视频生成、视频翻配和音频分轨，按输出音频时长计费。（$0.05 / minute · 2026-12-28）
+- [`doubao-seedance-2-6-flash-261215`](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html) — 豆包视频生成模型家族中面向高频、批量生产场景的轻量级成员，延续 Seedance 2.6 的多模态参考、视频编辑与指令遵循能力，支持 4–30 …（$4.7 / 1M tokens · 2026-12-25）
+- [`doubao-seedance-2-6-261215`](https://doc.tryallapi.com/models/doubao-seedance-2-6-261215.html) — Seedance 2.6 是豆包大模型团队推出的新一代旗舰视频生成模型，已迈入“真 4K、原生音、强编辑、久续航”的全能创作新阶段。（$11.7 / 1M tokens · 2026-12-22）
+- [`doubao-seedance-2-5-flash-261115`](https://doc.tryallapi.com/models/doubao-seedance-2-5-flash-261115.html) — Seedance 2.5 flash (doubao-seedance-2-5-flash-261115) 是字节跳动豆包推出的高效多模态视频生…（$7 / 1M tokens · 2026-11-19）
+- [`doubao-seedream-5-5-261028`](https://doc.tryallapi.com/models/doubao-seedream-5-5-261028.html) — Doubao Seedream 5.5（以下简称 Seedream 5.5）支持文生图、单图生图和多参考图生图，并进一步增强多轮编辑一致性、原生…（$0.02 / 张 · 2026-11-18）
+- [`doubao-seedance-2-0-mini-260615`](https://doc.tryallapi.com/models/doubao-seedance-2-0-mini-260615.html) — Seedance 2.0 mini 是面向更广泛视频生成需求推出的新一代高性价比视频生成模型。在保持竞争力效果的同时，将视频生成能力带入更低门槛…（$3.5 / 1M tokens · 2026-09-28）
+- [`doubao-seed-2-1-pro-260915`](https://doc.tryallapi.com/models/doubao-seed-2-1-pro-260915.html) — 增强 Agent 执行能力与多模态理解。模型能够持续推进复杂任务、协同并验收异步子任务，将图片、视频和页面理解用于推理判断与实际操作，让深度调研…（$0.9 / 1M tokens · 2026-09-20）
+- [`doubao-seedance-2-5-260628`](https://doc.tryallapi.com/models/doubao-seedance-2-5-260628.html) — Seedance 2.5 是豆包大模型团队推出的新一代多模态视频创作模型，已迈入“长叙事、强参考、准编辑、多语言”的工业级新阶段。注意Seeda…（$10.7 / 1M tokens · 2026-09-04）
+- [`doubao-seed-2-1-pro-260628`](https://doc.tryallapi.com/models/doubao-seed-2-1-pro-260628.html) — 迈向生产级智能的新一代大模型，全面升级 Coding、Agent 与多模态能力，以更强的自主规划、长链路执行和动态修复能力，胜任企业真实复杂任务…（$0.9 / 1M tokens · 2026-08-26）
+- [`doubao-seedream-5-0-pro-260628`](https://doc.tryallapi.com/models/doubao-seedream-5-0-pro-260628.html) — DouBao-Seedream-5-0-pro-260628 是字节跳动最新的图像创作模型，能够精准解析复杂指令和视觉内容。它具有增强的世界知识…（$0.04413 / 张 · 2026-07-31）
+- [`doubao-seedance-2-0-fast-260128`](https://doc.tryallapi.com/models/doubao-seedance-2-0-fast-260128.html) — Seedance 2.0 fast是豆包大模型团队推出的新一代多模态视频创作模型，它继承了Seedance 2.0模型的核心功能和优势，生成速度…（$5.6 / 1M tokens · 2026-07-29）
+- [`doubao-seedance-2-0-260128`](https://doc.tryallapi.com/models/doubao-seedance-2-0-260128.html) — 豆包大模型团队推出的新一代专业级多模态创作视频模型 Seedance 2.0，支持图像、视频、音频等多模态作为参考输入生成视频，还具备视频编辑、…（$7 / 1M tokens · 2026-07-29）
+- [`doubao-seed-2-1-turbo-260628`](https://doc.tryallapi.com/models/doubao-seed-2-1-turbo-260628.html) — Doubao-Seed-2.1 是面向 Coding 和 Agent 时代打造的新一代大模型，提供 Pro 和 Turbo 两个版本，分别面向高…（$0.45 / 1M tokens · 2026-07-27）
+- [`doubao-seed-2-0-lite-260428`](https://doc.tryallapi.com/models/doubao-seed-2-0-lite-260428.html) — 豆宝家族中的第一个全模态理解模型，支持视频、图像、音频和文本的原生统一理解，具备升级的代理、编码和图形用户界面功能。（$0.09 / 1M tokens · 2026-05-07）
+- [`doubao-seed-2-0-pro-260215`](https://doc.tryallapi.com/models/doubao-seed-2-0-pro-260215.html) — Doubao-Seed-2.0-pro 是一款旗舰级通用模型，旨在应对代理时代的复杂推理和长期任务执行。它强调多模态理解、长上下文推理、结构化生…（$0.48 / 1M tokens · 2026-04-02）
+- [`doubao-seed-2-0-lite-260215`](https://doc.tryallapi.com/models/doubao-seed-2-0-lite-260215.html) — Doubao-Seed-2.0-lite 是一个适用于高频企业场景的平衡模型，在性能与成本之间进行权衡。它在整体能力上超越了上一代 Doubao…（$0.09 / 1M tokens · 2026-04-02）
+- [`doubao-seed-2-0-code-preview-260215`](https://doc.tryallapi.com/models/doubao-seed-2-0-code-preview-260215.html) — Doubao-Seed-2.0-Code 针对企业级编程需求进行了优化。基于 Seed 2.0 强大的 Agent 和 VLM 能力，它显著提升…（$0.48 / 1M tokens · 2026-04-02）
+- [`doubao-seedream-5-0-260128`](https://doc.tryallapi.com/models/doubao-seedream-5-0-260128.html) — Doubao-Seedream-5.0-lite 是字节跳动最新的图像创作模型，能够精确解析复杂的指令和视觉内容。它具有增强的世界知识广度、参考…（$0.033 / 张 · 2026-02-26）
+- [`doubao-seed-1-8-251228`](https://doc.tryallapi.com/models/doubao-seed-1-8-251228.html) — doubao-seed-1.8 提供更强的多模态理解和代理能力，在许多复杂的现实任务中实现卓越表现，进一步帮助企业创造价值。（$0.12 / 1M tokens · 2026-01-06）
+- [`doubao-seedream-4-5-251128`](https://doc.tryallapi.com/models/doubao-seedream-4-5-251128.html) — Seedream 4.5 原生支持文本、单图像和多图像输入，能够实现主题一致的多图像融合创作、图像编辑和图像序列生成——使图像创作更加自由和可控…（$0.0375 / 张 · 2025-12-26）
+- [`doubao-seed-1-6-250615`](https://doc.tryallapi.com/models/doubao-seed-1-6-250615.html) — 一个多功能的全能模型，是中国首个支持256K上下文和思考能力的模型。具有深度思考、多模态理解和图形用户界面操作的特点。用户可以根据需要灵活启用或…（$0.12 / 1M tokens · 2025-11-01）
+- [`doubao-seedream-4-0-250828`](https://doc.tryallapi.com/models/doubao-seedream-4-0-250828.html) — Seedream 4.0 是字节跳动推出的多模态图像生成模型。在统一框架内，它集成了文本到图像、图像编辑和多图像合成：每次输入最多接受 10 张…（$0.03 / 张 · 2025-11-01）
+- [`doubao-seedream-3-0-t2i-250415`](https://doc.tryallapi.com/models/doubao-seedream-3-0-t2i-250415.html) — Seedream 3.0 是一个支持中文和英文的双语图像生成基础模型，具有原生高分辨率支持。其整体能力与 GPT-4o 相当，位于全球顶尖水平。…（$0.015 / 次 · 2025-11-01）
+
 ### Google（24 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`omni-1.2-flash`](https://doc.tryallapi.com/models/omni-1.2-flash.html) — Gemini多模态视频模型，支持视频编辑，速度快成本低（$0.08 / 秒 · 2026-12-23）
@@ -248,31 +275,6 @@
 - [`gemini-3-pro-image-preview`](https://doc.tryallapi.com/models/gemini-3-pro-image-preview.html) — Nano Banana Pro 是 Google Gemini 系列下一代 AI 图像生成和编辑模型，是 Gemini 2.5 Flash Im…（$0.33 / 张 · 2025-11-21）
 - [`gemini-3-pro-preview`](https://doc.tryallapi.com/models/gemini-3-pro-preview.html) — Gemini 3 是谷歌迄今为止最智能的模型系列，基于先进的推理能力。它旨在通过掌握代理工作流程、自主编码和复杂的多模态任务，将任何想法变为现实…（$2 / 1M tokens · 2025-11-19）
 - [`gemini-2.5-flash-image`](https://doc.tryallapi.com/models/gemini-2.5-flash-image.html) — 我们的标准模型，升级了图像生成和对话多轮编辑，优化了快速创意工作流程。（$0.15 / 次 · 2025-11-01）
-
-### Doubao（22 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
-
-- [`doubao-seedance-2-6-flash-261215`](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html) — 豆包视频生成模型家族中面向高频、批量生产场景的轻量级成员，延续 Seedance 2.6 的多模态参考、视频编辑与指令遵循能力，支持 4–30 …（$4.7 / 1M tokens · 2026-12-25）
-- [`doubao-seedance-2-6-261215`](https://doc.tryallapi.com/models/doubao-seedance-2-6-261215.html) — Seedance 2.6 是豆包大模型团队推出的新一代旗舰视频生成模型，已迈入“真 4K、原生音、强编辑、久续航”的全能创作新阶段。（$11.7 / 1M tokens · 2026-12-22）
-- [`doubao-seedance-2-5-flash-261115`](https://doc.tryallapi.com/models/doubao-seedance-2-5-flash-261115.html) — Seedance 2.5 flash (doubao-seedance-2-5-flash-261115) 是字节跳动豆包推出的高效多模态视频生…（$7 / 1M tokens · 2026-11-19）
-- [`doubao-seedream-5-5-261028`](https://doc.tryallapi.com/models/doubao-seedream-5-5-261028.html) — Doubao Seedream 5.5（以下简称 Seedream 5.5）支持文生图、单图生图和多参考图生图，并进一步增强多轮编辑一致性、原生…（$0.02 / 张 · 2026-11-18）
-- [`doubao-seedance-2-0-mini-260615`](https://doc.tryallapi.com/models/doubao-seedance-2-0-mini-260615.html) — Seedance 2.0 mini 是面向更广泛视频生成需求推出的新一代高性价比视频生成模型。在保持竞争力效果的同时，将视频生成能力带入更低门槛…（$3.5 / 1M tokens · 2026-09-28）
-- [`doubao-seed-2-1-pro-260915`](https://doc.tryallapi.com/models/doubao-seed-2-1-pro-260915.html) — 增强 Agent 执行能力与多模态理解。模型能够持续推进复杂任务、协同并验收异步子任务，将图片、视频和页面理解用于推理判断与实际操作，让深度调研…（$0.9 / 1M tokens · 2026-09-20）
-- [`doubao-seedance-2-5-260628`](https://doc.tryallapi.com/models/doubao-seedance-2-5-260628.html) — Seedance 2.5 是豆包大模型团队推出的新一代多模态视频创作模型，已迈入“长叙事、强参考、准编辑、多语言”的工业级新阶段。注意Seeda…（$10.7 / 1M tokens · 2026-09-04）
-- [`doubao-seed-2-1-pro-260628`](https://doc.tryallapi.com/models/doubao-seed-2-1-pro-260628.html) — 迈向生产级智能的新一代大模型，全面升级 Coding、Agent 与多模态能力，以更强的自主规划、长链路执行和动态修复能力，胜任企业真实复杂任务…（$0.9 / 1M tokens · 2026-08-26）
-- [`doubao-seedream-5-0-pro-260628`](https://doc.tryallapi.com/models/doubao-seedream-5-0-pro-260628.html) — DouBao-Seedream-5-0-pro-260628 是字节跳动最新的图像创作模型，能够精准解析复杂指令和视觉内容。它具有增强的世界知识…（$0.04413 / 张 · 2026-07-31）
-- [`doubao-seedance-2-0-fast-260128`](https://doc.tryallapi.com/models/doubao-seedance-2-0-fast-260128.html) — Seedance 2.0 fast是豆包大模型团队推出的新一代多模态视频创作模型，它继承了Seedance 2.0模型的核心功能和优势，生成速度…（$5.6 / 1M tokens · 2026-07-29）
-- [`doubao-seedance-2-0-260128`](https://doc.tryallapi.com/models/doubao-seedance-2-0-260128.html) — 豆包大模型团队推出的新一代专业级多模态创作视频模型 Seedance 2.0，支持图像、视频、音频等多模态作为参考输入生成视频，还具备视频编辑、…（$7 / 1M tokens · 2026-07-29）
-- [`doubao-seed-2-1-turbo-260628`](https://doc.tryallapi.com/models/doubao-seed-2-1-turbo-260628.html) — Doubao-Seed-2.1 是面向 Coding 和 Agent 时代打造的新一代大模型，提供 Pro 和 Turbo 两个版本，分别面向高…（$0.45 / 1M tokens · 2026-07-27）
-- [`doubao-seed-2-0-lite-260428`](https://doc.tryallapi.com/models/doubao-seed-2-0-lite-260428.html) — 豆宝家族中的第一个全模态理解模型，支持视频、图像、音频和文本的原生统一理解，具备升级的代理、编码和图形用户界面功能。（$0.09 / 1M tokens · 2026-05-07）
-- [`doubao-seed-2-0-pro-260215`](https://doc.tryallapi.com/models/doubao-seed-2-0-pro-260215.html) — Doubao-Seed-2.0-pro 是一款旗舰级通用模型，旨在应对代理时代的复杂推理和长期任务执行。它强调多模态理解、长上下文推理、结构化生…（$0.48 / 1M tokens · 2026-04-02）
-- [`doubao-seed-2-0-lite-260215`](https://doc.tryallapi.com/models/doubao-seed-2-0-lite-260215.html) — Doubao-Seed-2.0-lite 是一个适用于高频企业场景的平衡模型，在性能与成本之间进行权衡。它在整体能力上超越了上一代 Doubao…（$0.09 / 1M tokens · 2026-04-02）
-- [`doubao-seed-2-0-code-preview-260215`](https://doc.tryallapi.com/models/doubao-seed-2-0-code-preview-260215.html) — Doubao-Seed-2.0-Code 针对企业级编程需求进行了优化。基于 Seed 2.0 强大的 Agent 和 VLM 能力，它显著提升…（$0.48 / 1M tokens · 2026-04-02）
-- [`doubao-seedream-5-0-260128`](https://doc.tryallapi.com/models/doubao-seedream-5-0-260128.html) — Doubao-Seedream-5.0-lite 是字节跳动最新的图像创作模型，能够精确解析复杂的指令和视觉内容。它具有增强的世界知识广度、参考…（$0.033 / 张 · 2026-02-26）
-- [`doubao-seed-1-8-251228`](https://doc.tryallapi.com/models/doubao-seed-1-8-251228.html) — doubao-seed-1.8 提供更强的多模态理解和代理能力，在许多复杂的现实任务中实现卓越表现，进一步帮助企业创造价值。（$0.12 / 1M tokens · 2026-01-06）
-- [`doubao-seedream-4-5-251128`](https://doc.tryallapi.com/models/doubao-seedream-4-5-251128.html) — Seedream 4.5 原生支持文本、单图像和多图像输入，能够实现主题一致的多图像融合创作、图像编辑和图像序列生成——使图像创作更加自由和可控…（$0.0375 / 张 · 2025-12-26）
-- [`doubao-seed-1-6-250615`](https://doc.tryallapi.com/models/doubao-seed-1-6-250615.html) — 一个多功能的全能模型，是中国首个支持256K上下文和思考能力的模型。具有深度思考、多模态理解和图形用户界面操作的特点。用户可以根据需要灵活启用或…（$0.12 / 1M tokens · 2025-11-01）
-- [`doubao-seedream-4-0-250828`](https://doc.tryallapi.com/models/doubao-seedream-4-0-250828.html) — Seedream 4.0 是字节跳动推出的多模态图像生成模型。在统一框架内，它集成了文本到图像、图像编辑和多图像合成：每次输入最多接受 10 张…（$0.03 / 张 · 2025-11-01）
-- [`doubao-seedream-3-0-t2i-250415`](https://doc.tryallapi.com/models/doubao-seedream-3-0-t2i-250415.html) — Seedream 3.0 是一个支持中文和英文的双语图像生成基础模型，具有原生高分辨率支持。其整体能力与 GPT-4o 相当，位于全球顶尖水平。…（$0.015 / 次 · 2025-11-01）
 
 ### Kling（18 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
@@ -492,7 +494,7 @@ print(resp.choices[0].message.content)
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
 - `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
-- `models/`：每个模型一篇独立 HTML（共 283 篇，含「一句话答案」与 JSON-LD）
+- `models/`：每个模型一篇独立 HTML（共 285 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本
