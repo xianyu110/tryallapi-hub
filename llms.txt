@@ -1,13 +1,13 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）285 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-28 18:26 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）280 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-29 05:11 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://doc.tryallapi.com/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://doc.tryallapi.com/guide.html
-- 在架模型：285 个（available = 285），覆盖 24 个厂商，最近上架日期 2026-12-28
-- 国外模型（143 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
+- 在架模型：280 个（available = 280），覆盖 23 个厂商，最近上架日期 2026-12-28
+- 国外模型（138 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
 - 国产模型（142 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
 - 统一入口：https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），OpenAI 兼容，切换模型只改 model 字段
 - 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
@@ -42,7 +42,7 @@
 - [doubao-seedance-2-6-flash-261215](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html): 2026-12-25 上架 · Doubao · 音视频 · 基准价 $4.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [omni-1.2-flash](https://doc.tryallapi.com/models/omni-1.2-flash.html): 2026-12-23 上架 · Google · 音视频 · 基准价 $0.08 / 秒 · 国内直连 · 免魔法 · 免翻墙
 
-## 全部模型索引（285 篇，按上架时间倒序）
+## 全部模型索引（280 篇，按上架时间倒序）
 
 | 模型 ID | 厂商 | 类型 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|
@@ -59,7 +59,6 @@
 | claude-opus-5-6 | Anthropic | 对话 | $4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-opus-5-6.html |
 | doubao-seedance-2-6-261215 | Doubao | 音视频 | $11.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedance-2-6-261215.html |
 | gemini-helium | Google | 对话 | $1.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-helium.html |
-| jev-1.16.0 | TypeSafe | 对话 | $0.021 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/jev-1.16.0.html |
 | deepseek-v4.1-flash-1214 | DeepSeek | 对话 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/deepseek-v4.1-flash-1214.html |
 | kling-image-v4 | Kling | 图像 | $0.063 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kling-image-v4.html |
 | gpt-6.3-astra | OpenAI | 对话 | $8 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-6.3-astra.html |
@@ -104,7 +103,6 @@
 | qwen3.8-omni-flash | Qwen | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen3.8-omni-flash.html |
 | MiniMax-M3.1-Flash | Minimax | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/MiniMax-M3.1-Flash.html |
 | viduq4-preview | Vidu | 音视频 | $0.045 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/viduq4-preview.html |
-| jev-1.14.0 | TypeSafe | 文本 | $0.042 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/jev-1.14.0.html |
 | gemini-3.8-flash-tts | Google | 音视频 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.8-flash-tts.html |
 | MiniMax-H3 | Minimax | 音视频 | $0.08 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/MiniMax-H3.html |
 | claude-haiku-5-5 | Anthropic | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-haiku-5-5.html |
@@ -283,6 +281,7 @@
 | gpt-4o-2024-05-13 | OpenAI | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o-2024-05-13.html |
 | gpt-4.1-nano | OpenAI | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4.1-nano.html |
 | o3-mini | OpenAI | 对话 | $1.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/o3-mini.html |
+| gemini-flash-latest | Google | 对话 | $0.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-flash-latest.html |
 | mj_imagine | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_imagine.html |
 | gpt-4o | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o.html |
 | o3-mini-2025-01-31 | OpenAI | 对话 | $1.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/o3-mini-2025-01-31.html |
@@ -295,16 +294,15 @@
 | gemini-2.5-flash-image | Google | 图像 | $0.15 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-2.5-flash-image.html |
 | gpt-4o-mini | OpenAI | 对话 | $0.15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o-mini.html |
 | mj_low_variation | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_low_variation.html |
-| o1 | OpenAI | 对话 | $15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/o1.html |
 | llama-3.1-405b | Ollama | 对话 | $6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/llama-3.1-405b.html |
 | gpt-4.1-mini-2025-04-14 | OpenAI | 对话 | $0.4 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4.1-mini-2025-04-14.html |
 | doubao-seedream-4-0-250828 | Doubao | 图像 | $0.03 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedream-4-0-250828.html |
 | gpt-4o-2024-08-06 | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o-2024-08-06.html |
+| gemini-flash-lite-latest | Google | 对话 | $0.3 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-flash-lite-latest.html |
 | mj_upscale | Midjourney | 图像 | $0.15 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_upscale.html |
 | suno_uploads | Suno | 音视频 | $0.01 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/suno_uploads.html |
 | text-embedding-3-small | OpenAI | 检索 | $0.02 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/text-embedding-3-small.html |
 | llama-3.1-8b | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/llama-3.1-8b.html |
-| gpt-4o-mini-tts | OpenAI | 音视频 | $0.6 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o-mini-tts.html |
 | text-embedding-3-large | OpenAI | 检索 | $0.13 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/text-embedding-3-large.html |
 | gpt-4.1-nano-2025-04-14 | OpenAI | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4.1-nano-2025-04-14.html |
 | qwq-32b | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwq-32b.html |
@@ -317,17 +315,14 @@
 | mj_blend | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_blend.html |
 | mj_modal | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_modal.html |
 | doubao-seedream-3-0-t2i-250415 | Doubao | 图像 | $0.015 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedream-3-0-t2i-250415.html |
-| o1-2024-12-17 | OpenAI | 对话 | $15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/o1-2024-12-17.html |
 | kling-image | Kling | 图像 | $0.0058824 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kling-image.html |
 | kling-video | Kling | 音视频 | $0.14706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kling-video.html |
 | mj_upload | Midjourney | 图像 | $0.003 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_upload.html |
 | mj_inpaint | Midjourney | 图像 | 按分组计费 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_inpaint.html |
 | llama-3.2-11b-vision-instruct | Ollama | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/llama-3.2-11b-vision-instruct.html |
-| o3 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/o3.html |
 | mj_variation | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_variation.html |
 | gpt-4o-2024-11-20 | OpenAI | 对话 | $2.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o-2024-11-20.html |
 | llama-3.2-1b-instruct | Ollama | 对话 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/llama-3.2-1b-instruct.html |
-| o3-2025-04-16 | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/o3-2025-04-16.html |
 | mj_zoom | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_zoom.html |
 | mj_pan | Midjourney | 图像 | $0.3 / 次 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/mj_pan.html |
 | gpt-4o-mini-2024-07-18 | OpenAI | 对话 | $0.15 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-4o-mini-2024-07-18.html |
