@@ -332,5 +332,20 @@
       "kimi-k2.5",
       "qwen4-max"
     ]
+  },
+  {
+    "at": "2026-12-29 19:44",
+    "total": 280,
+    "added": [],
+    "removed": [],
+    "modified": [
+      "claude-haiku-4-5-20251001",
+      "gemini-3.1-flash-lite-image",
+      "gemini-3.5-flash-lite",
+      "gpt-image-2.5-flare",
+      "gpt-image-2.5-sunburst",
+      "gpt-image-2.6-flare",
+      "gpt-image-2.6-sunburst"
+    ]
   }
 ]

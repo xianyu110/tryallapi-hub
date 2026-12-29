@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-29 11:43 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-29 19:44 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-29 19:44 | — | — | `claude-haiku-4-5-20251001`、`gemini-3.1-flash-lite-image`、`gemini-3.5-flash-lite`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` |
 | 2026-12-29 11:43 | `qwen-audio-3.1-asr-flash` | `claude-opus-4-5-20251101` | `gemini-2.5-flash-image`、`gemini-3-pro-image`、`gemini-3-pro-image-preview`、`gemini-3.1-flash-image`、`gemini-3.1-flash-image-preview`、`gemini-3.1-flash-lite-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3` 等 12 项 |
 | 2026-12-29 05:11 | `gemini-flash-latest`、`gemini-flash-lite-latest` | `gpt-4o-mini-tts`、`jev-1.14.0`、`jev-1.16.0`、`o1`、`o1-2024-12-17`、`o3`、`o3-2025-04-16` | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-5` 等 12 项 |
 | 2026-12-28 18:26 | `doubao-seed-audio-1-5-261128`、`seed-audio-1.0` | — | `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1214`、`gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`glm-5.2`、`glm-5.3`、`glm-5.3-flash` 等 37 项 |
@@ -50,7 +51,6 @@
 | 2026-12-28 02:37 | — | — | `gemini-nano-banana-3`、`qwen4-max` |
 | 2026-12-27 21:26 | — | — | `gemini-nano-banana-3` |
 | 2026-12-27 13:52 | — | — | `gemini-2.5-flash-image`、`gemini-3.1-flash-lite-image`、`gemini-3.7-flash` |
-| 2026-12-27 00:28 | `hy4.1-flash` | `jev-1.13.0` | `gemini-4-neon`、`gemini-helium` |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -126,16 +126,16 @@
 - [`gpt-6.2-astra`](https://doc.tryallapi.com/models/gpt-6.2-astra.html) — GPT-6.2 Astra 可以构建和修改软件、操作计算机以及处理文档。它支持文本和图像输入，并以文本形式响应。在 Responses API …（$8 / 1M tokens · 2026-11-18）
 - [`gpt-image-2.6-sunburst-c`](https://doc.tryallapi.com/models/gpt-image-2.6-sunburst-c.html) — 高画质专业版，细节光影更强，多轮局部编辑时主体一致性稳定，适合商用定稿图。（$0.16 / 次 · 2026-11-05）
 - [`gpt-image-2.6-flare-c`](https://doc.tryallapi.com/models/gpt-image-2.6-flare-c.html) — 极速经济型版本，出图快、成本更低，适合批量预览、草稿和 GIF 快速生成。（$0.16 / 次 · 2026-11-05）
-- [`gpt-image-2.6-flare`](https://doc.tryallapi.com/models/gpt-image-2.6-flare.html) — 极速经济型版本，出图快、成本更低，适合批量预览、草稿和 GIF 快速生成。（$5 / 1M tokens · 2026-11-05）
-- [`gpt-image-2.6-sunburst`](https://doc.tryallapi.com/models/gpt-image-2.6-sunburst.html) — 高画质专业版，细节光影更强，多轮局部编辑时主体一致性稳定，适合商用定稿图。（$5 / 1M tokens · 2026-11-05）
+- [`gpt-image-2.6-flare`](https://doc.tryallapi.com/models/gpt-image-2.6-flare.html) — 极速经济型版本，出图快、成本更低，适合批量预览、草稿和 GIF 快速生成。Azure和Openai分组支持全参数（$5 / 1M tokens · 2026-11-05）
+- [`gpt-image-2.6-sunburst`](https://doc.tryallapi.com/models/gpt-image-2.6-sunburst.html) — 高画质专业版，细节光影更强，多轮局部编辑时主体一致性稳定，适合商用定稿图。Azure和Openai分组支持全参数（$5 / 1M tokens · 2026-11-05）
 - [`gpt-6.1-terra`](https://doc.tryallapi.com/models/gpt-6.1-terra.html) — 高性价比中端多模态模型，主打 Agent 自动化、Computer Use 电脑界面操作、视觉识图、代码生成。（$1 / 1M tokens · 2026-10-27）
 - [`gpt-6.1-sol`](https://doc.tryallapi.com/models/gpt-6.1-sol.html) — GPT-6.1-Sol 是 OpenAI 推出的 GPT-6 Sol 升级版推理模型，在智能体编程、计算机操作与专业复杂任务上能力贴近旗舰 GP…（$2 / 1M tokens · 2026-09-30）
 - [`gpt-6-luna`](https://doc.tryallapi.com/models/gpt-6-luna.html) — GPT‑6‑Luna 是 OpenAI GPT‑6 系列高性价比轻量模型，105 万上下文、推理强度可调，继承 Astra 核心能力，主打极速、…（$0.1 / 1M tokens · 2026-09-23）
 - [`gpt-6-sol`](https://doc.tryallapi.com/models/gpt-6-sol.html) — GPT‑6‑Sol 是 OpenAI GPT‑6 系列中端主力模型，105 万上下文、推理强度可调，继承 Astra 的前沿能力，主打 Agen…（$2 / 1M tokens · 2026-09-23）
 - [`gpt-image-2.5-sunburst-c`](https://doc.tryallapi.com/models/gpt-image-2.5-sunburst-c.html) — 同系列高精度版本，细节与提示词还原更强，面向精品商业图像创作。支持返回url，base64，支持1k图片生成，gpt-image-2/3分组支持…（$0.16 / 次 · 2026-09-09）
 - [`gpt-image-2.5-flare-c`](https://doc.tryallapi.com/models/gpt-image-2.5-flare-c.html) — 均衡低延迟的通用图像生成模型，适合批量快速出图。支持返回url，base64，支持1k图片生成，gpt-image-2/3分组支持1k、2k、4…（$0.16 / 次 · 2026-09-09）
-- [`gpt-image-2.5-sunburst`](https://doc.tryallapi.com/models/gpt-image-2.5-sunburst.html) — gpt-image-2.5-sunburst 是同系列高精度版本，细节与提示词还原更强，面向精品商业图像创作。（$5 / 1M tokens · 2026-09-09）
-- [`gpt-image-2.5-flare`](https://doc.tryallapi.com/models/gpt-image-2.5-flare.html) — gpt-image-2.5-flare 是均衡低延迟的通用图像生成模型，适合批量快速出图（$5 / 1M tokens · 2026-09-09）
+- [`gpt-image-2.5-sunburst`](https://doc.tryallapi.com/models/gpt-image-2.5-sunburst.html) — gpt-image-2.5-sunburst 是同系列高精度版本，细节与提示词还原更强，面向精品商业图像创作。Azure和Openai分组支持全…（$5 / 1M tokens · 2026-09-09）
+- [`gpt-image-2.5-flare`](https://doc.tryallapi.com/models/gpt-image-2.5-flare.html) — gpt-image-2.5-flare 是均衡低延迟的通用图像生成模型，适合批量快速出图。Azure和Openai分组支持全参数（$5 / 1M tokens · 2026-09-09）
 - [`gpt-6-astra`](https://doc.tryallapi.com/models/gpt-6-astra.html) — GPT-6 Astra 是 OpenAI 最强大的模型，专为最困难的端到端工作而构建。可用于复杂推理、编码、计算机使用、研究和文档创建。reas…（$10 / 1M tokens · 2026-09-05）
 - [`gpt-5.6-terra`](https://doc.tryallapi.com/models/gpt-5.6-terra.html) — GPT-5.6 Terra 主打算力与成本均衡，对应早期 GPT-5 迷你模型层级，兼容 -high/-xhigh/-low/-medium/-…（$2 / 1M tokens · 2026-08-26）
 - [`gpt-5.6-sol`](https://doc.tryallapi.com/models/gpt-5.6-sol.html) — GPT-5.6 Sol 是 GPT-5.6 产品线的旗舰高端模型，其规格与顶级原始 GPT-5（无后缀）相当。您可以使用别名 gpt-5.6-s…（$5 / 1M tokens · 2026-08-26）
