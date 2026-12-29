@@ -1,14 +1,14 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）280 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-29 05:11 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）280 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-29 11:43 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://doc.tryallapi.com/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://doc.tryallapi.com/guide.html
 - 在架模型：280 个（available = 280），覆盖 23 个厂商，最近上架日期 2026-12-28
-- 国外模型（138 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
-- 国产模型（142 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
+- 国外模型（137 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
+- 国产模型（143 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
 - 统一入口：https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），OpenAI 兼容，切换模型只改 model 字段
 - 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
 - 数据来源：https://tryallapi.com/api/pricing 与 https://tryallapi.com/api/status；GitHub Actions 每 3 小时自动比对，新模型上线后自动重建站点并提交 IndexNow
@@ -35,17 +35,18 @@
 
 ## 最新上架（最近 6 个，按 created_time 倒序，自动更新）
 
+- [qwen-audio-3.1-asr-flash](https://doc.tryallapi.com/models/qwen-audio-3.1-asr-flash.html): 2026-12-28 上架 · Qwen · 音视频 · 基准价 $0.15 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [seed-audio-1.0](https://doc.tryallapi.com/models/seed-audio-1.0.html): 2026-12-28 上架 · Doubao · 音视频 · 基准价 $0.15 / minute · 官方价约 1.5 折 · 便宜实惠稳定
 - [doubao-seed-audio-1-5-261128](https://doc.tryallapi.com/models/doubao-seed-audio-1-5-261128.html): 2026-12-28 上架 · Doubao · 音视频 · 基准价 $0.05 / minute · 官方价约 1.5 折 · 便宜实惠稳定
 - [hy4.1-flash](https://doc.tryallapi.com/models/hy4.1-flash.html): 2026-12-26 上架 · 腾讯 · 对话 · 基准价 $0.07 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [kimi-k3.2-flash](https://doc.tryallapi.com/models/kimi-k3.2-flash.html): 2026-12-25 上架 · Moonshot · 对话 · 基准价 $0.3 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [doubao-seedance-2-6-flash-261215](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html): 2026-12-25 上架 · Doubao · 音视频 · 基准价 $4.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
-- [omni-1.2-flash](https://doc.tryallapi.com/models/omni-1.2-flash.html): 2026-12-23 上架 · Google · 音视频 · 基准价 $0.08 / 秒 · 国内直连 · 免魔法 · 免翻墙
 
 ## 全部模型索引（280 篇，按上架时间倒序）
 
 | 模型 ID | 厂商 | 类型 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|
+| qwen-audio-3.1-asr-flash | Qwen | 音视频 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen-audio-3.1-asr-flash.html |
 | seed-audio-1.0 | Doubao | 音视频 | $0.15 / minute | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/seed-audio-1.0.html |
 | doubao-seed-audio-1-5-261128 | Doubao | 音视频 | $0.05 / minute | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seed-audio-1-5-261128.html |
 | hy4.1-flash | 腾讯 | 对话 | $0.07 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/hy4.1-flash.html |
@@ -239,7 +240,7 @@
 | viduq2-pro | Vidu | 音视频 | $0.036765 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/viduq2-pro.html |
 | viduq2 | Vidu | 音视频 | $0.0459562 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/viduq2.html |
 | claude-opus-4-6 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-opus-4-6.html |
-| kimi-k2.5 | Moonshot | 对话 | $0.6 / 1M tokens | 官方价约 0.75 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kimi-k2.5.html |
+| kimi-k2.5 | Moonshot | 对话 | $0.6 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kimi-k2.5.html |
 | qwen3-rerank | Qwen | rerank | $0.1 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen3-rerank.html |
 | aigc-video-hailuo | AIGC | 音视频 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/aigc-video-hailuo.html |
 | qwen-image-max-2025-12-30 | Qwen | 图像 | $0.075 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen-image-max-2025-12-30.html |
@@ -262,7 +263,6 @@
 | kling-image-recognize | Kling | chat | $0.014706 / 次 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kling-image-recognize.html |
 | qwen-flash | Qwen | 对话 | $0.05 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen-flash.html |
 | gpt-5.2 | OpenAI | 对话 | $1.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-5.2.html |
-| claude-opus-4-5-20251101 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-opus-4-5-20251101.html |
 | gemini-3-pro-image-preview | Google | 图像 | $0.33 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3-pro-image-preview.html |
 | gemini-3-pro-preview | Google | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3-pro-preview.html |
 | gpt-5.1 | OpenAI | 对话 | $1.25 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-5.1.html |

@@ -95,7 +95,6 @@
   "happywan-prime": "Qwen",
   "glm-5.3-flash": "ChatGLM",
   "doubao-seedance-2-5-flash-261115": "Doubao",
-  "claude-opus-4-5-20251101": "Anthropic",
   "qwen3.6-35b-a3b": "Qwen",
   "gpt-5.1": "OpenAI",
   "MiniMax-M3.1-Flash": "Minimax",
@@ -278,5 +277,6 @@
   "doubao-seed-audio-1-5-261128": "Doubao",
   "seed-audio-1.0": "Doubao",
   "gemini-flash-latest": "Google",
-  "gemini-flash-lite-latest": "Google"
+  "gemini-flash-lite-latest": "Google",
+  "qwen-audio-3.1-asr-flash": "Qwen"
 }

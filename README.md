@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-29 05:11 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-29 11:43 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-29 11:43 | `qwen-audio-3.1-asr-flash` | `claude-opus-4-5-20251101` | `gemini-2.5-flash-image`、`gemini-3-pro-image`、`gemini-3-pro-image-preview`、`gemini-3.1-flash-image`、`gemini-3.1-flash-image-preview`、`gemini-3.1-flash-lite-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3` 等 12 项 |
 | 2026-12-29 05:11 | `gemini-flash-latest`、`gemini-flash-lite-latest` | `gpt-4o-mini-tts`、`jev-1.14.0`、`jev-1.16.0`、`o1`、`o1-2024-12-17`、`o3`、`o3-2025-04-16` | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-5` 等 12 项 |
 | 2026-12-28 18:26 | `doubao-seed-audio-1-5-261128`、`seed-audio-1.0` | — | `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1214`、`gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`glm-5.2`、`glm-5.3`、`glm-5.3-flash` 等 37 项 |
 | 2026-12-28 10:25 | — | — | `gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`qwen4-max` |
@@ -50,7 +51,6 @@
 | 2026-12-27 21:26 | — | — | `gemini-nano-banana-3` |
 | 2026-12-27 13:52 | — | — | `gemini-2.5-flash-image`、`gemini-3.1-flash-lite-image`、`gemini-3.7-flash` |
 | 2026-12-27 00:28 | `hy4.1-flash` | `jev-1.13.0` | `gemini-4-neon`、`gemini-helium` |
-| 2026-12-26 18:08 | — | — | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6` 等 12 项 |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -73,12 +73,12 @@
 
 | 模型 ID | 厂商 | 类型 | 上架日期 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|---|
+| `qwen-audio-3.1-asr-flash` | Qwen | 音视频 | 2026-12-28 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/qwen-audio-3.1-asr-flash.html) |
 | `seed-audio-1.0` | Doubao | 音视频 | 2026-12-28 | $0.15 / minute | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/seed-audio-1.0.html) |
 | `doubao-seed-audio-1-5-261128` | Doubao | 音视频 | 2026-12-28 | $0.05 / minute | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/doubao-seed-audio-1-5-261128.html) |
 | `hy4.1-flash` | 腾讯 | 对话 | 2026-12-26 | $0.07 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/hy4.1-flash.html) |
 | `kimi-k3.2-flash` | Moonshot | 对话 | 2026-12-25 | $0.3 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/kimi-k3.2-flash.html) |
 | `doubao-seedance-2-6-flash-261215` | Doubao | 音视频 | 2026-12-25 | $4.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | [查看实测](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html) |
-| `omni-1.2-flash` | Google | 音视频 | 2026-12-23 | $0.08 / 秒 | 国内直连 · 免魔法 · 免翻墙 | [查看实测](https://doc.tryallapi.com/models/omni-1.2-flash.html) |
 
 ### 新品要点：可灵 4.5 Preview（Kling 4.5）
 
@@ -170,8 +170,9 @@
 - [`gpt-4o-2024-11-20`](https://doc.tryallapi.com/models/gpt-4o-2024-11-20.html) — GPT-4O 是 OpenAI 最新的语言模型，具有增强的理解和生成能力。它在多个自然语言处理领域表现出色，包括对话生成、文本摘要和信息检索。G…（$2.5 / 1M tokens · 2025-11-01）
 - [`gpt-4o-mini-2024-07-18`](https://doc.tryallapi.com/models/gpt-4o-mini-2024-07-18.html) — gpt-4o-mini-2024-07-18。GPT-4o Mini旨在经济实惠且功能强大。它提供128K的上下文窗口，每个请求最多支持16K的…（$0.15 / 1M tokens · 2025-11-01）
 
-### Qwen（44 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+### Qwen（45 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
+- [`qwen-audio-3.1-asr-flash`](https://doc.tryallapi.com/models/qwen-audio-3.1-asr-flash.html) — Qwen-Audio-3.1-ASR-Flash是一款支持短语音高效识别的大模型，面向高质量、多语种及文化内容转写场景。模型支持多语种与多地区中…（$0.15 / 1M tokens · 2026-12-28）
 - [`happywan-prime`](https://doc.tryallapi.com/models/happywan-prime.html) — HappyWan-Prime 是 HappyWan 的高速版视频生成模型，能力与标准版对齐，最多支持70个全模态参考输入，可一次性生成最长45秒…（$0.068 / 秒 · 2026-12-08）
 - [`happywan`](https://doc.tryallapi.com/models/happywan.html) — HappyWan 是新一代 all-in-one 视频生成模型，支持最多70个输入的全模态参考，全球首次实现45秒视频一次性直出，支持时段与画面…（$0.05 / 秒 · 2026-12-08）
 - [`qwen4-max`](https://doc.tryallapi.com/models/qwen4-max.html) — Qwen4-Max 是通义千问新一代旗舰多模态模型，融合文本生成、图片与视频理解及深度思考能力，适用于编程开发、办公、前端设计与复杂智能体任务。…（$1.5 / 1M tokens · 2026-11-19）
@@ -294,7 +295,7 @@
 - [`kling-image`](https://doc.tryallapi.com/models/kling-image.html) — 支持文本到图像、图像到图像、多参考图像生成和图像编辑的AI图像生成模型。提供多个版本，包括Image-O1和V1.0到V2.1，适用于创意设计和…（$0.0058824 / 张 · 2025-11-01）
 - [`kling-video`](https://doc.tryallapi.com/models/kling-video.html) — 支持文本到视频、图像到视频和视频续播的AI视频生成模型。提供多个版本，包括Video-O1和V1.0至V2.6，具有标准（std）和高质量（pr…（$0.14706 / 次 · 2025-11-01）
 
-### Anthropic（16 篇 · 国内直连 · 免魔法免翻墙）
+### Anthropic（15 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`claude-sonnet-5-6`](https://doc.tryallapi.com/models/claude-sonnet-5-6.html) — Claude Sonnet 5.6 专为范围明确的编码、智能体和企业工作负载而构建。典型用途包括错误修复、针对性代码生成、数据分析、内容创作、视…（$2 / 1M tokens · 2026-12-22）
 - [`claude-opus-5-6`](https://doc.tryallapi.com/models/claude-opus-5-6.html) — claude-opus-5-6 专为长时间运行的 “agentic coding”（智能体编码）和知识工作而构建，是大多数工作负载的首选模型。典…（$4 / 1M tokens · 2026-12-22）
@@ -310,7 +311,6 @@
 - [`claude-opus-4-7`](https://doc.tryallapi.com/models/claude-opus-4-7.html) — Claude Opus 4.7 支持 1M 令牌上下文窗口，128K 最大输出令牌，自适应思维，以及与 Claude Opus 4.6 相同的工…（$5 / 1M tokens · 2026-04-16）
 - [`claude-sonnet-4-6`](https://doc.tryallapi.com/models/claude-sonnet-4-6.html) — Claude Sonnet 4.6 提供前沿智能，专为编码、代理工作流程和企业用例而设计。(温馨提示 claude 在走 chat 格式时不易触…（$3 / 1M tokens · 2026-02-18）
 - [`claude-opus-4-6`](https://doc.tryallapi.com/models/claude-opus-4-6.html) — Claude Opus 4.6 是 Anthropic 最新的旗舰 AI 模型，在专业任务处理、长文本理解和多代理协作方面取得了重大进展。(温馨…（$5 / 1M tokens · 2026-02-06）
-- [`claude-opus-4-5-20251101`](https://doc.tryallapi.com/models/claude-opus-4-5-20251101.html) — Claude Opus 4.5 是我们迄今为止最智能的模型。它在编码、代理任务、计算机使用和企业工作流程方面设定了新的基准。Opus 4.5 代…（$5 / 1M tokens · 2025-11-26）
 - [`claude-haiku-4-5-20251001`](https://doc.tryallapi.com/models/claude-haiku-4-5-20251001.html) — Claude Haiku 4.5 是最快且最具成本效益的模型，在编码、计算机使用和代理任务上与 Sonnet 4 相匹配。(温馨提示 claud…（$1 / 1M tokens · 2025-11-01）
 
 ### Minimax（14 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
