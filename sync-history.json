@@ -347,5 +347,16 @@
       "gpt-image-2.6-flare",
       "gpt-image-2.6-sunburst"
     ]
+  },
+  {
+    "at": "2026-12-30 03:14",
+    "total": 280,
+    "added": [],
+    "removed": [],
+    "modified": [
+      "gemini-3-pro-image",
+      "gemini-3.1-flash-image",
+      "gemini-nano-banana-3"
+    ]
   }
 ]

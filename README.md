@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-29 19:44 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-30 03:14 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-30 03:14 | — | — | `gemini-3-pro-image`、`gemini-3.1-flash-image`、`gemini-nano-banana-3` |
 | 2026-12-29 19:44 | — | — | `claude-haiku-4-5-20251001`、`gemini-3.1-flash-lite-image`、`gemini-3.5-flash-lite`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` |
 | 2026-12-29 11:43 | `qwen-audio-3.1-asr-flash` | `claude-opus-4-5-20251101` | `gemini-2.5-flash-image`、`gemini-3-pro-image`、`gemini-3-pro-image-preview`、`gemini-3.1-flash-image`、`gemini-3.1-flash-image-preview`、`gemini-3.1-flash-lite-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3` 等 12 项 |
 | 2026-12-29 05:11 | `gemini-flash-latest`、`gemini-flash-lite-latest` | `gpt-4o-mini-tts`、`jev-1.14.0`、`jev-1.16.0`、`o1`、`o1-2024-12-17`、`o3`、`o3-2025-04-16` | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-5` 等 12 项 |
@@ -50,7 +51,6 @@
 | 2026-12-28 10:25 | — | — | `gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`qwen4-max` |
 | 2026-12-28 02:37 | — | — | `gemini-nano-banana-3`、`qwen4-max` |
 | 2026-12-27 21:26 | — | — | `gemini-nano-banana-3` |
-| 2026-12-27 13:52 | — | — | `gemini-2.5-flash-image`、`gemini-3.1-flash-lite-image`、`gemini-3.7-flash` |
 
 ## 实操截图（真实浏览器现场截取）
 
