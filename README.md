@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-30 03:14 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-30 15:58 GMT+8 · **279 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-30 15:58 | — | `kling-3.0-turbo` | `claude-fable-5`、`claude-fable-5-1`、`claude-fable-5-2`、`claude-opus-5-6`、`claude-sonnet-5-6`、`glm-5.4`、`seed-audio-1.0` |
 | 2026-12-30 03:14 | — | — | `gemini-3-pro-image`、`gemini-3.1-flash-image`、`gemini-nano-banana-3` |
 | 2026-12-29 19:44 | — | — | `claude-haiku-4-5-20251001`、`gemini-3.1-flash-lite-image`、`gemini-3.5-flash-lite`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` |
 | 2026-12-29 11:43 | `qwen-audio-3.1-asr-flash` | `claude-opus-4-5-20251101` | `gemini-2.5-flash-image`、`gemini-3-pro-image`、`gemini-3-pro-image-preview`、`gemini-3.1-flash-image`、`gemini-3.1-flash-image-preview`、`gemini-3.1-flash-lite-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3` 等 12 项 |
@@ -50,7 +51,6 @@
 | 2026-12-28 18:26 | `doubao-seed-audio-1-5-261128`、`seed-audio-1.0` | — | `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1214`、`gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`glm-5.2`、`glm-5.3`、`glm-5.3-flash` 等 37 项 |
 | 2026-12-28 10:25 | — | — | `gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`qwen4-max` |
 | 2026-12-28 02:37 | — | — | `gemini-nano-banana-3`、`qwen4-max` |
-| 2026-12-27 21:26 | — | — | `gemini-nano-banana-3` |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -115,7 +115,7 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://doc.tryallapi.com/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://doc.tryallapi.com/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（280 篇）
+## 全部模型介绍文章（279 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
@@ -274,13 +274,12 @@
 - [`doubao-seedream-4-0-250828`](https://doc.tryallapi.com/models/doubao-seedream-4-0-250828.html) — Seedream 4.0 是字节跳动推出的多模态图像生成模型。在统一框架内，它集成了文本到图像、图像编辑和多图像合成：每次输入最多接受 10 张…（$0.03 / 张 · 2025-11-01）
 - [`doubao-seedream-3-0-t2i-250415`](https://doc.tryallapi.com/models/doubao-seedream-3-0-t2i-250415.html) — Seedream 3.0 是一个支持中文和英文的双语图像生成基础模型，具有原生高分辨率支持。其整体能力与 GPT-4o 相当，位于全球顶尖水平。…（$0.015 / 次 · 2025-11-01）
 
-### Kling（18 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
+### Kling（17 篇 · 官方价约 1.5 折 · 便宜实惠稳定）
 
 - [`kling-video-v4.5-preview`](https://doc.tryallapi.com/models/kling-video-v4.5-preview.html) — Kling 4.5 Preview 是快手可灵 AI 于 2026 年 12 月 14 日发布的最新视频生成模型，支持单次直出 3～45 秒、音…（$0.066 / 秒 · 2026-12-23）
 - [`kling-image-v4`](https://doc.tryallapi.com/models/kling-image-v4.html) — 专业旗舰生图模型，原生支持 2K / 4K / 8K 输出，大幅提升画面真实感、材质光影、文字渲染与主体一致性；支持文生图、图生图、多参考图、系…（$0.063 / 张 · 2026-12-14）
 - [`kling-video-v4-flash`](https://doc.tryallapi.com/models/kling-video-v4-flash.html) — Kling 4.0 Flash，快手可灵 Kling 4.0 系列的轻量版视频生成模型，面向高频创作场景，主打生成速度与性价比。支持文生视频、图…（$0.094 / 秒 · 2026-11-12）
 - [`kling-video-v4`](https://doc.tryallapi.com/models/kling-video-v4.html) — 快手可灵新一代视频生成模型，主打真实、可控、专业。重点攻克大幅度动态与复杂运镜，高速运动、跟拍、环绕等镜头下画面稳定连贯；单次原生生成 3–30…（$0.157 / 秒 · 2026-10-30）
-- [`kling-3.0-turbo`](https://doc.tryallapi.com/models/kling-3.0-turbo.html) — Kling-3.0-Turbo 是快手可灵推出的轻量化极速视频生成模型，在保障人物动作稳定连贯的前提下大幅提升出片速度，降低调用成本，适合大批量…（$0.117648 / 秒 · 2026-08-06）
 - [`kling-advanced-custom-elements`](https://doc.tryallapi.com/models/kling-advanced-custom-elements.html) — Kling官方主题创建服务已升级到新版本（支持3秒–8秒）。（$0.0014706 / 次 · 2026-04-02）
 - [`kling-custom-elements`](https://doc.tryallapi.com/models/kling-custom-elements.html) — Kling的创建主题功能（支持3秒到8秒）。（$0.0014706 / 次 · 2026-01-09）
 - [`kling-omni-video`](https://doc.tryallapi.com/models/kling-omni-video.html) — Kling O1 采用多模态视觉语言 (MVL) 哲学，使用自然语言作为语义基础，结合视频、图像和主题等多模态描述，以准确理解您的意图——使操作…（$0.088236 / 秒 · 2026-01-09）
@@ -486,7 +485,7 @@ print(resp.choices[0].message.content)
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
 - `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
-- `models/`：每个模型一篇独立 HTML（共 280 篇，含「一句话答案」与 JSON-LD）
+- `models/`：每个模型一篇独立 HTML（共 279 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本

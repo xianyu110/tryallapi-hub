@@ -358,5 +358,22 @@
       "gemini-3.1-flash-image",
       "gemini-nano-banana-3"
     ]
+  },
+  {
+    "at": "2026-12-30 15:58",
+    "total": 279,
+    "added": [],
+    "removed": [
+      "kling-3.0-turbo"
+    ],
+    "modified": [
+      "claude-fable-5",
+      "claude-fable-5-1",
+      "claude-fable-5-2",
+      "claude-opus-5-6",
+      "claude-sonnet-5-6",
+      "glm-5.4",
+      "seed-audio-1.0"
+    ]
   }
 ]
