@@ -1,14 +1,14 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）279 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-31 00:12 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）280 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-31 10:47 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://doc.tryallapi.com/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://doc.tryallapi.com/guide.html
-- 在架模型：279 个（available = 279），覆盖 23 个厂商，最近上架日期 2026-12-28
+- 在架模型：280 个（available = 280），覆盖 23 个厂商，最近上架日期 2026-12-28
 - 国外模型（137 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
-- 国产模型（142 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
+- 国产模型（143 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
 - 统一入口：https://tryallapi.com/v1（国内节点 https://api.tryallapi.com/v1），OpenAI 兼容，切换模型只改 model 字段
 - 计费：实际扣费 = 基准单价 unit_price × 令牌分组倍率；充值 1 元 = 1 美元额度；美元人民币参考汇率 6.69152
 - 数据来源：https://tryallapi.com/api/pricing 与 https://tryallapi.com/api/status；GitHub Actions 每 3 小时自动比对，新模型上线后自动重建站点并提交 IndexNow
@@ -42,7 +42,7 @@
 - [kimi-k3.2-flash](https://doc.tryallapi.com/models/kimi-k3.2-flash.html): 2026-12-25 上架 · Moonshot · 对话 · 基准价 $0.3 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 - [doubao-seedance-2-6-flash-261215](https://doc.tryallapi.com/models/doubao-seedance-2-6-flash-261215.html): 2026-12-25 上架 · Doubao · 音视频 · 基准价 $4.7 / 1M tokens · 官方价约 1.5 折 · 便宜实惠稳定
 
-## 全部模型索引（279 篇，按上架时间倒序）
+## 全部模型索引（280 篇，按上架时间倒序）
 
 | 模型 ID | 厂商 | 类型 | 基准单价 | 定位 / 卖点 | 实测文章 |
 |---|---|---|---|---|---|
@@ -155,6 +155,7 @@
 | happyhorse-1.1-t2v | Qwen | 音视频 | $0.132354 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/happyhorse-1.1-t2v.html |
 | qwen-image-3.0 | Qwen | 图像 | $0.03 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen-image-3.0.html |
 | qwen-image-3.0-pro | Qwen | 图像 | $0.04 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen-image-3.0-pro.html |
+| kling-3.0-turbo | Kling | 音视频 | $0.117648 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/kling-3.0-turbo.html |
 | doubao-seedream-5-0-pro-260628 | Doubao | 图像 | $0.04413 / 张 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedream-5-0-pro-260628.html |
 | doubao-seedance-2-0-fast-260128 | Doubao | 音视频 | $5.6 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedance-2-0-fast-260128.html |
 | doubao-seedance-2-0-260128 | Doubao | 音视频 | $7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedance-2-0-260128.html |
