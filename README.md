@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-31 10:47 GMT+8 · **280 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2026-12-31 17:53 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2026-12-31 17:53 | `gpt-5.3-codex`、`gpt-5.5-pro` | — | `claude-haiku-4-5-20251001`、`claude-sonnet-5-5`、`gpt-4.1-mini`、`gpt-4o-mini`、`gpt-5.4-pro`、`o3-mini`、`text-embedding-3-large`、`text-embedding-3-small` 等 9 项 |
 | 2026-12-31 10:47 | `kling-3.0-turbo` | — | `gpt-4.1`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4.1-nano-2025-04-14`、`gpt-4o`、`gpt-4o-2024-05-13` 等 37 项 |
 | 2026-12-31 00:12 | — | — | `gemini-3.8-flash-tts`、`gpt-5.6-sol`、`gpt-6.1-terra`、`text-embedding-3-small` |
 | 2026-12-30 15:58 | — | `kling-3.0-turbo` | `claude-fable-5`、`claude-fable-5-1`、`claude-fable-5-2`、`claude-opus-5-6`、`claude-sonnet-5-6`、`glm-5.4`、`seed-audio-1.0` |
@@ -50,7 +51,6 @@
 | 2026-12-29 19:44 | — | — | `claude-haiku-4-5-20251001`、`gemini-3.1-flash-lite-image`、`gemini-3.5-flash-lite`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` |
 | 2026-12-29 11:43 | `qwen-audio-3.1-asr-flash` | `claude-opus-4-5-20251101` | `gemini-2.5-flash-image`、`gemini-3-pro-image`、`gemini-3-pro-image-preview`、`gemini-3.1-flash-image`、`gemini-3.1-flash-image-preview`、`gemini-3.1-flash-lite-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3` 等 12 项 |
 | 2026-12-29 05:11 | `gemini-flash-latest`、`gemini-flash-lite-latest` | `gpt-4o-mini-tts`、`jev-1.14.0`、`jev-1.16.0`、`o1`、`o1-2024-12-17`、`o3`、`o3-2025-04-16` | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-5` 等 12 项 |
-| 2026-12-28 18:26 | `doubao-seed-audio-1-5-261128`、`seed-audio-1.0` | — | `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1214`、`gemini-3.1-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.5-flash-lite`、`glm-5.2`、`glm-5.3`、`glm-5.3-flash` 等 37 项 |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -115,11 +115,11 @@
 | `claude-opus-5` | $5 / 1M tokens | 2026-08-26 | [查看实测](https://doc.tryallapi.com/models/claude-opus-5.html) |
 | `claude-fable-5` | $10 / 1M tokens | 2026-06-10 | [查看实测](https://doc.tryallapi.com/models/claude-fable-5.html) |
 
-## 全部模型介绍文章（280 篇）
+## 全部模型介绍文章（282 篇）
 
 每个模型独立成篇，包含中文官方描述、基准单价与输入/补全/缓存倍率、能力标签、支持端点、可用令牌分组、实操截图与 Python / cURL 接入代码。按厂商分组，点击模型名直达文章：
 
-### OpenAI（48 篇 · 国内直连 · 免魔法免翻墙）
+### OpenAI（49 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`gpt-6.3-astra`](https://doc.tryallapi.com/models/gpt-6.3-astra.html) — GPT-6.3 Astra 是一个用于复杂编码、视觉设计和研究的推理模型。它可以遵循您的项目约定，检查其工作，并在检查失败时尝试不同的方法。（$8 / 1M tokens · 2026-12-12）
 - [`gpt-6.2-sol`](https://doc.tryallapi.com/models/gpt-6.2-sol.html) — GPT-6.2 Sol 支持文本和图像输入，并输出文本。可通过 Responses API 将其与网页搜索、计算机操作等工具配合使用。（$2 / 1M tokens · 2026-11-18）
@@ -141,6 +141,7 @@
 - [`gpt-5.6-sol`](https://doc.tryallapi.com/models/gpt-5.6-sol.html) — GPT-5.6 Sol 是 GPT-5.6 产品线的旗舰高端模型，其规格与顶级原始 GPT-5（无后缀）相当。您可以使用别名 gpt-5.6-s…（$5 / 1M tokens · 2026-08-26）
 - [`gpt-5.6-luna`](https://doc.tryallapi.com/models/gpt-5.6-luna.html) — GPT-5.6 Luna 主打低成本、大批量处理场景，对应早期 GPT-5 Nano 轻量化模型层级，兼容 -high/-xhigh/-low/…（$0.2 / 1M tokens · 2026-08-26）
 - [`gpt-chat-latest`](https://doc.tryallapi.com/models/gpt-chat-latest.html) — gpt-chat-latest 指向当前在 ChatGPT 中使用的最新实时模型。（$5 / 1M tokens · 2026-05-13）
+- [`gpt-5.5-pro`](https://doc.tryallapi.com/models/gpt-5.5-pro.html) — GPT-5.5pro 可用于响应 API 请求，包括通过批量 API，支持在响应之前进行多轮模型交互，未来将推出更多高级 API 功能。由于 G…（$30 / 1M tokens · 2026-04-27）
 - [`gpt-5.5`](https://doc.tryallapi.com/models/gpt-5.5.html) — GPT-5.5 是 OpenAI 于 2026 年 4 月 24 日发布的旗舰大型语言模型，旨在作为现实工作和代理的新智能。其核心突破是自主规划…（$5 / 1M tokens · 2026-04-24）
 - [`gpt-image-2`](https://doc.tryallapi.com/models/gpt-image-2.html) — GPT Image2是我们最先进的图像生成模型，支持快速、高质量的图像生成和编辑。它支持灵活的图像尺寸和高保真度的图像输入。Azure和Open…（$5 / 1M tokens · 2026-04-22）
 - [`gpt-5.4-nano-2026-03-17`](https://doc.tryallapi.com/models/gpt-5.4-nano-2026-03-17.html) — GPT-5.4 nano 是 GPT-5.4 中最轻便、最快速的版本，专为对速度和成本要求极高的任务而设计。（$0.2 / 1M tokens · 2026-03-18）
@@ -446,6 +447,11 @@
 - [`muse-video`](https://doc.tryallapi.com/models/muse-video.html) — Muse Video的早期预览版。该产品在提示词贴合度、视觉保真度和时间一致性方面均具备出色的竞争性能。我们正针对音视频同步、物理精准的快速运动…（$0.05 / 秒 · 2026-11-03）
 - [`muse-image`](https://doc.tryallapi.com/models/muse-image.html) — Muse Image 通过模型 API 生成和编辑图像。发送文本提示并获取图像，跨回合进行细化，或编辑现有图像。它使用与 Muse Spark …（$0.01 / 次 · 2026-11-03）
 
+### OpenAI Plus（2 篇 · 国内直连 · 免魔法免翻墙）
+
+- [`gpt-image-2-c`](https://doc.tryallapi.com/models/gpt-image-2-c.html) — gpt-image-2-c，支持返回url，base64，支持1k图片生成，gpt-image-2分组支持1k、2k、4k。暂不支持n参数（$0.12 / 次 · 2026-07-28）
+- [`gpt-5.3-codex`](https://doc.tryallapi.com/models/gpt-5.3-codex.html) — GPT-5.3-Codex 通过性能提升、能力泛化和安全升级重新定义了人工智能在编码和广泛生产力中的角色。（$1.75 / 1M tokens · 2026-02-06）
+
 ### Suno（2 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`suno_music_open`](https://doc.tryallapi.com/models/suno_music_open.html) — Suno API用于构建一个与官方Suno网站等效的平台，支持所有官方站点操作。该模型用于歌曲生成，支持自定义模式、灵感模式和歌曲续写。（$0.240003 / 次 · 2026-06-01）
@@ -459,10 +465,6 @@
 ### AIGC（1 篇 · 国内直连 · 免魔法免翻墙）
 
 - [`aigc-video-hailuo`](https://doc.tryallapi.com/models/aigc-video-hailuo.html) — 来自AIGC的视频模型hailuo(可用版本:H3，H3-MAX)。 H3：文生/图生（首尾帧）/多模态参考生;  H3-MAX:H3极速版，支…（$0.08 / 秒 · 2026-01-13）
-
-### OpenAI Plus（1 篇 · 国内直连 · 免魔法免翻墙）
-
-- [`gpt-image-2-c`](https://doc.tryallapi.com/models/gpt-image-2-c.html) — gpt-image-2-c，支持返回url，base64，支持1k图片生成，gpt-image-2分组支持1k、2k、4k。暂不支持n参数（$0.12 / 次 · 2026-07-28）
 
 ### Sand（1 篇 · 国内直连 · 免魔法免翻墙）
 
@@ -486,7 +488,7 @@ print(resp.choices[0].message.content)
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
 - `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
-- `models/`：每个模型一篇独立 HTML（共 280 篇，含「一句话答案」与 JSON-LD）
+- `models/`：每个模型一篇独立 HTML（共 282 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
 - `capture.py` / `fetch_vendors.py` / `generate.py` / `verify.py`：截图、抓取、生成与校验脚本

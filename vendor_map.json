@@ -278,5 +278,7 @@
   "gemini-flash-latest": "Google",
   "gemini-flash-lite-latest": "Google",
   "qwen-audio-3.1-asr-flash": "Qwen",
-  "kling-3.0-turbo": "Kling"
+  "kling-3.0-turbo": "Kling",
+  "gpt-5.3-codex": "OpenAI Plus",
+  "gpt-5.5-pro": "OpenAI"
 }
