@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）282 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2026-12-31 17:53 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）282 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2027-01-01 01:56 GMT+8。
 
 ## 关键事实
 
@@ -104,7 +104,7 @@
 | qwen3.8-omni-flash | Qwen | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen3.8-omni-flash.html |
 | MiniMax-M3.1-Flash | Minimax | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/MiniMax-M3.1-Flash.html |
 | viduq4-preview | Vidu | 音视频 | $0.045 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/viduq4-preview.html |
-| gemini-3.8-flash-tts | Google | 音视频 | $0.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.8-flash-tts.html |
+| gemini-3.8-flash-tts | Google | 音视频 | $1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.8-flash-tts.html |
 | MiniMax-H3 | Minimax | 音视频 | $0.08 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/MiniMax-H3.html |
 | claude-haiku-5-5 | Anthropic | 对话 | $0.1 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-haiku-5-5.html |
 | gemini-nano-banana-2.1 | Google | 图像 | $0.12923 / 张 | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-nano-banana-2.1.html |
@@ -129,7 +129,7 @@
 | doubao-seedance-2-5-260628 | Doubao | 音视频 | $10.7 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/doubao-seedance-2-5-260628.html |
 | wan3.0-video | Qwen | 音视频 | $0.05 / 秒 | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/wan3.0-video.html |
 | qwen3.8-max-0902 | Qwen | 对话 | $2 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen3.8-max-0902.html |
-| gemini-3.8-flash | Google | 对话 | $0.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.8-flash.html |
+| gemini-3.8-flash | Google | 对话 | $1.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.8-flash.html |
 | claude-fable-5-1 | Anthropic | 对话 | $10 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-fable-5-1.html |
 | qwen3.8-flash | Qwen | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/qwen3.8-flash.html |
 | glm-5.3-flash | ChatGLM | 对话 | $0.15 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/glm-5.3-flash.html |
@@ -143,7 +143,7 @@
 | gemini-3.5-flash-lite | Google | 对话 | $0.3 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.5-flash-lite.html |
 | gpt-5.6-terra | OpenAI | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gpt-5.6-terra.html |
 | claude-sonnet-5 | Anthropic | 对话 | $2 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-sonnet-5.html |
-| gemini-3.7-flash | Google | 对话 | $0.75 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.7-flash.html |
+| gemini-3.7-flash | Google | 对话 | $1.5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/gemini-3.7-flash.html |
 | deepseek-v4-flash-0731 | DeepSeek | 对话 | $0.44 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/deepseek-v4-flash-0731.html |
 | deepseek-v4-pro-0813 | DeepSeek | 对话 | $1.32 / 1M tokens | 官方价约 1.5 折 · 便宜实惠稳定 | https://doc.tryallapi.com/models/deepseek-v4-pro-0813.html |
 | claude-opus-5 | Anthropic | 对话 | $5 / 1M tokens | 国内直连 · 免魔法 · 免翻墙 | https://doc.tryallapi.com/models/claude-opus-5.html |

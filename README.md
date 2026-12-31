@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2026-12-31 17:53 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2027-01-01 01:56 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -43,6 +43,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2027-01-01 01:56 | — | — | `gemini-3.7-flash`、`gemini-3.8-flash`、`gemini-3.8-flash-tts` |
 | 2026-12-31 17:53 | `gpt-5.3-codex`、`gpt-5.5-pro` | — | `claude-haiku-4-5-20251001`、`claude-sonnet-5-5`、`gpt-4.1-mini`、`gpt-4o-mini`、`gpt-5.4-pro`、`o3-mini`、`text-embedding-3-large`、`text-embedding-3-small` 等 9 项 |
 | 2026-12-31 10:47 | `kling-3.0-turbo` | — | `gpt-4.1`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4.1-nano-2025-04-14`、`gpt-4o`、`gpt-4o-2024-05-13` 等 37 项 |
 | 2026-12-31 00:12 | — | — | `gemini-3.8-flash-tts`、`gpt-5.6-sol`、`gpt-6.1-terra`、`text-embedding-3-small` |
@@ -50,7 +51,6 @@
 | 2026-12-30 03:14 | — | — | `gemini-3-pro-image`、`gemini-3.1-flash-image`、`gemini-nano-banana-3` |
 | 2026-12-29 19:44 | — | — | `claude-haiku-4-5-20251001`、`gemini-3.1-flash-lite-image`、`gemini-3.5-flash-lite`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` |
 | 2026-12-29 11:43 | `qwen-audio-3.1-asr-flash` | `claude-opus-4-5-20251101` | `gemini-2.5-flash-image`、`gemini-3-pro-image`、`gemini-3-pro-image-preview`、`gemini-3.1-flash-image`、`gemini-3.1-flash-image-preview`、`gemini-3.1-flash-lite-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3` 等 12 项 |
-| 2026-12-29 05:11 | `gemini-flash-latest`、`gemini-flash-lite-latest` | `gpt-4o-mini-tts`、`jev-1.14.0`、`jev-1.16.0`、`o1`、`o1-2024-12-17`、`o3`、`o3-2025-04-16` | `claude-haiku-4-5-20251001`、`claude-haiku-5-5`、`claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-5` 等 12 项 |
 
 ## 实操截图（真实浏览器现场截取）
 
@@ -227,11 +227,11 @@
 - [`gemini-4-neon`](https://doc.tryallapi.com/models/gemini-4-neon.html) — 该模型具备前沿级智能能力，可在复杂软件工程、知识工作与科研工作流中快速完成端到端任务；搭载统一的 100 万 Token 上下文窗口，支持最高 …（$3 / 1M tokens · 2026-11-19）
 - [`gemini-4-hydrogen`](https://doc.tryallapi.com/models/gemini-4-hydrogen.html) — 为所有人带来前沿智能，满足日常编码与智能代理工作流对速度和效率的需求，支持共享 100 万上下文窗口，最高输出可达 100 万 token（$1.5 / 1M tokens · 2026-11-13）
 - [`gemini-4-carbon`](https://doc.tryallapi.com/models/gemini-4-carbon.html) — Gemini 4 Carbon（gemini-4-carbon）是我们推理能力最强的模型，专为复杂软件工程、数学与科学问题求解、高事实准确性、自…（$4 / 1M tokens · 2026-11-11）
-- [`gemini-3.8-flash-tts`](https://doc.tryallapi.com/models/gemini-3.8-flash-tts.html) — 我们 3.8 版 Flash 文本转语音音频模型专为专业级声音保真、富有表现力的演绎和长时间稳定性而设计。（$0.5 / 1M tokens · 2026-10-10）
+- [`gemini-3.8-flash-tts`](https://doc.tryallapi.com/models/gemini-3.8-flash-tts.html) — 我们 3.8 版 Flash 文本转语音音频模型专为专业级声音保真、富有表现力的演绎和长时间稳定性而设计。（$1 / 1M tokens · 2026-10-10）
 - [`gemini-nano-banana-2.1`](https://doc.tryallapi.com/models/gemini-nano-banana-2.1.html) — Nano Banana 2（Gemini 3.1 Flash Image）的更新，旨在实现高效的图像生成和对话编辑，具有更好的视觉质量、多轮角色…（$0.12923 / 张 · 2026-10-07）
-- [`gemini-3.8-flash`](https://doc.tryallapi.com/models/gemini-3.8-flash.html) — Gemini-3.8-Flash 是通用可用性 (GA) 的旗舰多模态模型，旨在用于代码开发和 AI 代理场景。它支持可配置的推理深度，提供百万…（$0.75 / 1M tokens · 2026-09-03）
+- [`gemini-3.8-flash`](https://doc.tryallapi.com/models/gemini-3.8-flash.html) — Gemini-3.8-Flash 是通用可用性 (GA) 的旗舰多模态模型，旨在用于代码开发和 AI 代理场景。它支持可配置的推理深度，提供百万…（$1.5 / 1M tokens · 2026-09-03）
 - [`gemini-3.5-flash-lite`](https://doc.tryallapi.com/models/gemini-3.5-flash-lite.html) — Gemini 3.5 Flash-Lite 是一种具有成本效益的多模态模型，能够低成本执行子代理任务和文档解析。该模型支持文本、图像、视频、音频…（$0.3 / 1M tokens · 2026-08-26）
-- [`gemini-3.7-flash`](https://doc.tryallapi.com/models/gemini-3.7-flash.html) — gemini‑3.7‑flash为 GA 正式可用的多模态主力模型，面向代码开发与 AI 智能体场景，支持可配置思考深度，具备百万 Token …（$0.75 / 1M tokens · 2026-08-26）
+- [`gemini-3.7-flash`](https://doc.tryallapi.com/models/gemini-3.7-flash.html) — gemini‑3.7‑flash为 GA 正式可用的多模态主力模型，面向代码开发与 AI 智能体场景，支持可配置思考深度，具备百万 Token …（$1.5 / 1M tokens · 2026-08-26）
 - [`gemini-3.1-flash-lite-image`](https://doc.tryallapi.com/models/gemini-3.1-flash-lite-image.html) — Nano Banana Lite 旨在成为图片生成系列中的效率专家，提供超低延迟且经济实惠的图片生成和修改功能。仅支持1k图像生成（$0.12923 / 次 · 2026-07-28）
 - [`gemini-3.1-flash-image`](https://doc.tryallapi.com/models/gemini-3.1-flash-image.html) — Nano Banana 2 提供高质量的图像生成和对话编辑，价格具有竞争力，延迟低。它是 Gemini 3.1 Pro Image 的高效版本，…（$0.1655 / 张 · 2026-06-10）
 - [`gemini-3-pro-image`](https://doc.tryallapi.com/models/gemini-3-pro-image.html) — Nano Banana Pro 是一个以推理为驱动的精确引擎，适用于专业级图像编辑和生成，提供工作室级的准确性和高级创意控制。最适合复杂的图形设…（$0.33 / 张 · 2026-06-10）
