@@ -4376,14 +4376,14 @@
   "tags": "文本嵌入",
   "price": 0.02,
   "unit": "1M_tokens",
-  "groups": 8,
+  "groups": 5,
   "created": 1761935214,
   "file": "text-embedding-3-small.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "2.2"
+  "fold": "9.7"
  },
  {
   "name": "llama-3.1-8b",
@@ -4410,14 +4410,14 @@
   "tags": "文本嵌入",
   "price": 0.13,
   "unit": "1M_tokens",
-  "groups": 9,
+  "groups": 6,
   "created": 1761935188,
   "file": "text-embedding-3-large.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "0.97"
+  "fold": "9.7"
  },
  {
   "name": "gpt-4.1-nano-2025-04-14",
