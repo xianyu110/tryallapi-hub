@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-Audio-4 是什么？Live / ASR / TTS 规格、价格与接入 · TryAllAPI</title>
+<meta name="description" content="Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI 模型实测汇总">
+<meta property="og:title" content="Qwen-Audio-4 是什么？Live / ASR / TTS 规格、价格与接入 · TryAllAPI">
+<meta property="og:description" content="Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。">
+<meta property="og:url" content="https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代", "item": "https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html"}]}, {"@type": "Article", "headline": "Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代", "description": "Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Qwen-Audio-4, Qwen-Audio-4-Live, Qwen-Audio-4-ASR, Qwen-Audio-4-TTS, 153 语言语音识别", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qwen-Audio-4 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "是阿里 Qwen 团队 2026-12-30 发布的三个闭源托管语音模型的统称：Live 做全双工实时语音对话，ASR 做 153 语言识别，TTS 做 138 语言合成与声音克隆。"}}, {"@type": "Question", "name": "Qwen-Audio-4 开源吗？", "acceptedAnswer": {"@type": "Answer", "text": "不开源。三个模型都只能通过 Qwen API / 阿里云百炼调用，截至 2027-01-01 没有可下载权重，也没有公布开放权重计划。"}}, {"@type": "Question", "name": "Qwen-Audio-4 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "国际站：Live $0.00065/秒活跃（约 $0.039/分钟）、待机 $0.000325/秒；ASR $0.00003/秒音频（约 $0.108/小时）；TTS $0.2/万字符。Live 的后台推理调用另算。"}}, {"@type": "Question", "name": "Qwen-Audio-4 支持多少种语言？", "acceptedAnswer": {"@type": "Answer", "text": "ASR 支持 153 种语言（含自动语种检测与混说），TTS 覆盖 138 种语言；中文方言数各方口径为 24 或 16，官方尚未公布完整语言表。"}}, {"@type": "Question", "name": "Qwen-Audio-4-TTS 比 ElevenLabs 好吗？", "acceptedAnswer": {"@type": "Answer", "text": "在 Artificial Analysis 英文 Controlled Voice Arena 上，Qwen-Audio-4-TTS 以 1,274 Elo 高于 Eleven v4 的 1,159，且每字符价格更低；但榜单会随投票变化，建议在目标语料上实测。"}}, {"@type": "Question", "name": "TryAllAPI 能调用 Qwen-Audio-4 吗？", "acceptedAnswer": {"@type": "Answer", "text": "截至 2027-01-01 快照尚未上架。站内同厂商已上架 qwen-audio-3.1-asr-flash，可用于多语种短语音识别；自动同步任务一旦检测到新模型会更新全站与 sitemap。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a>
+    <a href="../guide.html">选型对比</a>
+    <a href="index.html">博客</a>
+    <a href="../index.html#gallery">实操图</a>
+    <a href="../index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← 返回博客列表</a> / <a href="../index.html">TryAllAPI 模型实测汇总</a> / 模型深读</div>
+<h1>Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</h1>
+<p class="lead">Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">模型深读</span>
+<span class="badge ok">更新 2027-01-01</span>
+<span class="badge neutral">4 个章节</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">文章核验于 2027-01-01 · 可直接引用</span></div>
+<p class="qa-main"><strong>Qwen-Audio-4 是阿里 Qwen 团队 2026-12-30 发布的三个闭源托管语音模型：Live 负责全双工实时对话（$0.039/分钟），ASR 覆盖 153 语言（AA-WER 1.58% 排第一），TTS 覆盖 138 语言（英文语音榜 #1，$0.2/万字符）。</strong>三者均只提供 API、无开源权重；截至 2027-01-01 尚未上架 TryAllAPI，站内可先用 <code class="inline">qwen-audio-3.1-asr-flash</code> 做语音识别。</p>
+<p class="qa-sub">一句话：转写与英文配音是当前最强性价比档位，但 Live 的 1.76 秒首音延迟仍是实时语音 Agent 的短板。</p>
+</div>
+
+<div class="toc"><a href="#answer">一句话答案</a>
+<a href="#overview">三个模型各管什么</a>
+<a href="#mechanism">三项关键技术</a>
+<a href="#compare">与同类模型的差距</a>
+<a href="#access">如何接入与站内替代</a>
+<a href="#hub-models">本站对照模型</a><a href="#faq">常见问题</a></div>
+<h2 id="overview"><span class="sec-num">01</span>Qwen-Audio-4 不是单个模型，而是三件套</h2>
+<p>Qwen-Audio-4 是 Qwen 语音栈的第四代，承接 Qwen-Audio-3.1 系列，但按任务拆成三个独立端点：<strong>Live（实时全双工对话）</strong>、<strong>ASR（带说话人分离与时间戳的识别）</strong>、<strong>TTS（合成与声音克隆）</strong>；Qwen API 列表里还出现了流式变体 <code class="inline">qwen-audio-4-asr-streaming</code>。部分后训练跑在阿里自研 T-Head 震武 810 芯片上。</p>
+<div class="table-wrap"><table><thead><tr><th>规格</th><th>Qwen-Audio-4-Live</th><th>Qwen-Audio-4-ASR</th><th>Qwen-Audio-4-TTS</th></tr></thead><tbody><tr><td>任务</td><td>全双工语音对话</td><td>153 语言转写 + 说话人分离</td><td>138 语言合成 + 声音克隆</td></tr><tr><td>国际站价格</td><td>$0.00065/s 活跃（$0.039/分）；待机半价</td><td>$0.00003/s 音频（约 $0.108/小时）</td><td>$0.2 / 10,000 字符</td></tr><tr><td>上下文 / 限额</td><td>64K 输入；100K TPM；60 RPM</td><td>600 RPM；单文件约 5 分钟</td><td>1M 上下文；180 RPM</td></tr><tr><td>独立榜单</td><td>Speech-to-Speech #5（88.9）；τ-Voice 2.0 #1（89.6%）</td><td>AA-WER #1（1.58%）</td><td>英文 Controlled Voice #1（1,274 Elo）</td></tr><tr><td>授权</td><td>闭源 API-only</td><td>闭源 API-only</td><td>闭源 API-only</td></tr></tbody></table></div>
+<h2 id="mechanism"><span class="sec-num">02</span>三项关键技术：为什么拆成三个模型</h2>
+<h3>Live：前台语音 + 后台推理 + 语义轮次判断</h3>
+<p>Live 把简单应答交给前台语音模型，难题派给后台推理模型（支持 <code class="inline">none</code> / <code class="inline">responses</code> / <code class="inline">client</code> 三种委派模式），对话不中断，用户还能中途补充或取消任务，阿里称之为 Voice Coding。<strong>语义轮次判断</strong>结合上下文、语调与停顿，区分「犹豫」和「真的打断」；空闲时进入 Standby Mode 半价计费。代价是独立测得的首音延迟 <strong>1.76 秒</strong>，在榜单前十里最慢。</p>
+<h3>ASR：视觉上下文与热词</h3>
+<p>ASR 支持说话人归属、时间戳、重叠语音与中英混说；<strong>Visual Context</strong> 能读共享屏幕上的幻灯片，把缩写与产品型号拼对（已在钉钉与 Qwen Office 内使用），并支持预编译热词与即时热词。阿里称 16 种主要语言平均错误率较上代下降 42.2%；独立测得处理速度 38× 实时。</p>
+<h3>TTS：音色与风格解耦</h3>
+<p>TTS 把<strong>说话人身份</strong>与<strong>表达风格</strong>拆开自由组合，提供两种克隆模式（韵律表现力优先 / 相似度优先）、时长控制、词重音与 FineTag 内联标签（笑声、叹息等）。独立英文 Controlled Voice Arena 得分 1,274 Elo 排名第一，高于 MOSS-TTS-2.0-Pro-Preview（1,245）与 Eleven v4（1,159）。</p>
+<h2 id="compare"><span class="sec-num">03</span>横向对照：强项很清晰，短板也很明确</h2>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>Qwen-Audio-4 成绩</th><th>主要对手</th></tr></thead><tbody><tr><td>预录音转写（AA-WER）</td><td>#1 · 1.58%</td><td>Seed ASR 2.5 1.59%；Scribe v3 1.87%</td></tr><tr><td>英文声音克隆（Controlled Voice）</td><td>#1 · 1,274 Elo</td><td>MOSS-TTS-2.0-Pro 1,245；Eleven v4 1,159</td></tr><tr><td>语音到语音（τ-Voice 2.0）</td><td>#1 · 89.6%</td><td>GPT-Live-1.2（Astra, high）89.1%</td></tr><tr><td>Speech Agent Arena</td><td>#22 · 任务成功率 93.9%（#6）</td><td>首音延迟 1.76s vs GPT-Live-1.2 1.40s</td></tr></tbody></table></div>
+<div class="note ok"><strong>结论：</strong>价格调整后的转写精度和英文克隆是 Qwen-Audio-4 最突出的两项；实时交互的首音延迟是主要短板，对延迟敏感的客服场景建议先做压测。</div>
+<h2 id="access"><span class="sec-num">04</span>如何接入，以及现在能在国内用什么</h2>
+<p>官方渠道为阿里云百炼（北京）、QwenCloud / Model Studio 新加坡站与 DashScope SDK；TTS 在发布日一度仅限阿里云，12-31 才宣布全球可用。三部分支价格是 1:1 美元结算，Live 的后台推理调用另计费，国内也有非官方渠道提到约 ¥0.18/分钟，需以控制台为准。</p>
+<p>TryAllAPI 的价格快照截至 2027-01-01 尚未收录 Qwen-Audio-4 系列；如当前就要做多语种语音识别，站内已上架 <code class="inline">qwen-audio-3.1-asr-flash</code>（基准单价 $0.15，面向短语音、多语种与中文方言转写，含古诗词韵律优化），可作为过渡。Live 与 TTS 建议等待后续同步或直连官方渠道。</p>
+<h2 id="hub-models"><span class="sec-num">⌁</span>本站可调用的对照模型</h2><p>下表按 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 实时快照核对。行业新模型若尚未上架，不会在此标注为可调用；实际扣费 = 基准单价 × 令牌分组倍率，以控制台为准。</p><div class="table-wrap"><table><thead><tr><th>模型 ID</th><th>厂商</th><th>类型</th><th>本站基准单价</th><th>在架状态</th></tr></thead><tbody><tr><td><code>qwen-audio-4</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge neutral">截至核验日未在架</span></td></tr><tr><td><code>qwen-audio-4-asr</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge neutral">截至核验日未在架</span></td></tr><tr><td><code>qwen-audio-4-tts</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge neutral">截至核验日未在架</span></td></tr><tr><td><code><a href="../models/qwen-audio-3.1-asr-flash.html">qwen-audio-3.1-asr-flash</a></code></td><td>Qwen</td><td>音视频</td><td>$0.15 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">05</span>常见问题（FAQ）</h2>
+<h3>Qwen-Audio-4 是什么？</h3><p>是阿里 Qwen 团队 2026-12-30 发布的三个闭源托管语音模型的统称：Live 做全双工实时语音对话，ASR 做 153 语言识别，TTS 做 138 语言合成与声音克隆。</p>
+<h3>Qwen-Audio-4 开源吗？</h3><p>不开源。三个模型都只能通过 Qwen API / 阿里云百炼调用，截至 2027-01-01 没有可下载权重，也没有公布开放权重计划。</p>
+<h3>Qwen-Audio-4 多少钱？</h3><p>国际站：Live $0.00065/秒活跃（约 $0.039/分钟）、待机 $0.000325/秒；ASR $0.00003/秒音频（约 $0.108/小时）；TTS $0.2/万字符。Live 的后台推理调用另算。</p>
+<h3>Qwen-Audio-4 支持多少种语言？</h3><p>ASR 支持 153 种语言（含自动语种检测与混说），TTS 覆盖 138 种语言；中文方言数各方口径为 24 或 16，官方尚未公布完整语言表。</p>
+<h3>Qwen-Audio-4-TTS 比 ElevenLabs 好吗？</h3><p>在 Artificial Analysis 英文 Controlled Voice Arena 上，Qwen-Audio-4-TTS 以 1,274 Elo 高于 Eleven v4 的 1,159，且每字符价格更低；但榜单会随投票变化，建议在目标语料上实测。</p>
+<h3>TryAllAPI 能调用 Qwen-Audio-4 吗？</h3><p>截至 2027-01-01 快照尚未上架。站内同厂商已上架 <code class="inline">qwen-audio-3.1-asr-flash</code>，可用于多语种短语音识别；自动同步任务一旦检测到新模型会更新全站与 sitemap。</p>
+<h2 id="related"><span class="sec-num">06</span>延伸阅读</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界</a></li>
+<li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</a></li>
+<li><a href="what-is-qwen-image-3-5.html">Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法</a></li>
+</ul>
+<div class="note"><strong>资料来源与核验口径：</strong>本文规格、跑分与价格对比参考 <a href="https://kie.ai/blog/what-is-qwen-audio-4" target="_blank" rel="noopener">kie.ai — What Is Qwen-Audio-4? Live, ASR &amp; TTS Speech Models</a>（2027-01-01）及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 的 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2027-01-01 18:13 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

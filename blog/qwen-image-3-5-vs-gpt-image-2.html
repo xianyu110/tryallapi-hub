@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen Image 3.5 vs GPT Image 2：多轮编辑、透明通道与价格对比 · TryAllAPI</title>
+<meta name="description" content="Qwen Image 3.5 与 GPT Image 2 技术横评：Arena 编辑 Elo 1481、100+ 轮局部编辑、10 图融合、原生 RGBA、$0.012 vs $0.211 单图成本；附站内可调用图像模型对照。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/blog/qwen-image-3-5-vs-gpt-image-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI 模型实测汇总">
+<meta property="og:title" content="Qwen Image 3.5 vs GPT Image 2：多轮编辑、透明通道与价格对比 · TryAllAPI">
+<meta property="og:description" content="Qwen Image 3.5 与 GPT Image 2 技术横评：Arena 编辑 Elo 1481、100+ 轮局部编辑、10 图融合、原生 RGBA、$0.012 vs $0.211 单图成本；附站内可调用图像模型对照。">
+<meta property="og:url" content="https://doc.tryallapi.com/blog/qwen-image-3-5-vs-gpt-image-2.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本", "item": "https://doc.tryallapi.com/blog/qwen-image-3-5-vs-gpt-image-2.html"}]}, {"@type": "Article", "headline": "Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本", "description": "Qwen Image 3.5 与 GPT Image 2 技术横评：Arena 编辑 Elo 1481、100+ 轮局部编辑、10 图融合、原生 RGBA、$0.012 vs $0.211 单图成本；附站内可调用图像模型对照。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Qwen Image 3.5, GPT Image 2, Qwen Image 3.5 vs GPT Image 2, 多轮图像编辑, 原生 RGBA 透明图", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/qwen-image-3-5-vs-gpt-image-2.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qwen Image 3.5 和 GPT Image 2 谁的文字生成更好？", "acceptedAnswer": {"@type": "Answer", "text": "文生图盲测基本打平：30 题 120 次判定中 Qwen Image 3.5 为 58 胜 1 平 61 负；AA 文生图 Elo 也落在统计置信区间内。差异主要在「编辑是否保持未改动区域」。"}}, {"@type": "Question", "name": "Qwen Image 3.5 支持透明背景吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。它直接从去噪器输出 4 通道 RGBA PNG，无需额外的抠图或 alpha matting 后处理，适合图标、贴图与电商素材。"}}, {"@type": "Question", "name": "Qwen Image 3.5 最多能传几张参考图？", "acceptedAnswer": {"@type": "Answer", "text": "单次请求最多 10 张，可分别控制人物、服装、光照与背景；GPT Image 2 常见工作流为 1–3 张。"}}, {"@type": "Question", "name": "Qwen Image 3.5 一张多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "阿里国际站标准口径：输入参考图 $0.008/张，1K 输出 $0.012/张，2K 输出 $0.024/张；Global 档更低。作为对照，GPT Image 2（high）历史追踪约 $0.211/张。"}}, {"@type": "Question", "name": "Qwen Image 3.5 有开源权重吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。它是闭源托管 API，与上一代提供研究许可权重的 Qwen-Image-2.1 不同；本地部署目前只能回退到旧版开源 checkpoint。"}}, {"@type": "Question", "name": "TryAllAPI 上能直接调用 Qwen Image 3.5 吗？", "acceptedAnswer": {"@type": "Answer", "text": "截至 2027-01-01 快照尚未上架。站内已上架的同类模型包括 qwen-image-3.0、qwen-image-3.0-pro 与 gpt-image-2 系列，可先看对应实测页。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a>
+    <a href="../guide.html">选型对比</a>
+    <a href="index.html">博客</a>
+    <a href="../index.html#gallery">实操图</a>
+    <a href="../index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← 返回博客列表</a> / <a href="../index.html">TryAllAPI 模型实测汇总</a> / 图像模型对比</div>
+<h1>Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</h1>
+<p class="lead">Qwen Image 3.5 与 GPT Image 2 技术横评：Arena 编辑 Elo 1481、100+ 轮局部编辑、10 图融合、原生 RGBA、$0.012 vs $0.211 单图成本；附站内可调用图像模型对照。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">图像模型对比</span>
+<span class="badge ok">更新 2027-01-01</span>
+<span class="badge neutral">4 个章节</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">文章核验于 2027-01-01 · 可直接引用</span></div>
+<p class="qa-main"><strong>文生图盲测两者基本打平（120 次判定 58 胜 1 平 61 负），Qwen Image 3.5 在多轮局部编辑、10 图融合与原生 RGBA 透明输出上领先，且单图成本显著更低（1K 输出 $0.012 vs GPT Image 2 约 $0.211）。</strong>GPT Image 2 仍适合单次概念创作与大幅风格重塑；截至 2027-01-01，Qwen Image 3.5 尚未在 TryAllAPI 上架，站内可用 <code class="inline">qwen-image-3.0</code> / <code class="inline">gpt-image-2</code> 过渡。</p>
+<p class="qa-sub">一句话：做电商改图、UI 图标、游戏贴图选 Qwen 路线；做一次性电影感概念图选 GPT Image 2 路线。</p>
+</div>
+
+<div class="toc"><a href="#answer">一句话答案</a>
+<a href="#at-a-glance">核心参数对照</a>
+<a href="#editing">多轮编辑实测差异</a>
+<a href="#cost">成本与速度</a>
+<a href="#choose">选型建议与站内替代</a>
+<a href="#hub-models">本站对照模型</a><a href="#faq">常见问题</a></div>
+<h2 id="at-a-glance"><span class="sec-num">01</span>核心参数对照：编辑稳定性 vs 风格表现力</h2>
+<p>阿里巴巴于 2026-12-30 发布 <strong>Qwen Image 3.5</strong>，瞄准商业图、电商变体与连续游戏素材；OpenAI 的 <strong>GPT Image 2</strong>（2026-04 发布）则建立了复杂提示词理解与叙事风格的基线。</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>Qwen Image 3.5</th><th>GPT Image 2</th></tr></thead><tbody><tr><td>发布 / 开发方</td><td>2026-12-30 · 阿里 ATH / Qwen</td><td>2026-04 · OpenAI</td></tr><tr><td>参考图上限</td><td>最多 10 张</td><td>通常 1–3 张</td></tr><tr><td>透明通道</td><td>原生 4 通道 RGBA PNG</td><td>标准 RGB</td></tr><tr><td>多轮编辑</td><td>支持 100+ 轮局部一致（配掩码/区域提示）</td><td>大幅改动时易发生全局漂移</td></tr><tr><td>Arena 图像编辑 Elo</td><td>1,481（并列第 3）</td><td>1,148（第 17）</td></tr><tr><td>AA 编辑榜</td><td>第 5 · 1,197 Elo</td><td>第 17 · 1,148 Elo</td></tr><tr><td>中位出图耗时</td><td>约 55 秒</td><td>约 90 秒</td></tr><tr><td>权重</td><td>仅闭源 API</td><td>仅闭源 API</td></tr></tbody></table></div>
+<h2 id="editing"><span class="sec-num">02</span>多轮编辑为什么是分水岭：一次招牌改字的例子</h2>
+<p>传统图像模型在连续修改时会出现「潜变量漂移」：改一处文字，顺带把人物五官、光照色温、旁边的小字全带上。50 条生产提示词的对比里，把面包店招牌从「FRESH BREAD」改成「FRESH FLOWERS」并要求其他元素不变时，<strong>GPT Image 2 把橱窗里的面包也换成了花束，而 Qwen Image 3.5 只改了目标字样，28 个被监控的背景元素保持原样</strong>。</p>
+<p>官方演示包括连续 158 次逐字写入一封手写信、在封闭生态缸里做 365 天季节演进、给《蒙娜丽莎》换 500 次服装而不破坏面部结构。工程上要注意：API 本身是无状态的，每一轮都需要把上一轮输出图显式传回，且临时 URL 约 24 小时过期。</p>
+<ul><li><strong>多图融合（最多 10 张）：</strong>可把人物、服装、光照、背景拆成不同参考图分别控制，适合家具摆场与电商套图。</li><li><strong>原生 RGBA：</strong>去背不再依赖二次抠图，玻璃、毛发、半透明光效的边缘过渡更干净，可直接进游戏引擎与 UI。</li></ul>
+<h2 id="cost"><span class="sec-num">03</span>成本与速度：批量生产场景的胜负手</h2>
+<div class="table-wrap"><table><thead><tr><th>计费口径</th><th>Qwen Image 3.5</th><th>GPT Image 2</th></tr></thead><tbody><tr><td>输入参考图</td><td>$0.008 / 张（Global 档约 $0.007067）</td><td>按官方/端点计费</td></tr><tr><td>1K 输出</td><td>$0.012 / 张（Global 档约 $0.011307）</td><td>high 档约 $0.211 / 张</td></tr><tr><td>2K 输出</td><td>$0.024 / 张（Global 档约 $0.022613）</td><td>按档位计费</td></tr><tr><td>30 题文生图盲测总花费</td><td>$1.20</td><td>$4.50</td></tr><tr><td>中位耗时</td><td>约 55 秒</td><td>约 90 秒</td></tr></tbody></table></div>
+<p>长编辑链的输入费用会累加：每轮传 1 张参考图 + 出 1 张 1K 图约 $0.020，100 轮至少 $2.00；若每轮携带多张参考图，成本会成倍上升。QwenCloud 标准档限速 60 RPM、10 并发、异步队列 200 任务。</p>
+<h2 id="choose"><span class="sec-num">04</span>怎么选：按工作流而非跑分排队</h2>
+<ul><li><strong>选 Qwen Image 3.5 路线：</strong>电商商品变体、海报多轮改文案、UI 图标与 sprite 透明素材、多参考图合成场景、预算敏感的批量出图。</li><li><strong>选 GPT Image 2 路线：</strong>单次概念创造、大幅艺术风格重塑、电影级光影叙事，以及已建立成熟企业 SLA 的团队。</li></ul>
+<p>截至 2027-01-01 的 TryAllAPI 价格快照，<code class="inline">qwen-image-3.5</code> 尚未上架；若现在要接入，站内可先使用 <code class="inline">qwen-image-3.0</code>（基准 $0.03/张）、<code class="inline">qwen-image-3.0-pro</code>（$0.04/张，复杂版面与 10px 小字）或 <code class="inline">gpt-image-2</code>（$5 基准单价，实际按分组倍率折算）。新版本上架后无需改调用框架，只替换模型 ID 即可。</p>
+<h2 id="hub-models"><span class="sec-num">⌁</span>本站可调用的对照模型</h2><p>下表按 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 实时快照核对。行业新模型若尚未上架，不会在此标注为可调用；实际扣费 = 基准单价 × 令牌分组倍率，以控制台为准。</p><div class="table-wrap"><table><thead><tr><th>模型 ID</th><th>厂商</th><th>类型</th><th>本站基准单价</th><th>在架状态</th></tr></thead><tbody><tr><td><code>qwen-image-3-5</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge neutral">截至核验日未在架</span></td></tr><tr><td><code><a href="../models/qwen-image-3.0.html">qwen-image-3.0</a></code></td><td>Qwen</td><td>图像</td><td>$0.03 / 张</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/qwen-image-3.0-pro.html">qwen-image-3.0-pro</a></code></td><td>Qwen</td><td>图像</td><td>$0.04 / 张</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/gpt-image-2.html">gpt-image-2</a></code></td><td>OpenAI</td><td>图像</td><td>$5 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/gpt-image-2.6-flare.html">gpt-image-2.6-flare</a></code></td><td>OpenAI</td><td>图像</td><td>$5 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">05</span>常见问题（FAQ）</h2>
+<h3>Qwen Image 3.5 和 GPT Image 2 谁的文字生成更好？</h3><p>文生图盲测基本打平：30 题 120 次判定中 Qwen Image 3.5 为 58 胜 1 平 61 负；AA 文生图 Elo 也落在统计置信区间内。差异主要在「编辑是否保持未改动区域」。</p>
+<h3>Qwen Image 3.5 支持透明背景吗？</h3><p>支持。它直接从去噪器输出 4 通道 RGBA PNG，无需额外的抠图或 alpha matting 后处理，适合图标、贴图与电商素材。</p>
+<h3>Qwen Image 3.5 最多能传几张参考图？</h3><p>单次请求最多 10 张，可分别控制人物、服装、光照与背景；GPT Image 2 常见工作流为 1–3 张。</p>
+<h3>Qwen Image 3.5 一张多少钱？</h3><p>阿里国际站标准口径：输入参考图 $0.008/张，1K 输出 $0.012/张，2K 输出 $0.024/张；Global 档更低。作为对照，GPT Image 2（high）历史追踪约 $0.211/张。</p>
+<h3>Qwen Image 3.5 有开源权重吗？</h3><p>没有。它是闭源托管 API，与上一代提供研究许可权重的 Qwen-Image-2.1 不同；本地部署目前只能回退到旧版开源 checkpoint。</p>
+<h3>TryAllAPI 上能直接调用 Qwen Image 3.5 吗？</h3><p>截至 2027-01-01 快照尚未上架。站内已上架的同类模型包括 <code class="inline">qwen-image-3.0</code>、<code class="inline">qwen-image-3.0-pro</code> 与 <code class="inline">gpt-image-2</code> 系列，可先看对应实测页。</p>
+<h2 id="related"><span class="sec-num">06</span>延伸阅读</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界</a></li>
+<li><a href="what-is-qwen-audio-4.html">Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</a></li>
+<li><a href="what-is-qwen-image-3-5.html">Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法</a></li>
+</ul>
+<div class="note"><strong>资料来源与核验口径：</strong>本文规格、跑分与价格对比参考 <a href="https://kie.ai/blog/qwen-image-3-5-vs-gpt-image-2" target="_blank" rel="noopener">kie.ai — Qwen Image 3.5 vs GPT Image 2: Technical Comparison</a>（2027-01-01）及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 的 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2027-01-01 18:13 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River-1-Base 是什么？2.66T 参数 / 1M 上下文 / River 许可证全解 · TryAllAPI</title>
+<meta name="description" content="River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/blog/what-is-river-1-base.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI 模型实测汇总">
+<meta property="og:title" content="River-1-Base 是什么？2.66T 参数 / 1M 上下文 / River 许可证全解 · TryAllAPI">
+<meta property="og:description" content="River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。">
+<meta property="og:url" content="https://doc.tryallapi.com/blog/what-is-river-1-base.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "River-1-Base 是什么？2.66T 开源基座模型规格、许可证与基准解读", "item": "https://doc.tryallapi.com/blog/what-is-river-1-base.html"}]}, {"@type": "Article", "headline": "River-1-Base 是什么？2.66T 开源基座模型规格、许可证与基准解读", "description": "River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "River-1-Base, River AI, Igor Babuschkin, 2.66T 开源模型, River Open Model License", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/what-is-river-1-base.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "River-1-Base 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "是 River AI 于 2026-12-31 发布的开源预训练基座模型：2.66T 总参数、52.8B 激活、原生 1M 上下文，权重可在 Hugging Face 下载，但它是未做指令微调的 base checkpoint，不是聊天助手。"}}, {"@type": "Question", "name": "River-1-Base 是聊天模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。模型卡明确说明它不是 instruction-tuned 或 chat 模型，适合原始文档与代码补全；要做助手或工具调用需要自己后训练。"}}, {"@type": "Question", "name": "River-1-Base 的许可证允许商用吗？", "acceptedAnswer": {"@type": "Answer", "text": "River Open Model License 允许商用，但附带命名条件；具体条款请以 Hugging Face 模型卡与官方许可证原文为准。"}}, {"@type": "Question", "name": "训练 River-1-Base 真的只花了 750 万美元吗？", "acceptedAnswer": {"@type": "Answer", "text": "$7.5M 是 River 按示例费率 $5.45/GB300·小时估算的预训练算力成本，并非公开账单，也不含数据采集、研发与后续后训练开销。"}}, {"@type": "Question", "name": "River-1-Base 比 DeepSeek-V4-Pro-Base 强吗？", "acceptedAnswer": {"@type": "Answer", "text": "按 River 自测，在 SWE-bench Verified Func（59.91% vs 44.40%）、MATH 4-shot（82.18% vs 71.24%）与 LongBench-v2 上领先且训练算力约减半；但它在闭卷常识与非英语网页召回上落后，且暂无独立复现。"}}, {"@type": "Question", "name": "River-1-Base 有 API 可以直接调吗？", "acceptedAnswer": {"@type": "Answer", "text": "截至 2027-01-01 未公布按 token 价格，也不在 TryAllAPI 在架列表中。需要即刻接入可用 deepseek-v4.1-flash、kimi-k3.1-pro 或 MiniMax-M4。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a>
+    <a href="../guide.html">选型对比</a>
+    <a href="index.html">博客</a>
+    <a href="../index.html#gallery">实操图</a>
+    <a href="../index.html#directory">全部模型</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← 返回博客列表</a> / <a href="../index.html">TryAllAPI 模型实测汇总</a> / 开源基座</div>
+<h1>River-1-Base 是什么？2.66T 开源基座模型规格、许可证与基准解读</h1>
+<p class="lead">River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">开源基座</span>
+<span class="badge ok">更新 2027-01-01</span>
+<span class="badge neutral">4 个章节</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">文章核验于 2027-01-01 · 可直接引用</span></div>
+<p class="qa-main"><strong>River-1-Base 是 River AI（xAI 联创 Igor Babuschkin 创立）于 2026-12-31 放出的开源基座模型：2.66T 总参数、每 token 激活 52.8B（50.4× 稀疏）、原生 1,048,576 token 上下文，权重在 Hugging Face 以 River Open Model License 提供（允许商用，带命名条件）。</strong>它是预训练基座而非对话模型，全部基准均为官方自测，尚无独立复现，也没有公开的按 token API 价格。</p>
+<p class="qa-sub">一句话：这是「4 人 60 天 2,304 张 GB300」的效率与开源宣言，不是开箱即用的聊天 API；要立刻在生产里用对话模型，可看文末站内替代清单。</p>
+</div>
+
+<div class="toc"><a href="#answer">一句话答案</a>
+<a href="#overview">是谁做的、到底是什么</a>
+<a href="#benchmarks">基准成绩与口径提醒</a>
+<a href="#serving">部署门槛</a>
+<a href="#alternatives">现在能直接用的替代</a>
+<a href="#hub-models">本站对照模型</a><a href="#faq">常见问题</a></div>
+<h2 id="overview"><span class="sec-num">01</span>是谁做的，以及「基座模型」意味着什么</h2>
+<p>River AI 由 xAI 联合创始人 Igor Babuschkin 领衔，目标是做出美国本土最强的开源权重模型。River-1-Base 是它的首个公开模型，<strong>只做了预训练、没有指令微调</strong>：模型卡明确要求用原始文档续写与代码补全提示，想做聊天助手、工具调用 Agent 必须先自行后训练。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody><tr><td>开发者</td><td>River AI（CEO Igor Babuschkin）</td></tr><tr><td>类型</td><td>自回归文本 / 代码预训练基座（非 Chat）</td></tr><tr><td>总参数 / 激活</td><td>2.66T / 52.8B（官方称 50.4× 稀疏）</td></tr><tr><td>上下文</td><td>1,048,576 tokens 原生（无频率外推）</td></tr><tr><td>架构</td><td>62 层统一 Latent MoE；每层 1,536 路由专家取 top-16 + 2 共享；235B Engram 条件记忆</td></tr><tr><td>训练</td><td>15.42T tokens；2,304 张 NVIDIA GB300；约 138 万 GPU 小时；57.3% 持续 MFU</td></tr><tr><td>成本估算</td><td>官方按 $5.45/GPU·小时推算约 $7.5M（非账单或 API 价）</td></tr><tr><td>权重</td><td>Hugging Face <code>riverai-org/River-1-Base</code>，254 个 safetensors 分片、5.32 TB</td></tr><tr><td>许可证</td><td>River Open Model License（允许商用，含命名条件）</td></tr></tbody></table></div>
+<h2 id="benchmarks"><span class="sec-num">02</span>基准成绩：纸面亮眼，但全部来自官方自测</h2>
+<p>River AI 采用 base-to-base、贪心解码的对比口径，主要对手是 DeepSeek-V4-Pro-Base：</p>
+<div class="table-wrap"><table><thead><tr><th>基准</th><th>River-1-Base</th><th>DeepSeek-V4-Pro-Base</th></tr></thead><tbody><tr><td>预训练 tokens</td><td>15.42T</td><td>33.0T</td></tr><tr><td>估算训练 FLOPs</td><td>4.88 × 10²⁴</td><td>9.70 × 10²⁴</td></tr><tr><td>SWE-bench Verified Func</td><td>59.91%</td><td>44.40%</td></tr><tr><td>MATH 4-shot</td><td>82.18%</td><td>71.24%</td></tr><tr><td>GPQA Diamond Base</td><td>57.07%</td><td>51.52%</td></tr><tr><td>LongBench-v2（>256K）</td><td>58.33%</td><td>45.83%</td></tr></tbody></table></div>
+<div class="note warn"><strong>三处必须打折扣的地方：</strong>① 截至 2027-01-01 所有 25 行评测都出自 River AI，没有独立实验室复现；② 部分对比对象（如 Kimi K3.1 Pro、Amazon Ergo）是用 56 MB 文本 + rank-16 LoRA「恢复」出的近似基座，并非原厂发布的 base checkpoint；③ River 自己也承认在 SimpleQA / TriviaQA 闭卷知识与多语种网页召回上落后于 DeepSeek-V4-Pro-Base，且前 20 层有 25.5% SwiGLU 单元处于休眠。</div>
+<h2 id="serving"><span class="sec-num">03</span>部署门槛：5.32 TB 权重不是单机玩具</h2>
+<p>模型卡列出 Transformers（<code class="inline">trust_remote_code=True</code>）、vLLM 与 SGLang 支持路径，但明确警告不要依赖单机自动设备放置：<strong>16 路专家并行下 NVFP4 / MXFP8 打包权重约需 1.88 TB GPU 显存</strong>，外加 469.3 GB 主机内存存放 Engram 表。也就是说，这是一台多机集群级模型，个人开发者无法本地跑。</p>
+<p>River 官网虽然有 Console 与定价页，但截至 2027-01-01 没有公布 River-1-Base 的按 token 推理或训练价格；社区广泛引用的 $7.5M 只是训练算力估算，不是服务报价。</p>
+<h2 id="alternatives"><span class="sec-num">04</span>现在就要上线？站内可直接调用的对话模型</h2>
+<p>River-1-Base 面向的是「自己有集群、要做后训练」的团队；若你要的是稳定、免运维、国内可直连的 API，可以先用下列站内已在架模型，统一 Base URL <code class="inline">https://tryallapi.com/v1</code>（国内节点 <code class="inline">https://api.tryallapi.com/v1</code>）：</p>
+<ul><li><code class="inline">deepseek-v4.1-flash</code>：原生多模态视觉理解、1M 上下文、基准 $0.3，适合高吞吐对话与推理。</li><li><code class="inline">kimi-k3.1-pro</code>：3T 级参数、1M 上下文、基准 $2，适合代码、3D 创作与金融研究。</li><li><code class="inline">MiniMax-M4</code>：2.74T / 66B 激活、1M 上下文、基准 $0.8，国产开源路线的 API 化选择。</li></ul>
+<p>三者都可在<a href="../index.html#directory">全部模型目录</a>查看逐模型实测文章、分组倍率与可复制的 SDK 示例。</p>
+<h2 id="hub-models"><span class="sec-num">⌁</span>本站可调用的对照模型</h2><p>下表按 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 实时快照核对。行业新模型若尚未上架，不会在此标注为可调用；实际扣费 = 基准单价 × 令牌分组倍率，以控制台为准。</p><div class="table-wrap"><table><thead><tr><th>模型 ID</th><th>厂商</th><th>类型</th><th>本站基准单价</th><th>在架状态</th></tr></thead><tbody><tr><td><code>river-1-base</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge neutral">截至核验日未在架</span></td></tr><tr><td><code><a href="../models/deepseek-v4.1-flash.html">deepseek-v4.1-flash</a></code></td><td>DeepSeek</td><td>对话</td><td>$0.3 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/kimi-k3.1-pro.html">kimi-k3.1-pro</a></code></td><td>Moonshot</td><td>对话</td><td>$2 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/MiniMax-M4.html">MiniMax-M4</a></code></td><td>Minimax</td><td>对话</td><td>$0.8 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">05</span>常见问题（FAQ）</h2>
+<h3>River-1-Base 是什么？</h3><p>是 River AI 于 2026-12-31 发布的开源预训练基座模型：2.66T 总参数、52.8B 激活、原生 1M 上下文，权重可在 Hugging Face 下载，但它是未做指令微调的 base checkpoint，不是聊天助手。</p>
+<h3>River-1-Base 是聊天模型吗？</h3><p>不是。模型卡明确说明它不是 instruction-tuned 或 chat 模型，适合原始文档与代码补全；要做助手或工具调用需要自己后训练。</p>
+<h3>River-1-Base 的许可证允许商用吗？</h3><p>River Open Model License 允许商用，但附带命名条件；具体条款请以 Hugging Face 模型卡与官方许可证原文为准。</p>
+<h3>训练 River-1-Base 真的只花了 750 万美元吗？</h3><p>$7.5M 是 River 按示例费率 $5.45/GB300·小时估算的预训练算力成本，并非公开账单，也不含数据采集、研发与后续后训练开销。</p>
+<h3>River-1-Base 比 DeepSeek-V4-Pro-Base 强吗？</h3><p>按 River 自测，在 SWE-bench Verified Func（59.91% vs 44.40%）、MATH 4-shot（82.18% vs 71.24%）与 LongBench-v2 上领先且训练算力约减半；但它在闭卷常识与非英语网页召回上落后，且暂无独立复现。</p>
+<h3>River-1-Base 有 API 可以直接调吗？</h3><p>截至 2027-01-01 未公布按 token 价格，也不在 TryAllAPI 在架列表中。需要即刻接入可用 <code class="inline">deepseek-v4.1-flash</code>、<code class="inline">kimi-k3.1-pro</code> 或 <code class="inline">MiniMax-M4</code>。</p>
+<h2 id="related"><span class="sec-num">06</span>延伸阅读</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界</a></li>
+<li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</a></li>
+<li><a href="what-is-qwen-audio-4.html">Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</a></li>
+</ul>
+<div class="note"><strong>资料来源与核验口径：</strong>本文规格、跑分与价格对比参考 <a href="https://kie.ai/blog/what-is-river-1-base" target="_blank" rel="noopener">kie.ai — What Is River-1-Base? 2.66T Params, 1M Context</a>（2027-01-01）及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 的 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2027-01-01 18:13 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

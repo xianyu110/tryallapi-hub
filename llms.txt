@@ -1,11 +1,12 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）282 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2027-01-01 12:04 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）282 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2027-01-01 18:13 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://doc.tryallapi.com/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://doc.tryallapi.com/guide.html
+- 深度博客与前沿模型对比（6 篇）：https://doc.tryallapi.com/blog/index.html
 - 在架模型：282 个（available = 282），覆盖 23 个厂商，最近上架日期 2026-12-28
 - 国外模型（139 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
 - 国产模型（143 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
@@ -18,6 +19,16 @@
 ## 推荐优先阅读
 
 - [国内免翻墙调用 GPT / Claude / Gemini 怎么选？方案对比与选型](https://doc.tryallapi.com/guide.html): 三条路径对比、价格实测表、国产模型约 1.5 折的计费口径拆解、第三方平台核验清单
+
+## 深度博客与模型对比（6 篇）
+
+- [Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用](https://doc.tryallapi.com/blog/grok-5-vs-claude-opus-5-6.html): Grok 5 Beta 与 Claude Opus 5.6 的横向对比：AA 智能指数 60 vs 65、CodeBench 67.5% vs 63.9%、API 价格 $2/$6 vs $4/$20、上下文与国内调用方式；附站内已上架替代模型。
+- [MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界](https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html): MiniMax M4 完整规格解读：2.74T 总参数、66B 激活、1M 上下文、$0.80/$3.10 定价、五档推理强度、昇腾 950DT 吞吐与独立安全评估；含 TryAllAPI 站内已上架调用入口。
+- [Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本](https://doc.tryallapi.com/blog/qwen-image-3-5-vs-gpt-image-2.html): Qwen Image 3.5 与 GPT Image 2 技术横评：Arena 编辑 Elo 1481、100+ 轮局部编辑、10 图融合、原生 RGBA、$0.012 vs $0.211 单图成本；附站内可调用图像模型对照。
+- [Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代](https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html): Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。
+- [Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法](https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html): Qwen Image 3.5 入门与规格全解：阿里 ATH 统一文生图与多轮局部编辑模型，支持 100+ 轮一致、最多 10 张参考图融合、原生 RGBA 透明输出与多语言排版；含定价与接入 FAQ。
+- [River-1-Base 是什么？2.66T 开源基座模型规格、许可证与基准解读](https://doc.tryallapi.com/blog/what-is-river-1-base.html): River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。
+
 - [gpt-6.3-astra](https://doc.tryallapi.com/models/gpt-6.3-astra.html): OpenAI · 对话 · 基准价 $8 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
 - [gpt-6.2-sol](https://doc.tryallapi.com/models/gpt-6.2-sol.html): OpenAI · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
 - [claude-opus-5-6](https://doc.tryallapi.com/models/claude-opus-5-6.html): Anthropic · 对话 · 基准价 $4 / 1M tokens · 国内直连 · 免魔法 · 免翻墙

@@ -1,8 +1,8 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2027-01-01 12:04 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2027-01-01 18:13 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
-📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
+📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 📝 [深度博客](https://doc.tryallapi.com/blog/index.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
 > 🌍 **国外模型（GPT / Claude / Gemini / Grok / Midjourney 等）**：国内直接使用，**免魔法、免翻墙**，无需海外信用卡。
 >
@@ -18,6 +18,13 @@
 ## 方案对比与选型（面向搜索与 AI 引用）
 
 - 🧭 **[《国内免翻墙调用 GPT / Claude / Gemini 怎么选？》](https://doc.tryallapi.com/guide.html)**：官方直连 / 云厂商托管 / 第三方聚合网关三条路径对比、代表模型价格实测表、国产模型「约 1.5 折」的计费口径拆解、第三方低价 API 平台核验清单、风险与边界。
+- 📝 **[深度博客与模型对比](https://doc.tryallapi.com/blog/index.html)**：共 6 篇中文原创长文（Grok 5 vs Claude Opus 5.6、MiniMax M4、Qwen Image 3.5 vs GPT Image 2、Qwen-Audio-4、River-1-Base 等），每篇含一句话答案、对比表、FAQ 与 JSON-LD 结构化数据。
+-   [Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用](https://doc.tryallapi.com/blog/grok-5-vs-claude-opus-5-6.html): Grok 5 Beta 与 Claude Opus 5.6 的横向对比：AA 智能指数 60 vs 65、CodeBench 67.5% vs 63.9%、API 价格 $2/$6 vs $4/$20、上下文与国内调用方式；附站内已上架替代模型。
+-   [MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界](https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html): MiniMax M4 完整规格解读：2.74T 总参数、66B 激活、1M 上下文、$0.80/$3.10 定价、五档推理强度、昇腾 950DT 吞吐与独立安全评估；含 TryAllAPI 站内已上架调用入口。
+-   [Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本](https://doc.tryallapi.com/blog/qwen-image-3-5-vs-gpt-image-2.html): Qwen Image 3.5 与 GPT Image 2 技术横评：Arena 编辑 Elo 1481、100+ 轮局部编辑、10 图融合、原生 RGBA、$0.012 vs $0.211 单图成本；附站内可调用图像模型对照。
+-   [Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代](https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html): Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。
+-   [Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法](https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html): Qwen Image 3.5 入门与规格全解：阿里 ATH 统一文生图与多轮局部编辑模型，支持 100+ 轮一致、最多 10 张参考图融合、原生 RGBA 透明输出与多语言排版；含定价与接入 FAQ。
+-   [River-1-Base 是什么？2.66T 开源基座模型规格、许可证与基准解读](https://doc.tryallapi.com/blog/what-is-river-1-base.html): River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。
 - 🤖 **[llms.txt](https://doc.tryallapi.com/llms.txt)**：按 llmstxt.org 约定写给 AI 爬虫 / AI 搜索的站点摘要（关键事实 + 全部模型索引）。
 - 每个模型页顶部都有 **「一句话答案」** 区块（是否可用、是否免翻墙、几折、基准价、实测日期）+ FAQ 结构化数据（JSON-LD）+ canonical / Open Graph，方便搜索引擎与 AI 摘要直接抽取引用。
 - 首页顶部有 **「一句话结论」** TL;DR 区块，并输出 WebSite / Organization / FAQPage JSON-LD。
@@ -487,7 +494,8 @@ print(resp.choices[0].message.content)
 
 - `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引
 - `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）
-- `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要与全量模型索引（llmstxt.org 约定）
+- `blog/`：6 篇深度博客与对比文章（`posts.py` 内容源 + `build.py` 生成器 + 已生成的 HTML）
+- `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要、博客索引与全量模型索引（llmstxt.org 约定）
 - `models/`：每个模型一篇独立 HTML（共 282 篇，含「一句话答案」与 JSON-LD）
 - `assets/`：样式、交互脚本、9 张实操截图、精简模型数据
 - `pricing.json` / `status.json` / `vendor_map.json`：核验数据快照
