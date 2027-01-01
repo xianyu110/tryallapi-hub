@@ -2999,14 +2999,14 @@
   "tags": "对话,识图,1M",
   "price": 0.25,
   "unit": "1M_tokens",
-  "groups": 2,
+  "groups": 3,
   "created": 1772601526,
   "file": "gemini-3.1-flash-lite-preview.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "19.8"
+  "fold": "13.2"
  },
  {
   "name": "speech-2.6-hd",
