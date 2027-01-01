@@ -203,15 +203,17 @@ def rewrite_links(text, lang):
     return text
 
 
-def shell(title, body, desc, canonical, extra_head="", og_type="article", lang="zh", other_url=None):
+def shell(title, body, desc, canonical, extra_head="", og_type="article", lang="zh", other_url=None, x_default=None):
     c = I18N[lang]
     base = "../" * c["depth"]
     if other_url is None:
         other_url = (SITE_ROOT + "/en/blog/index.html") if lang == "zh" else (SITE_ROOT + "/blog/index.html")
+    if x_default is None:
+        x_default = SITE_ROOT + "/blog/index.html"
     alt_links = (
         '<link rel="alternate" hreflang="' + c["lang"] + '" href="' + e(canonical) + '">\n'
         '<link rel="alternate" hreflang="' + I18N[c["other_lang"]]["lang"] + '" href="' + e(other_url) + '">\n'
-        '<link rel="alternate" hreflang="x-default" href="' + e(SITE_ROOT + "/blog/index.html") + '">'
+        '<link rel="alternate" hreflang="x-default" href="' + e(x_default) + '">'
     )
     nav_html = "".join('<a href="' + e(href) + '">' + e(label) + '</a>' for href, label in c["nav"])
     return '''<!DOCTYPE html>
@@ -389,7 +391,8 @@ def build_post(post, all_posts, lang):
             ]},
         ],
     }
-    return shell(seo_title, "\n".join(parts), desc, url, jsonld_script(schema), og_type="article", lang=lang, other_url=other_url)
+    return shell(seo_title, "\n".join(parts), desc, url, jsonld_script(schema), og_type="article",
+                 lang=lang, other_url=other_url, x_default=SITE_ROOT + "/blog/" + slug + ".html")
 
 
 def build_index(all_posts, lang):
