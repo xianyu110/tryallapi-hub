@@ -1,12 +1,13 @@
 # TryAllAPI 全模型实测汇总
 
-> 实地核验 TryAllAPI（第三方 API 聚合平台）282 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2027-01-01 18:13 GMT+8。
+> 实地核验 TryAllAPI（第三方 API 聚合平台）282 个在架模型的静态资料站：逐模型实测文章、价格与令牌分组、接入代码与真实浏览器截图。国外模型国内直连、免魔法免翻墙；国产模型按官网「充值 1:1 对应美元额度」口径约官方 1.5 折。数据核验于 2027-01-01 18:30 GMT+8。
 
 ## 关键事实
 
 - 站点主页：https://doc.tryallapi.com/
 - 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：https://doc.tryallapi.com/guide.html
-- 深度博客与前沿模型对比（6 篇）：https://doc.tryallapi.com/blog/index.html
+- 深度博客与前沿模型对比（中文 11 篇）：https://doc.tryallapi.com/blog/index.html
+- English blog & model comparison guides (11 articles, reciprocal hreflang): https://doc.tryallapi.com/en/blog/index.html
 - 在架模型：282 个（available = 282），覆盖 23 个厂商，最近上架日期 2026-12-28
 - 国外模型（139 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号
 - 国产模型（143 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定
@@ -20,7 +21,7 @@
 
 - [国内免翻墙调用 GPT / Claude / Gemini 怎么选？方案对比与选型](https://doc.tryallapi.com/guide.html): 三条路径对比、价格实测表、国产模型约 1.5 折的计费口径拆解、第三方平台核验清单
 
-## 深度博客与模型对比（6 篇）
+## 深度博客与模型对比（11 篇）
 
 - [Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用](https://doc.tryallapi.com/blog/grok-5-vs-claude-opus-5-6.html): Grok 5 Beta 与 Claude Opus 5.6 的横向对比：AA 智能指数 60 vs 65、CodeBench 67.5% vs 63.9%、API 价格 $2/$6 vs $4/$20、上下文与国内调用方式；附站内已上架替代模型。
 - [MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界](https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html): MiniMax M4 完整规格解读：2.74T 总参数、66B 激活、1M 上下文、$0.80/$3.10 定价、五档推理强度、昇腾 950DT 吞吐与独立安全评估；含 TryAllAPI 站内已上架调用入口。
@@ -28,6 +29,25 @@
 - [Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代](https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html): Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。
 - [Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法](https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html): Qwen Image 3.5 入门与规格全解：阿里 ATH 统一文生图与多轮局部编辑模型，支持 100+ 轮一致、最多 10 张参考图融合、原生 RGBA 透明输出与多语言排版；含定价与接入 FAQ。
 - [River-1-Base 是什么？2.66T 开源基座模型规格、许可证与基准解读](https://doc.tryallapi.com/blog/what-is-river-1-base.html): River-1-Base 全解：River AI 发布的 2.66T 总参数、52.8B 激活、原生 1M 上下文开源基座模型；含 15.42T token 训练、$7.5M 估算、SWE-bench 59.91% 与许可证 caveat。
+- [Claude Opus 5.6 vs GPT-6.3 Astra API：价格、原生协议与编码 Agent 实测](https://doc.tryallapi.com/blog/claude-opus-5-6-vs-gpt-6-3-astra-api.html): 两款 2026 年 12 月旗舰编码模型的 API 横向对比：原生 Messages / Responses 协议、每百万 tokens 单价与缓存成本、月度重度仓库重构账单、工具调用限制，以及站内可直连入口。
+- [可灵 4.5 vs 4.0 vs 3.0 API 对比：45 秒长镜头、4K HDR 与每秒成本](https://doc.tryallapi.com/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html): 三代可灵视频 API 横向拆解：4.5 单次 3–45 秒与 26 语种对白、4.0 原生 4K 10-bit HDR 与 15 路参考、3.0 最低每秒单价；附 7 天 P50/P90 延迟表与站内可调用版本。
+- [Nano Banana 3 vs GPT Image 2.6 API：按张计费 vs Token 计费与 8K 对比](https://doc.tryallapi.com/blog/nano-banana-3-vs-gpt-image-2-6-api.html): Google Nano Banana 3 与 OpenAI GPT Image 2.6 图像 API 全维度对比：固定按张价 $0.02–$0.09、Flare/Sunburst Token 计费、7 天 P50 延迟 53s vs 25s、14 张参考图、原生 8K 与 RGBA 分层。
+- [Gemini 3.8 Flash 是什么？1M 上下文、$0.75/$3.75 定价与国内调用](https://doc.tryallapi.com/blog/what-is-gemini-3-8-flash.html): Google Gemini 3.8 Flash 完整解读：稳定模型 ID gemini-3.8-flash、1,048,576 token 上下文、65,536 输出、多模态输入、$0.75/$3.75 发布价、DeepSWE 1.1 73.7% 与 AA 指数 59；附站内可直连入口。
+- [Claude Fable 5.1 是什么？Mythos 级定位、$10/$50 定价与缓存降价 75%](https://doc.tryallapi.com/blog/what-is-claude-fable-5-1.html): Anthropic Mythos 级模型 Claude Fable 5.1 解读：模型 ID claude-fable-5-1、1M 上下文、128K 输出、$10/$50 定价与缓存读降价 75%、Terminal-Bench 4.0 55.8%，以及站内直连入口。
+
+## English Blog & Model Guides (11 articles)
+
+- [Grok 5 vs Claude Opus 5.6: Benchmarks, API Pricing & How to Call It in China](https://doc.tryallapi.com/en/blog/grok-5-vs-claude-opus-5-6.html): Head-to-head comparison of Grok 5 Beta and Claude Opus 5.6: AA Intelligence Index 60 vs 65, CodeBench 67.5% vs 63.9%, API pricing $2/$6 vs $4/$20 per 1M tokens, context limits, and available alternatives.
+- [MiniMax M4 Deep Dive: 2.74T Parameters, 1M Context & Real API Limits](https://doc.tryallapi.com/en/blog/minimax-m4-deep-dive.html): Complete MiniMax M4 breakdown: 2.74T total / 66B active parameters, 1M context, $0.80/$3.10 pricing, five reasoning effort levels, Ascend 950DT throughput, independent safety evaluation, and live API access.
+- [Qwen Image 3.5 vs GPT Image 2: Multi-Turn Editing, RGBA & Cost](https://doc.tryallapi.com/en/blog/qwen-image-3-5-vs-gpt-image-2.html): Technical comparison of Qwen Image 3.5 and GPT Image 2: Arena editing Elo 1481, 100+ turn local edits, 10-image fusion, native RGBA transparency, $0.012 vs ~$0.211 per image, and callable live alternatives.
+- [What Is Qwen-Audio-4? Live, ASR & TTS Specs and China Alternatives](https://doc.tryallapi.com/en/blog/what-is-qwen-audio-4.html): Qwen-Audio-4 explained: full-duplex Live ($0.039/min), 153-language ASR (1.58% AA-WER, #1) and 138-language TTS (#1 English voice arena), with closed API only and live TryAllAPI alternatives.
+- [What Is Qwen Image 3.5? Unified Visual Model Specs, Pricing & API](https://doc.tryallapi.com/en/blog/what-is-qwen-image-3-5.html): Qwen Image 3.5 explained: Alibaba ATH's unified text-to-image and multi-turn local editing model with 100+ turn consistency, up to 10 reference images, native RGBA transparency and multilingual typography.
+- [What Is River-1-Base? 2.66T Open Base Model Specs, License & Benchmarks](https://doc.tryallapi.com/en/blog/what-is-river-1-base.html): River-1-Base explained: River AI's 2.66T-total / 52.8B-active open base model with native 1M context, 15.42T training tokens, $7.5M compute estimate, SWE-bench 59.91% and license caveats.
+- [Claude Opus 5.6 vs GPT-6.3 Astra API: Pricing, Native Protocols & Coding Agents](https://doc.tryallapi.com/en/blog/claude-opus-5-6-vs-gpt-6-3-astra-api.html): Compare Claude Opus 5.6 and GPT-6.3 Astra: native Messages vs Responses wire protocols, per-1M-token pricing, cache costs, monthly coding workload math, tool-calling limits and live China API access.
+- [Kling 4.5 vs 4.0 vs 3.0 API: 45s Shots, 4K HDR & Per-Second Cost](https://doc.tryallapi.com/en/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html): Compare three generations of Kling video APIs: 4.5's 3–45s shots and 26-language dialogue, 4.0's native 4K 10-bit HDR and 15 references, 3.0's lowest per-second cost, plus 7-day P50/P90 latency and live models.
+- [Nano Banana 3 vs GPT Image 2.6 API: Flat Per-Image vs Token Billing](https://doc.tryallapi.com/en/blog/nano-banana-3-vs-gpt-image-2-6-api.html): Google Nano Banana 3 vs OpenAI GPT Image 2.6: flat $0.02–$0.09 per-image pricing vs Flare/Sunburst token billing, 7-day P50 53s vs 25s, 14 reference images, native 8K and RGBA layers.
+- [What Is Gemini 3.8 Flash? 1M Context, $0.75/$3.75 Pricing & API Access](https://doc.tryallapi.com/en/blog/what-is-gemini-3-8-flash.html): Google Gemini 3.8 Flash explained: stable model ID gemini-3.8-flash, 1,048,576-token context, 65,536 output, multimodal inputs, $0.75/$3.75 launch pricing, DeepSWE 1.1 73.7% and AA Index 59.
+- [What Is Claude Fable 5.1? Mythos-Class Pricing, Cache Cut & Agent Benchmarks](https://doc.tryallapi.com/en/blog/what-is-claude-fable-5-1.html): Anthropic's Mythos-class Claude Fable 5.1 explained: model ID claude-fable-5-1, 1M context, 128K output, unchanged $10/$50 pricing with 75% cheaper cache reads, Terminal-Bench 4.0 55.8% and live access.
 
 - [gpt-6.3-astra](https://doc.tryallapi.com/models/gpt-6.3-astra.html): OpenAI · 对话 · 基准价 $8 / 1M tokens · 国内直连 · 免魔法 · 免翻墙
 - [gpt-6.2-sol](https://doc.tryallapi.com/models/gpt-6.2-sol.html): OpenAI · 对话 · 基准价 $2 / 1M tokens · 国内直连 · 免魔法 · 免翻墙

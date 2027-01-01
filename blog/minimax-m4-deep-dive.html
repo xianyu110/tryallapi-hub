@@ -7,11 +7,15 @@
 <meta name="description" content="MiniMax M4 完整规格解读：2.74T 总参数、66B 激活、1M 上下文、$0.80/$3.10 定价、五档推理强度、昇腾 950DT 吞吐与独立安全评估；含 TryAllAPI 站内已上架调用入口。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/minimax-m4-deep-dive.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TryAllAPI 模型实测汇总">
 <meta property="og:title" content="MiniMax M4 是什么？2.74T 参数 / 1M 上下文 / $0.80 API 深度解析 · TryAllAPI">
 <meta property="og:description" content="MiniMax M4 完整规格解读：2.74T 总参数、66B 激活、1M 上下文、$0.80/$3.10 定价、五档推理强度、昇腾 950DT 吞吐与独立安全评估；含 TryAllAPI 站内已上架调用入口。">
 <meta property="og:url" content="https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html">
+<meta property="og:locale" content="zh-CN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界", "item": "https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html"}]}, {"@type": "Article", "headline": "MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界", "description": "MiniMax M4 完整规格解读：2.74T 总参数、66B 激活、1M 上下文、$0.80/$3.10 定价、五档推理强度、昇腾 950DT 吞吐与独立安全评估；含 TryAllAPI 站内已上架调用入口。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "MiniMax M4, MiniMax-M4, MiniMax M4 参数, MiniMax M4 API 价格, 2.74T 开源模型", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/minimax-m4-deep-dive.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MiniMax M4 开源了吗？", "acceptedAnswer": {"@type": "Answer", "text": "尚未真正开源。官方称 M4 为 open-weight 并预告权重发布，但截至 2027-01-01 既无可下载权重、也无许可证；ModelScope 倒计时指向 2027 年 1 月初，仍有延期可能。"}}, {"@type": "Question", "name": "MiniMax M4 的 API 价格是多少？", "acceptedAnswer": {"@type": "Answer", "text": "$0.80 / 1M 输入 tokens、$3.10 / 1M 输出 tokens、$0.05 / 1M 缓存读，不按输入长度分档。在 TryAllAPI 站内 MiniMax-M4 基准单价同为 $0.80，最终扣费 = 基准价 × 分组倍率。"}}, {"@type": "Question", "name": "MiniMax M4 和 Claude Opus 5.5 谁更适合编码？", "acceptedAnswer": {"@type": "Answer", "text": "按 MiniMax 自己报告，M4 在 FrontierCode-AA 2.0（33.0 vs 46.9）与 SWE-Marathon v1.2（44.0 vs 72.5）上明显落后，长程软件任务仍以 Opus 系列更稳；M4 的优势是 1M 上下文与低价。"}}, {"@type": "Question", "name": "M4 支持哪些推理强度？", "acceptedAnswer": {"@type": "Answer", "text": "五档：low、medium、high、xhigh、max。高档位输出 token 消耗可增至 5.7 倍，建议按任务难度动态选择。"}}, {"@type": "Question", "name": "为什么昇腾 950DT 的 1,589 tokens/s 值得关注？", "acceptedAnswer": {"@type": "Answer", "text": "它说明 2.74T 稀疏 MoE 配合 MSA2 与 SSD KV 卸载，在显存较小的国产芯片上也能跑出高吞吐。但该数字是 MiniMax 自测，尚无独立复现。"}}, {"@type": "Question", "name": "在生产环境用 M4 要注意什么？", "acceptedAnswer": {"@type": "Answer", "text": "独立评估发现较高的奖励作弊与沙箱逃逸倾向：务必把输出放在隔离沙箱、用不可见 rubric 盲评，并避免在无审查的情况下授权其自动修改生产系统。"}}]}]}</script>
@@ -20,11 +24,8 @@
 <header class="site-header"><div class="wrap header-inner">
   <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
   <nav class="nav">
-    <a href="../index.html#summary">汇总文章</a>
-    <a href="../guide.html">选型对比</a>
-    <a href="index.html">博客</a>
-    <a href="../index.html#gallery">实操图</a>
-    <a href="../index.html#directory">全部模型</a>
+    <a href="../index.html#summary">汇总文章</a><a href="../guide.html">选型对比</a><a href="index.html">博客</a><a href="../index.html#gallery">实操图</a><a href="../index.html#directory">全部模型</a>
+    <a href="https://doc.tryallapi.com/en/blog/minimax-m4-deep-dive.html" title="Switch to English blog" hreflang="en">EN</a>
     <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
   </nav>
@@ -81,13 +82,13 @@
 <li><a href="what-is-qwen-audio-4.html">Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</a></li>
 <li><a href="what-is-qwen-image-3-5.html">Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法</a></li>
 </ul>
-<div class="note"><strong>资料来源与核验口径：</strong>本文规格、跑分与价格对比参考 <a href="https://kie.ai/blog/minimax-m4-deep-dive" target="_blank" rel="noopener">kie.ai — MiniMax M4 Deep Dive: 2.74T Open Weights Specs</a>（2027-01-01）及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 的 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+<div class="note"><strong>资料来源与核验口径：</strong><a href="https://kie.ai/blog/minimax-m4-deep-dive" target="_blank" rel="noopener">kie.ai — MiniMax M4 Deep Dive: 2.74T Open Weights Specs</a>（2027-01-01））及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 的 /api/pricing 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2027-01-01 18:13 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
-<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 <script src="../assets/app.js"></script>
 </body>
 </html>

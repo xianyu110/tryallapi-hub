@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Claude Fable 5.1? Specs, $10/$50 Pricing &amp; API · TryAllAPI</title>
+<meta name="description" content="Anthropic&#x27;s Mythos-class Claude Fable 5.1 explained: model ID claude-fable-5-1, 1M context, 128K output, unchanged $10/$50 pricing with 75% cheaper cache reads, Terminal-Bench 4.0 55.8% and live access.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/en/blog/what-is-claude-fable-5-1.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/what-is-claude-fable-5-1.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/what-is-claude-fable-5-1.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI Verified Model Hub">
+<meta property="og:title" content="What Is Claude Fable 5.1? Specs, $10/$50 Pricing &amp; API · TryAllAPI">
+<meta property="og:description" content="Anthropic&#x27;s Mythos-class Claude Fable 5.1 explained: model ID claude-fable-5-1, 1M context, 128K output, unchanged $10/$50 pricing with 75% cheaper cache reads, Terminal-Bench 4.0 55.8% and live access.">
+<meta property="og:url" content="https://doc.tryallapi.com/en/blog/what-is-claude-fable-5-1.html">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI Verified Model Hub", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://doc.tryallapi.com/en/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "What Is Claude Fable 5.1? Mythos-Class Pricing, Cache Cut & Agent Benchmarks", "item": "https://doc.tryallapi.com/en/blog/what-is-claude-fable-5-1.html"}]}, {"@type": "Article", "headline": "What Is Claude Fable 5.1? Mythos-Class Pricing, Cache Cut & Agent Benchmarks", "description": "Anthropic's Mythos-class Claude Fable 5.1 explained: model ID claude-fable-5-1, 1M context, 128K output, unchanged $10/$50 pricing with 75% cheaper cache reads, Terminal-Bench 4.0 55.8% and live access.", "inLanguage": "en", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Claude Fable 5.1, claude-fable-5-1, Claude Fable 5.1 pricing, Mythos-class model, Claude Fable 5.1 API", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/en/blog/what-is-claude-fable-5-1.html"}, "author": {"@type": "Organization", "name": "TryAllAPI Verified Model Hub"}, "publisher": {"@type": "Organization", "name": "TryAllAPI Verified Model Hub"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Claude Fable 5.1?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic's Mythos-class incremental upgrade launched 2026-09-01 with ID claude-fable-5-1, 1M context, 128K output, adaptive thinking and a focus on long-horizon reasoning and agentic coding."}}, {"@type": "Question", "name": "How much does Claude Fable 5.1 cost?", "acceptedAnswer": {"@type": "Answer", "text": "Headline rates match Fable 5 at $10 per 1M input tokens and $50 per 1M output tokens, while API cache reads fall 75% to $0.25 per 1M tokens."}}, {"@type": "Question", "name": "What changed between Fable 5 and Fable 5.1?", "acceptedAnswer": {"@type": "Answer", "text": "Cache reads are 75% cheaper and agentic results improve sharply: Terminal-Bench-Science 0.1 rose from 24.7% to 52.6% and Terminal-Bench 4.0 from 42.0% to 55.8%, with better independent task continuation and explicit \"stuck\" signaling."}}, {"@type": "Question", "name": "What does Mythos-class mean?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic's top capability tier above Opus; the unrestricted Mythos 5 variant is gated while public Fable variants ship with safety classifiers."}}, {"@type": "Question", "name": "Any Claude Code caveats for Fable 5.1?", "acceptedAnswer": {"@type": "Answer", "text": "New API accounts enforce thinking-block consistency against the original system prompt, tools and message history; editing upstream context can error, so consider non-strict mode if you rewrite prompts mid-session."}}, {"@type": "Question", "name": "Can I call it through TryAllAPI from China?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. claude-fable-5-1 is live in the 2027-01-01 snapshot at a $10/1M base price via https://tryallapi.com/v1; final charge depends on your token-group multiplier."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../../index.html"><span class="logo-mark">TA</span>TryAllAPI Verified Model Hub</a>
+  <nav class="nav">
+    <a href="../../index.html#summary">Overview (ZH)</a><a href="../../guide.html">Guide (ZH)</a><a href="index.html">Blog (EN)</a><a href="../../index.html#gallery">Screenshots (ZH)</a><a href="../../index.html#directory">All Models (ZH)</a>
+    <a href="https://doc.tryallapi.com/blog/what-is-claude-fable-5-1.html" title="切换到中文博客" hreflang="zh-CN">中文</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">Model Plaza ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Toggle theme">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← Back to blog index</a> / <a href="../../index.html">TryAllAPI Verified Model Hub</a> / Model Deep Dive</div>
+<h1>What Is Claude Fable 5.1? Mythos-Class Pricing, Cache Cut &amp; Agent Benchmarks</h1>
+<p class="lead">Anthropic&#x27;s Mythos-class Claude Fable 5.1 explained: model ID claude-fable-5-1, 1M context, 128K output, unchanged $10/$50 pricing with 75% cheaper cache reads, Terminal-Bench 4.0 55.8% and live access.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">Model Deep Dive</span>
+<span class="badge ok">Updated 2027-01-01</span>
+<span class="badge neutral">3 sections</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">TL;DR Answer</span><span class="qa-src">Verified 2027-01-01 · citable</span></div>
+<p class="qa-main"><strong>Claude Fable 5.1 is Anthropic's incremental Mythos-class upgrade launched 2026-09-01 under model ID <code class="inline">claude-fable-5-1</code>: unchanged $10 / $50 per 1M tokens headline pricing, but API cache reads cut 75% from $1 to $0.25 per 1M tokens, with a 1M context, 128K max output and a focus on long-horizon agents.</strong> The model is live on TryAllAPI at a $10/1M base price.</p>
+<p class="qa-sub">In short: built for difficult, long-running autonomous coding and research agents; for cost-sensitive workloads start with Opus 5.6 or Sonnet 5.6.</p>
+</div>
+
+<div class="toc"><a href="#answer">TL;DR Answer</a>
+<a href="#specs">Specs &amp; tier</a>
+<a href="#bench">Benchmarks &amp; cache economics</a>
+<a href="#access">Access &amp; guidance</a>
+<a href="#hub-models">Live Models on This Site</a><a href="#faq">FAQ</a></div>
+<h2 id="specs"><span class="sec-num">01</span>Specs and Positioning: What &quot;Mythos-Class&quot; Means</h2>
+<p>Anthropic introduced the Mythos tier on 2026-06-09: the fully unrestricted variant (Mythos 5) is gated, while the public variant (Fable 5) ships with safety classifiers on top. Fable 5.1 inherits that framing above the Opus line as an incremental capability upgrade on the same base family, not a fresh pretrain.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Claude Fable 5.1</th></tr></thead><tbody><tr><td>Model ID</td><td><code>claude-fable-5-1</code></td></tr><tr><td>Tier / launch</td><td>Mythos-class / 2026-09-01</td></tr><tr><td>Context / max output</td><td>1,000,000 tokens / 128,000 tokens</td></tr><tr><td>Thinking</td><td>Adaptive thinking with adjustable effort</td></tr><tr><td>Input / output price</td><td>$10 / $50 per 1M tokens (unchanged from Fable 5)</td></tr><tr><td>Cache read price</td><td><strong>$0.25 / 1M tokens</strong> (down from $1, -75%)</td></tr><tr><td>Channels</td><td>Anthropic API, Claude Platform, Claude Code, Cursor</td></tr></tbody></table></div>
+<div class="note warn"><strong>API behavior change:</strong> new Fable 5.1 API accounts verify that thinking blocks are returned with the same system prompt, tools and preceding messages that produced them. Editing upstream context can return an error; a non-strict mode drops affected thinking blocks instead. Account for this when migrating long-horizon agents.</div>
+<h2 id="bench"><span class="sec-num">02</span>Benchmarks and Cache Economics: Why the Cache Cut Matters Most</h2>
+<p>Launch figures include Terminal-Bench-Science 0.1 <strong>52.6%</strong> (Fable 5: 24.7%), Terminal-Bench 4.0 in Claude Code <strong>55.8%</strong> (Fable 5: 42.0%, Opus 5: 52.3%), AutomationBench 31.4% vs 17.1%, and CursorBench 73.4% at max effort (Cursor's measurement). Most are vendor- or product-attributed with limited independent replication so far.</p>
+<p>From a cost standpoint, headline rates are unchanged at $10/$50 — the real shift is a <strong>75% reduction in cache reads</strong>. For 1M-context agents that resend large codebases and documents every turn, dropping cache reads from $1 to $0.25 per million tokens explains far more of the lower bill than the widely cited "25%–45% typical workload savings."</p>
+<h2 id="access"><span class="sec-num">03</span>Live Access and When to Upgrade</h2>
+<p>TryAllAPI lists <code class="inline">claude-fable-5-1</code> live at a $10/1M base price. If your workflow does not yet require Mythos-class long-horizon capability, validate it first on <code class="inline">claude-opus-5-6</code> ($4/1M base) or <code class="inline">claude-sonnet-5-6</code> and upgrade only when you hit a measured capability ceiling.</p>
+<div class="code-block"><div class="code-head"><span>Call claude-fable-5-1 (placeholder key)</span><button class="copy-btn" type="button">Copy</button></div><pre><code>from openai import OpenAI
+
+client = OpenAI(
+    api_key=&quot;YOUR_API_KEY&quot;,
+    base_url=&quot;https://tryallapi.com/v1&quot;,  # China node: https://api.tryallapi.com/v1
+)
+
+r = client.chat.completions.create(
+    model=&quot;claude-fable-5-1&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Audit this distributed system design and propose a migration plan&quot;}],
+)
+print(r.choices[0].message.content)</code></pre></div>
+<h2 id="hub-models"><span class="sec-num">⌁</span>Verified Callable Models on This Site</h2><p>The table below is cross-checked against the live <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> snapshot. Industry models not yet listed are never marked as callable. Actual charge = base unit price x token-group multiplier; see your console for details.</p><div class="table-wrap"><table><thead><tr><th>Model ID</th><th>Vendor</th><th>Type</th><th>Site Base Price</th><th>Status</th></tr></thead><tbody><tr><td><code><a href="../../models/claude-fable-5-1.html">claude-fable-5-1</a></code></td><td>Anthropic</td><td>对话</td><td>$10 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr><tr><td><code><a href="../../models/claude-fable-5-2.html">claude-fable-5-2</a></code></td><td>Anthropic</td><td>对话</td><td>$8 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr><tr><td><code><a href="../../models/claude-opus-5-6.html">claude-opus-5-6</a></code></td><td>Anthropic</td><td>对话</td><td>$4 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr><tr><td><code><a href="../../models/claude-sonnet-5-6.html">claude-sonnet-5-6</a></code></td><td>Anthropic</td><td>对话</td><td>$2 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">04</span>Frequently Asked Questions</h2>
+<h3>What is Claude Fable 5.1?</h3><p>Anthropic's Mythos-class incremental upgrade launched 2026-09-01 with ID <code>claude-fable-5-1</code>, 1M context, 128K output, adaptive thinking and a focus on long-horizon reasoning and agentic coding.</p>
+<h3>How much does Claude Fable 5.1 cost?</h3><p>Headline rates match Fable 5 at $10 per 1M input tokens and $50 per 1M output tokens, while API cache reads fall 75% to $0.25 per 1M tokens.</p>
+<h3>What changed between Fable 5 and Fable 5.1?</h3><p>Cache reads are 75% cheaper and agentic results improve sharply: Terminal-Bench-Science 0.1 rose from 24.7% to 52.6% and Terminal-Bench 4.0 from 42.0% to 55.8%, with better independent task continuation and explicit "stuck" signaling.</p>
+<h3>What does Mythos-class mean?</h3><p>Anthropic's top capability tier above Opus; the unrestricted Mythos 5 variant is gated while public Fable variants ship with safety classifiers.</p>
+<h3>Any Claude Code caveats for Fable 5.1?</h3><p>New API accounts enforce thinking-block consistency against the original system prompt, tools and message history; editing upstream context can error, so consider non-strict mode if you rewrite prompts mid-session.</p>
+<h3>Can I call it through TryAllAPI from China?</h3><p>Yes. <code>claude-fable-5-1</code> is live in the 2027-01-01 snapshot at a $10/1M base price via <code>https://tryallapi.com/v1</code>; final charge depends on your token-group multiplier.</p>
+<h2 id="related"><span class="sec-num">05</span>Further Reading</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6: Benchmarks, API Pricing &amp; How to Call It in China</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 Deep Dive: 2.74T Parameters, 1M Context &amp; Real API Limits</a></li>
+<li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2: Multi-Turn Editing, RGBA &amp; Cost</a></li>
+<li><a href="what-is-qwen-audio-4.html">What Is Qwen-Audio-4? Live, ASR &amp; TTS Specs and China Alternatives</a></li>
+</ul>
+<div class="note"><strong>Sources & verification: </strong><a href="https://kie.ai/blog/what-is-claude-fable-5-1" target="_blank" rel="noopener">kie.ai — What Is Claude Fable 5.1? Mythos-Class Claude Explained</a>（2026-07-29）) and public vendor documentation, independently summarized as an English guide and selection reference. Live model availability and base prices are taken from the 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> snapshot. Third-party gateways are not affiliated with model creators; pricing, availability and capabilities can change at any time — always check official pages. This article is not procurement, investment or legal advice.</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>Data verified on 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI is a third-party API gateway, not affiliated with OpenAI, Anthropic or Google</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

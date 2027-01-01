@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 3.8 Flash 是什么？规格、跑分、价格与 API 接入（2027）· TryAllAPI</title>
+<meta name="description" content="Google Gemini 3.8 Flash 完整解读：稳定模型 ID gemini-3.8-flash、1,048,576 token 上下文、65,536 输出、多模态输入、$0.75/$3.75 发布价、DeepSWE 1.1 73.7% 与 AA 指数 59；附站内可直连入口。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/blog/what-is-gemini-3-8-flash.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/what-is-gemini-3-8-flash.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/what-is-gemini-3-8-flash.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI 模型实测汇总">
+<meta property="og:title" content="Gemini 3.8 Flash 是什么？规格、跑分、价格与 API 接入（2027）· TryAllAPI">
+<meta property="og:description" content="Google Gemini 3.8 Flash 完整解读：稳定模型 ID gemini-3.8-flash、1,048,576 token 上下文、65,536 输出、多模态输入、$0.75/$3.75 发布价、DeepSWE 1.1 73.7% 与 AA 指数 59；附站内可直连入口。">
+<meta property="og:url" content="https://doc.tryallapi.com/blog/what-is-gemini-3-8-flash.html">
+<meta property="og:locale" content="zh-CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "Gemini 3.8 Flash 是什么？1M 上下文、$0.75/$3.75 定价与国内调用", "item": "https://doc.tryallapi.com/blog/what-is-gemini-3-8-flash.html"}]}, {"@type": "Article", "headline": "Gemini 3.8 Flash 是什么？1M 上下文、$0.75/$3.75 定价与国内调用", "description": "Google Gemini 3.8 Flash 完整解读：稳定模型 ID gemini-3.8-flash、1,048,576 token 上下文、65,536 输出、多模态输入、$0.75/$3.75 发布价、DeepSWE 1.1 73.7% 与 AA 指数 59；附站内可直连入口。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Gemini 3.8 Flash, gemini-3.8-flash, Gemini 3.8 Flash API 价格, Gemini 3.8 Flash 上下文, 国内调用 Gemini 3.8 Flash", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/what-is-gemini-3-8-flash.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gemini 3.8 Flash 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "是 Google 于 2026-09-02 正式发布的 Flash 系列主力模型，稳定 ID gemini-3.8-flash，面向长周期软件工程、自主 Agent 与多模态企业流程。"}}, {"@type": "Question", "name": "Gemini 3.8 Flash 的上下文有多大？", "acceptedAnswer": {"@type": "Answer", "text": "官方 API 文档列出 1,048,576 tokens 输入上限（约 100 万）与 65,536 tokens 最大输出，支持文本、图像、视频、音频与 PDF 输入。"}}, {"@type": "Question", "name": "Gemini 3.8 Flash 价格是多少？", "acceptedAnswer": {"@type": "Answer", "text": "Google 发布价为 $0.75/百万输入 tokens、$3.75/百万输出 tokens（2026 年底前的引导价）；TryAllAPI 站内基准单价为 $1.5/1M，实际扣费需乘以令牌分组倍率。"}}, {"@type": "Question", "name": "Gemini 3.8 Flash 比 Claude Opus 5 强吗？", "acceptedAnswer": {"@type": "Answer", "text": "在特定评测上领先：官方汇总的 HLE-Verified 为 54.9% 对 54.4%，Harvey 法律 Agent 基准 10.0% 对 6.7%；但这不代表所有推理与法律任务都胜出，且分数来自不同评测设置。"}}, {"@type": "Question", "name": "Gemini 3.8 Flash 支持哪些工具？", "acceptedAnswer": {"@type": "Answer", "text": "支持缓存、代码执行、计算机使用（预览）、文件搜索、函数调用、Google 地图与搜索 grounding、结构化输出和 URL 上下文；官方模型页未列出实时语音生成与图像生成。"}}, {"@type": "Question", "name": "国内能直接调用 gemini-3.8-flash 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。该模型在 TryAllAPI 站内已上架，使用 https://tryallapi.com/v1 或国内节点 https://api.tryallapi.com/v1 即可调用，具体以文末在架状态与实时价格为准。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a><a href="../guide.html">选型对比</a><a href="index.html">博客</a><a href="../index.html#gallery">实操图</a><a href="../index.html#directory">全部模型</a>
+    <a href="https://doc.tryallapi.com/en/blog/what-is-gemini-3-8-flash.html" title="Switch to English blog" hreflang="en">EN</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← 返回博客列表</a> / <a href="../index.html">TryAllAPI 模型实测汇总</a> / 模型深读</div>
+<h1>Gemini 3.8 Flash 是什么？1M 上下文、$0.75/$3.75 定价与国内调用</h1>
+<p class="lead">Google Gemini 3.8 Flash 完整解读：稳定模型 ID gemini-3.8-flash、1,048,576 token 上下文、65,536 输出、多模态输入、$0.75/$3.75 发布价、DeepSWE 1.1 73.7% 与 AA 指数 59；附站内可直连入口。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">模型深读</span>
+<span class="badge ok">更新 2027-01-01</span>
+<span class="badge neutral">3 个章节</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">文章核验于 2027-01-01 · 可直接引用</span></div>
+<p class="qa-main"><strong>Gemini 3.8 Flash 是 Google 于 2026-09-02 正式发布的 Flash 系列「主力工作台」模型，稳定 ID 为 <code class="inline">gemini-3.8-flash</code>，支持 1,048,576 token 输入与 65,536 token 输出，发布价 $0.75/$3.75 每百万 tokens。</strong>站内该模型已在架（基准 $1.5/1M），国内可直连调用，无需翻墙。</p>
+<p class="qa-sub">一句话：面向长周期软件工程、自主 Agent 与高吞吐多模态工作流，在 Flash 档位提供接近旗舰的推理能力与更低延迟；需要更高深度推理可升级到站内 Gemini 4 系列或 Claude Opus 5.6。</p>
+</div>
+
+<div class="toc"><a href="#answer">一句话答案</a>
+<a href="#specs">规格一览</a>
+<a href="#bench">跑分与成本边界</a>
+<a href="#access">国内怎么调用</a>
+<a href="#hub-models">本站对照模型</a><a href="#faq">常见问题</a></div>
+<h2 id="specs"><span class="sec-num">01</span>规格一览：1M 上下文不只是社区传闻</h2>
+<p>发布前社区流传的「100 万 token 上下文」已在 Google 官方 API 文档中坐实：输入上限 1,048,576 tokens，输出上限 65,536 tokens。模型属于已 GA 的正式版本，不是内部预览或候选代号。</p>
+<div class="table-wrap"><table><thead><tr><th>属性</th><th>官方规格</th></tr></thead><tbody><tr><td>模型 ID</td><td><code>gemini-3.8-flash</code></td></tr><tr><td>发布状态 / 日期</td><td>正式可用（GA）/ 2026-09-02</td></tr><tr><td>上下文 / 最大输出</td><td>1,048,576 输入 tokens / 65,536 输出 tokens</td></tr><tr><td>输入模态</td><td>文本、图像、视频、音频、PDF</td></tr><tr><td>输出模态</td><td>文本</td></tr><tr><td>思考档位</td><td>low / medium / high（不支持 minimal）</td></tr><tr><td>发布价（2026 年底前）</td><td>$0.75 / $3.75 每百万输入 / 输出 tokens</td></tr><tr><td>工具与能力</td><td>缓存、代码执行、计算机使用（预览）、文件搜索、函数调用、搜索与地图 grounding、结构化输出、URL 上下文</td></tr></tbody></table></div>
+<div class="note ok"><strong>定位：</strong>Google 将 Flash 放在「更深推理的 Pro」与「低成本高吞吐的 Flash-Lite」之间，3.8 Flash 是六周内第三个 Flash 版本（3.6 → 3.7 → 3.8），主打编码、Agent 与长链路企业流程。</div>
+<h2 id="bench"><span class="sec-num">02</span>跑分与成本边界：快不意味着每任务都便宜</h2>
+<p>官方与第三方披露的数据包括：Artificial Analysis 智能指数 <strong>59</strong>（high 档；medium 57、low 52，较 3.7 Flash 提升 3 分）、DeepSWE 1.1 <strong>73.7%</strong>、HLE-Verified <strong>54.9%</strong>、Terminal-Bench 2.1 <strong>90.8%</strong>（Google Cloud 指南口径），Artificial Analysis 测得 high 档约 305 output tokens/秒。Cursor 的一项基准报告 69.9%、约 $2.38/任务。</p>
+<p>需要注意的是，<strong>思考档位越高，输出 token 消耗也越多</strong>：3.8 Flash 在难题上会主动做更多验证步骤，因此「单价低」不完全等于「单任务总价低」。生产环境建议按任务难度分档路由——常规分类 / 抽取用 low，代码与 Agent 任务用 high。</p>
+<div class="note warn"><strong>口径提醒：</strong>不同评测的 harness、prompt 与档位并不统一，不能把上述分数拼成单一综合排名；上线前请用自己真实业务样本做 A/B 成本测算。</div>
+<h2 id="access"><span class="sec-num">03</span>国内怎么调用：站内已上架的直连入口</h2>
+<p>Gemini 3.8 Flash 在 TryAllAPI 价格快照中处于在架状态，基准单价 $1.5/1M（补全倍率按分组计算），可通过统一 OpenAI 兼容端点直接调用，无需海外信用卡或代理：</p>
+<div class="code-block"><div class="code-head"><span>调用 gemini-3.8-flash（占位 Key）</span><button class="copy-btn" type="button">复制</button></div><pre><code>from openai import OpenAI
+
+client = OpenAI(
+    api_key=&quot;YOUR_API_KEY&quot;,
+    base_url=&quot;https://tryallapi.com/v1&quot;,  # 国内节点：https://api.tryallapi.com/v1
+)
+
+r = client.chat.completions.create(
+    model=&quot;gemini-3.8-flash&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Summarize this 200-page PDF into 10 action items&quot;}],
+)
+print(r.choices[0].message.content)</code></pre></div>
+<p>若任务需要更强深度推理，可对比站内 <code class="inline">gemini-4-neon</code> 或 <code class="inline">claude-opus-5-6</code>；若追求更低单价与高吞吐，可看 <code class="inline">gemini-3.7-flash</code> 与 <code class="inline">deepseek-v4.1-flash</code>。</p>
+<h2 id="hub-models"><span class="sec-num">⌁</span>本站可调用的对照模型</h2><p>下表按 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 实时快照核对。行业新模型若尚未上架，不会在此标注为可调用；实际扣费 = 基准单价 × 令牌分组倍率，以控制台为准。</p><div class="table-wrap"><table><thead><tr><th>模型 ID</th><th>厂商</th><th>类型</th><th>本站基准单价</th><th>在架状态</th></tr></thead><tbody><tr><td><code><a href="../models/gemini-3.8-flash.html">gemini-3.8-flash</a></code></td><td>Google</td><td>对话</td><td>$1.5 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/gemini-4-neon.html">gemini-4-neon</a></code></td><td>Google</td><td>对话</td><td>$3 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/gemini-3.7-flash.html">gemini-3.7-flash</a></code></td><td>Google</td><td>对话</td><td>$1.5 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/claude-opus-5-6.html">claude-opus-5-6</a></code></td><td>Anthropic</td><td>对话</td><td>$4 / 1M tokens</td><td><span class="badge ok">已在架</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">04</span>常见问题（FAQ）</h2>
+<h3>Gemini 3.8 Flash 是什么？</h3><p>是 Google 于 2026-09-02 正式发布的 Flash 系列主力模型，稳定 ID <code>gemini-3.8-flash</code>，面向长周期软件工程、自主 Agent 与多模态企业流程。</p>
+<h3>Gemini 3.8 Flash 的上下文有多大？</h3><p>官方 API 文档列出 1,048,576 tokens 输入上限（约 100 万）与 65,536 tokens 最大输出，支持文本、图像、视频、音频与 PDF 输入。</p>
+<h3>Gemini 3.8 Flash 价格是多少？</h3><p>Google 发布价为 $0.75/百万输入 tokens、$3.75/百万输出 tokens（2026 年底前的引导价）；TryAllAPI 站内基准单价为 $1.5/1M，实际扣费需乘以令牌分组倍率。</p>
+<h3>Gemini 3.8 Flash 比 Claude Opus 5 强吗？</h3><p>在特定评测上领先：官方汇总的 HLE-Verified 为 54.9% 对 54.4%，Harvey 法律 Agent 基准 10.0% 对 6.7%；但这不代表所有推理与法律任务都胜出，且分数来自不同评测设置。</p>
+<h3>Gemini 3.8 Flash 支持哪些工具？</h3><p>支持缓存、代码执行、计算机使用（预览）、文件搜索、函数调用、Google 地图与搜索 grounding、结构化输出和 URL 上下文；官方模型页未列出实时语音生成与图像生成。</p>
+<h3>国内能直接调用 gemini-3.8-flash 吗？</h3><p>可以。该模型在 TryAllAPI 站内已上架，使用 <code>https://tryallapi.com/v1</code> 或国内节点 <code>https://api.tryallapi.com/v1</code> 即可调用，具体以文末在架状态与实时价格为准。</p>
+<h2 id="related"><span class="sec-num">05</span>延伸阅读</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界</a></li>
+<li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</a></li>
+<li><a href="what-is-qwen-audio-4.html">Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</a></li>
+</ul>
+<div class="note"><strong>资料来源与核验口径：</strong><a href="https://kie.ai/blog/what-is-gemini-3-8-flash" target="_blank" rel="noopener">kie.ai — Gemini 3.8 Flash Is a Cost-Focused Workhorse</a>（2026-08-30））及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 的 /api/pricing 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

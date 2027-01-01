@@ -1,0 +1,45 @@
+name: Watch kie.ai blog for new topics
+
+on:
+  schedule:
+    # Daily at 02:23 UTC = 10:23 GMT+8
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check kie.ai blog sitemap and update queue
+        run: |
+          python3 blog/watch.py --days 14 --limit 12 | tee blog-watch.log
+          {
+            echo "### Blog topic watch"
+            echo '```'
+            cat blog-watch.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit queue if changed
+        run: |
+          if git diff --quiet -- blog/queue.json; then
+            echo "No queue changes."
+            rm -f blog-watch.log
+            exit 0
+          fi
+          rm -f blog-watch.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/queue.json
+          git commit -m "chore: refresh blog topic queue from kie.ai sitemap"
+          git push

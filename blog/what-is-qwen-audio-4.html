@@ -7,11 +7,15 @@
 <meta name="description" content="Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/what-is-qwen-audio-4.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TryAllAPI 模型实测汇总">
 <meta property="og:title" content="Qwen-Audio-4 是什么？Live / ASR / TTS 规格、价格与接入 · TryAllAPI">
 <meta property="og:description" content="Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。">
 <meta property="og:url" content="https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html">
+<meta property="og:locale" content="zh-CN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代", "item": "https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html"}]}, {"@type": "Article", "headline": "Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代", "description": "Qwen-Audio-4 全解析：全双工 Live、153 语言 ASR（1.58% WER）、138 语言 TTS（英文 #1）三项规格与价格；含国内可用 Qwen 音频模型替代方案与 FAQ。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Qwen-Audio-4, Qwen-Audio-4-Live, Qwen-Audio-4-ASR, Qwen-Audio-4-TTS, 153 语言语音识别", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/what-is-qwen-audio-4.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qwen-Audio-4 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "是阿里 Qwen 团队 2026-12-30 发布的三个闭源托管语音模型的统称：Live 做全双工实时语音对话，ASR 做 153 语言识别，TTS 做 138 语言合成与声音克隆。"}}, {"@type": "Question", "name": "Qwen-Audio-4 开源吗？", "acceptedAnswer": {"@type": "Answer", "text": "不开源。三个模型都只能通过 Qwen API / 阿里云百炼调用，截至 2027-01-01 没有可下载权重，也没有公布开放权重计划。"}}, {"@type": "Question", "name": "Qwen-Audio-4 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "国际站：Live $0.00065/秒活跃（约 $0.039/分钟）、待机 $0.000325/秒；ASR $0.00003/秒音频（约 $0.108/小时）；TTS $0.2/万字符。Live 的后台推理调用另算。"}}, {"@type": "Question", "name": "Qwen-Audio-4 支持多少种语言？", "acceptedAnswer": {"@type": "Answer", "text": "ASR 支持 153 种语言（含自动语种检测与混说），TTS 覆盖 138 种语言；中文方言数各方口径为 24 或 16，官方尚未公布完整语言表。"}}, {"@type": "Question", "name": "Qwen-Audio-4-TTS 比 ElevenLabs 好吗？", "acceptedAnswer": {"@type": "Answer", "text": "在 Artificial Analysis 英文 Controlled Voice Arena 上，Qwen-Audio-4-TTS 以 1,274 Elo 高于 Eleven v4 的 1,159，且每字符价格更低；但榜单会随投票变化，建议在目标语料上实测。"}}, {"@type": "Question", "name": "TryAllAPI 能调用 Qwen-Audio-4 吗？", "acceptedAnswer": {"@type": "Answer", "text": "截至 2027-01-01 快照尚未上架。站内同厂商已上架 qwen-audio-3.1-asr-flash，可用于多语种短语音识别；自动同步任务一旦检测到新模型会更新全站与 sitemap。"}}]}]}</script>
@@ -20,11 +24,8 @@
 <header class="site-header"><div class="wrap header-inner">
   <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
   <nav class="nav">
-    <a href="../index.html#summary">汇总文章</a>
-    <a href="../guide.html">选型对比</a>
-    <a href="index.html">博客</a>
-    <a href="../index.html#gallery">实操图</a>
-    <a href="../index.html#directory">全部模型</a>
+    <a href="../index.html#summary">汇总文章</a><a href="../guide.html">选型对比</a><a href="index.html">博客</a><a href="../index.html#gallery">实操图</a><a href="../index.html#directory">全部模型</a>
+    <a href="https://doc.tryallapi.com/en/blog/what-is-qwen-audio-4.html" title="Switch to English blog" hreflang="en">EN</a>
     <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
   </nav>
@@ -82,13 +83,13 @@
 <li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</a></li>
 <li><a href="what-is-qwen-image-3-5.html">Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法</a></li>
 </ul>
-<div class="note"><strong>资料来源与核验口径：</strong>本文规格、跑分与价格对比参考 <a href="https://kie.ai/blog/what-is-qwen-audio-4" target="_blank" rel="noopener">kie.ai — What Is Qwen-Audio-4? Live, ASR &amp; TTS Speech Models</a>（2027-01-01）及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 的 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+<div class="note"><strong>资料来源与核验口径：</strong><a href="https://kie.ai/blog/what-is-qwen-audio-4" target="_blank" rel="noopener">kie.ai — What Is Qwen-Audio-4? Live, ASR &amp; TTS Speech Models</a>（2027-01-01））及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 的 /api/pricing 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2027-01-01 18:13 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
-<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 <script src="../assets/app.js"></script>
 </body>
 </html>

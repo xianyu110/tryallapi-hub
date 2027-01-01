@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kling 4.5 vs 4.0 vs 3.0 API 价格与延迟对比（2027）· TryAllAPI</title>
+<meta name="description" content="三代可灵视频 API 横向拆解：4.5 单次 3–45 秒与 26 语种对白、4.0 原生 4K 10-bit HDR 与 15 路参考、3.0 最低每秒单价；附 7 天 P50/P90 延迟表与站内可调用版本。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI 模型实测汇总">
+<meta property="og:title" content="Kling 4.5 vs 4.0 vs 3.0 API 价格与延迟对比（2027）· TryAllAPI">
+<meta property="og:description" content="三代可灵视频 API 横向拆解：4.5 单次 3–45 秒与 26 语种对白、4.0 原生 4K 10-bit HDR 与 15 路参考、3.0 最低每秒单价；附 7 天 P50/P90 延迟表与站内可调用版本。">
+<meta property="og:url" content="https://doc.tryallapi.com/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html">
+<meta property="og:locale" content="zh-CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "可灵 4.5 vs 4.0 vs 3.0 API 对比：45 秒长镜头、4K HDR 与每秒成本", "item": "https://doc.tryallapi.com/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html"}]}, {"@type": "Article", "headline": "可灵 4.5 vs 4.0 vs 3.0 API 对比：45 秒长镜头、4K HDR 与每秒成本", "description": "三代可灵视频 API 横向拆解：4.5 单次 3–45 秒与 26 语种对白、4.0 原生 4K 10-bit HDR 与 15 路参考、3.0 最低每秒单价；附 7 天 P50/P90 延迟表与站内可调用版本。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Kling 4.5 API, Kling 4.0 API, Kling 3.0 API, 可灵 4.5 价格, 可灵视频 API 延迟对比", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kling 4.5 支持 4K 输出吗？", "acceptedAnswer": {"@type": "Answer", "text": "不支持。Kling 4.5 Preview 目前只有 480p 与 1080p，单次 3–45 秒；需要原生 4K 请选 Kling 4.0（$0.495/s，10-bit HDR 另加 $0.07/s）或 Kling 3.0（$0.3775/s）。"}}, {"@type": "Question", "name": "哪一代可灵 API 的 1080p 每秒成本最低？", "acceptedAnswer": {"@type": "Answer", "text": "按 kie.ai 公开价，无声 1080p 为 Kling 3.0 / 3.0 Omni 的 $0.101/秒（10 秒 $1.01）；带原生音频的 1080p 以 Kling 3.0 Omni 的 $0.126/秒最低。"}}, {"@type": "Question", "name": "三代里 P50 延迟最快的是哪个端点？", "acceptedAnswer": {"@type": "Answer", "text": "kling-4.5-preview/draft-to-video 最快，7 天 P50 为 54.5 秒（P90 123.4 秒）；其次是 kling-4.0/flash-reference-to-video 88.0 秒与 kling-3.0-omni/text-to-video 98.0 秒。"}}, {"@type": "Question", "name": "Kling 4.0 相比 3.0 贵在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "4.0 主打原生 4K 10-bit HDR、最多 15 路 @name 多模态参考与 10 个精确关键帧；3.0 在 4K 与 1080p 上更具成本优势，适合不需要 10-bit HDR 的批量镜头。"}}, {"@type": "Question", "name": "4.5 的最长单次时长是多少？", "acceptedAnswer": {"@type": "Answer", "text": "单次最长 45 秒，覆盖 3–45 秒区间，并提供首尾帧控制与 26 语种立体声对白，适合连续叙事与较完整的广告片段。"}}, {"@type": "Question", "name": "TryAllAPI 站内能直接调用哪些可灵版本？", "acceptedAnswer": {"@type": "Answer", "text": "截至 2027-01-01 快照，kling-video-v4.5-preview、kling-video-v4、kling-3.0-turbo 等均在架；实际可用列表与基准单价请以文末对照表及 /api/pricing 实时返回为准。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
+  <nav class="nav">
+    <a href="../index.html#summary">汇总文章</a><a href="../guide.html">选型对比</a><a href="index.html">博客</a><a href="../index.html#gallery">实操图</a><a href="../index.html#directory">全部模型</a>
+    <a href="https://doc.tryallapi.com/en/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api.html" title="Switch to English blog" hreflang="en">EN</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← 返回博客列表</a> / <a href="../index.html">TryAllAPI 模型实测汇总</a> / 视频模型对比</div>
+<h1>可灵 4.5 vs 4.0 vs 3.0 API 对比：45 秒长镜头、4K HDR 与每秒成本</h1>
+<p class="lead">三代可灵视频 API 横向拆解：4.5 单次 3–45 秒与 26 语种对白、4.0 原生 4K 10-bit HDR 与 15 路参考、3.0 最低每秒单价；附 7 天 P50/P90 延迟表与站内可调用版本。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">视频模型对比</span>
+<span class="badge ok">更新 2027-01-01</span>
+<span class="badge neutral">3 个章节</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">一句话答案</span><span class="qa-src">文章核验于 2027-01-01 · 可直接引用</span></div>
+<p class="qa-main"><strong>版本号更新不等于全面替代：Kling 4.5 主打单次 3–45 秒长镜头与 26 语种立体声对白（上限 1080p），Kling 4.0 是原生 4K 10-bit HDR 与 15 路多模态参考的画质旗舰，Kling 3.0 则以 $0.101/秒（1080p 无声）拿下最低单位成本。</strong>站内已上架 <code class="inline">kling-video-v4.5-preview</code>、<code class="inline">kling-video-v4</code> 与 <code class="inline">kling-3.0-turbo</code>，可按镜头需求切换。</p>
+<p class="qa-sub">一句话：31–45 秒连续叙事选 4.5；必须 4K 10-bit HDR / 多关键帧选 4.0；批量无声 B-roll 与预算敏感型 4K 选 3.0。</p>
+</div>
+
+<div class="toc"><a href="#answer">一句话答案</a>
+<a href="#ceiling">各代技术天花板</a>
+<a href="#cost">10 秒成片成本矩阵</a>
+<a href="#routing">生产流水线路由与站内入口</a>
+<a href="#hub-models">本站对照模型</a><a href="#faq">常见问题</a></div>
+<h2 id="ceiling"><span class="sec-num">01</span>各代技术天花板：不是简单的「新代更强的」</h2>
+<p>可灵三代 API 在同一价格体系下各自占据不同的规格高点。按 kie.ai 2026-12-15 至 12-22 七天生产遥测（<code class="inline">state='success'</code>）与公开价目表，可归纳如下：</p>
+<div class="table-wrap"><table><thead><tr><th>代际</th><th>最高分辨率</th><th>单次时长</th><th>独有强项</th><th>7 天 P50 代表值</th></tr></thead><tbody><tr><td>Kling 4.5 Preview</td><td>1080p（480p/1080p）</td><td><strong>3–45 秒</strong></td><td>26 语种立体声对白、52K 字符剧本、草稿分镜</td><td>Draft-to-video <strong>54.5s</strong>；I2V 160.0s</td></tr><tr><td>Kling 4.0 / 4.0 Flash</td><td><strong>4K 10-bit HDR</strong></td><td>3–30 秒</td><td>15 路 <code>@name</code> 多模态参考、10 个关键帧</td><td>Flash 参考生视频 <strong>88.0s</strong>；Full 166.0s</td></tr><tr><td>Kling 3.0 / Omni / Turbo</td><td>4K</td><td>按端点配置</td><td>最低每秒成本、5 镜头多提示词</td><td>Omni T2V <strong>98.0s</strong>；Turbo 108.0s</td></tr></tbody></table></div>
+<div class="note warn"><strong>关键限制：</strong>Kling 4.5 目前<strong>不支持原生 4K</strong>，最高 1080p；需要 4K 交付时要走 4.0 / 3.0，或对 4.5 输出做后处理放大。</div>
+<h2 id="cost"><span class="sec-num">02</span>10 秒成片成本矩阵：无声、对白与 4K 怎么选</h2>
+<p>以 kie.ai 公开价折算 10 秒片段（无输入视频）的口径对比，方便直观看到「带原生音频」与「无声 B-roll」之间的巨大价差：</p>
+<div class="table-wrap"><table><thead><tr><th>10 秒规格</th><th>Kling 4.5 Preview</th><th>Kling 4.0 / 4.0 Flash</th><th>Kling 3.0 / Omni</th><th>最低成本方</th></tr></thead><tbody><tr><td>480p / 720p 快速草稿</td><td><strong>$0.59</strong>（480p）</td><td>$0.85（4.0 Flash 720p）</td><td>$0.755（3.0 720p 无声）</td><td>4.5 480p</td></tr><tr><td>1080p 无声 B-roll</td><td>音频必带 $2.21</td><td>音频默认 $2.125</td><td><strong>$1.01</strong>（$0.101/s）</td><td>3.0 省 54.3%</td></tr><tr><td>1080p 原生音频</td><td>$2.21</td><td>$2.125</td><td><strong>$1.26</strong>（Omni）</td><td>3.0 Omni 省 43.0%</td></tr><tr><td>原生 4K 带音频</td><td>不支持</td><td>$4.95（+$0.70 10-bit HDR）</td><td><strong>$3.775</strong>（$0.3775/s）</td><td>3.0 成本 / 4.0 HDR</td></tr></tbody></table></div>
+<p>结论很直接：<strong>是否开启原生音频</strong>往往比选哪一代更影响预算。若后期会另行配音与加音效，关掉音频并用 3.0 系列生成无声 1080p 素材，成本可压到 4.5 的不到一半。</p>
+<h2 id="routing"><span class="sec-num">03</span>生产流水线路由与站内入口</h2>
+<ul><li><strong>31–45 秒连续镜头 / 多语种对白：</strong>路由 Kling 4.5 系列，先用草稿档做 54.5s P50 的分镜验证，再出正式 1080p。</li><li><strong>4K 10-bit HDR 交付 / 多参考一致性：</strong>路由 Kling 4.0，用 Flash 档（88.0s P50）快速试提示，再以 Full 档出最终 4K。</li><li><strong>规模化无声 B-roll / 预算型 4K：</strong>路由 Kling 3.0 / 3.0 Turbo，P50 98–119s、单位秒价最低。</li></ul>
+<p>站内已按 <code class="inline">/api/pricing</code> 核验上架的可灵版本包括 <code class="inline">kling-video-v4.5-preview</code>、<code class="inline">kling-video-v4</code> 与 <code class="inline">kling-3.0-turbo</code>，同一个 OpenAI 兼容 Key 即可按需切模型；基准单价与令牌分组倍率见文末对照表。</p>
+<div class="note ok"><strong>口径说明：</strong>上文价格与 P50/P90 延迟引自 kie.ai 公开遥测，属于来源平台口径；TryAllAPI 站内价格以 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照为准，两者不混算。</div>
+<h2 id="hub-models"><span class="sec-num">⌁</span>本站可调用的对照模型</h2><p>下表按 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 实时快照核对。行业新模型若尚未上架，不会在此标注为可调用；实际扣费 = 基准单价 × 令牌分组倍率，以控制台为准。</p><div class="table-wrap"><table><thead><tr><th>模型 ID</th><th>厂商</th><th>类型</th><th>本站基准单价</th><th>在架状态</th></tr></thead><tbody><tr><td><code><a href="../models/kling-video-v4.5-preview.html">kling-video-v4.5-preview</a></code></td><td>Kling</td><td>音视频</td><td>$0.066 / 秒</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/kling-video-v4.html">kling-video-v4</a></code></td><td>Kling</td><td>音视频</td><td>$0.157 / 秒</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/kling-3.0-turbo.html">kling-3.0-turbo</a></code></td><td>Kling</td><td>音视频</td><td>$0.117648 / 秒</td><td><span class="badge ok">已在架</span></td></tr><tr><td><code><a href="../models/kling-omni-video.html">kling-omni-video</a></code></td><td>Kling</td><td>音视频</td><td>$0.088236 / 秒</td><td><span class="badge ok">已在架</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">04</span>常见问题（FAQ）</h2>
+<h3>Kling 4.5 支持 4K 输出吗？</h3><p>不支持。Kling 4.5 Preview 目前只有 480p 与 1080p，单次 3–45 秒；需要原生 4K 请选 Kling 4.0（$0.495/s，10-bit HDR 另加 $0.07/s）或 Kling 3.0（$0.3775/s）。</p>
+<h3>哪一代可灵 API 的 1080p 每秒成本最低？</h3><p>按 kie.ai 公开价，无声 1080p 为 Kling 3.0 / 3.0 Omni 的 $0.101/秒（10 秒 $1.01）；带原生音频的 1080p 以 Kling 3.0 Omni 的 $0.126/秒最低。</p>
+<h3>三代里 P50 延迟最快的是哪个端点？</h3><p><code>kling-4.5-preview/draft-to-video</code> 最快，7 天 P50 为 54.5 秒（P90 123.4 秒）；其次是 <code>kling-4.0/flash-reference-to-video</code> 88.0 秒与 <code>kling-3.0-omni/text-to-video</code> 98.0 秒。</p>
+<h3>Kling 4.0 相比 3.0 贵在哪里？</h3><p>4.0 主打原生 4K 10-bit HDR、最多 15 路 <code>@name</code> 多模态参考与 10 个精确关键帧；3.0 在 4K 与 1080p 上更具成本优势，适合不需要 10-bit HDR 的批量镜头。</p>
+<h3>4.5 的最长单次时长是多少？</h3><p>单次最长 45 秒，覆盖 3–45 秒区间，并提供首尾帧控制与 26 语种立体声对白，适合连续叙事与较完整的广告片段。</p>
+<h3>TryAllAPI 站内能直接调用哪些可灵版本？</h3><p>截至 2027-01-01 快照，<code>kling-video-v4.5-preview</code>、<code>kling-video-v4</code>、<code>kling-3.0-turbo</code> 等均在架；实际可用列表与基准单价请以文末对照表及 <code>/api/pricing</code> 实时返回为准。</p>
+<h2 id="related"><span class="sec-num">05</span>延伸阅读</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6：跑分、API 价格与国内怎么调用</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 深度解析：2.74T 参数、1M 上下文与 API 实测边界</a></li>
+<li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</a></li>
+<li><a href="what-is-qwen-audio-4.html">Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</a></li>
+</ul>
+<div class="note"><strong>资料来源与核验口径：</strong><a href="https://kie.ai/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api" target="_blank" rel="noopener">kie.ai — Kling 4.5 vs Kling 4.0 vs Kling 3.0 API Compared</a>（2026-12-24））及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 的 /api/pricing 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>数据核验于 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

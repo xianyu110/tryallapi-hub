@@ -488,4 +488,350 @@ POSTS = [
             ("River-1-Base 有 API 可以直接调吗？", "截至 2027-01-01 未公布按 token 价格，也不在 TryAllAPI 在架列表中。需要即刻接入可用 <code class=\"inline\">deepseek-v4.1-flash</code>、<code class=\"inline\">kimi-k3.1-pro</code> 或 <code class=\"inline\">MiniMax-M4</code>。"),
         ],
     },
+    {
+        "slug": "claude-opus-5-6-vs-gpt-6-3-astra-api",
+        "title": "Claude Opus 5.6 vs GPT-6.3 Astra API：价格、原生协议与编码 Agent 实测",
+        "seo_title": "Claude Opus 5.6 vs GPT-6.3 Astra API 对比：单价、缓存与协议（2027）· TryAllAPI",
+        "description": "两款 2026 年 12 月旗舰编码模型的 API 横向对比：原生 Messages / Responses 协议、每百万 tokens 单价与缓存成本、月度重度仓库重构账单、工具调用限制，以及站内可直连入口。",
+        "category": "旗舰对比",
+        "date_published": "2027-01-01",
+        "keywords": ["Claude Opus 5.6", "GPT-6.3 Astra", "Claude Opus 5.6 vs GPT-6.3 Astra", "claude-opus-5-6 API 价格", "gpt-6.3-astra 国内调用"],
+        "quick_answer": "<strong>按 kie.ai 公开价，Claude Opus 5.6 为 $1.60 / $8.00 每百万 tokens（官方价 4 折），GPT-6.3 Astra 为 $2.40 / $12.00（官方价 3 折），Opus 5.6 在输入、缓存读、缓存写与输出四项均便宜约 33.3%。</strong>两者在 TryAllAPI 站内均已上架，基准单价分别为 $4/1M 与 $8/1M（实际扣费乘以令牌分组倍率），可用同一个 OpenAI 兼容 Base URL 切换。",
+        "quick_answer_sub": "一句话：多文件代码库修改与并行子 Agent 循环优先 Opus 5.6；独立对抗式代码审查、数学/算法形式化验证与高 effort 根因排查可交给 GPT-6.3 Astra。",
+        "source_url": "https://kie.ai/blog/claude-opus-5-6-vs-gpt-6-3-astra-api",
+        "source_title": "kie.ai — Claude Opus 5.6 vs GPT-6.3 Astra API: Cost & Specs",
+        "source_date": "2026-12-23",
+        "related_models": ["claude-opus-5-6", "gpt-6.3-astra", "claude-sonnet-5-6", "gpt-6.2-astra"],
+        "sections": [
+            {
+                "id": "protocols", "nav": "原生协议与流式输出", "heading": "原生协议与流式输出：为什么「转译层」会丢推理块",
+                "blocks": [
+                    ("p", "两款模型发布仅相隔十天，都面向旗舰级编码与推理 Agent，但原生线路协议不同：Claude Opus 5.6 走 <code class=\"inline\">/anthropic/v1/messages</code>（SSE 的 <code class=\"inline\">content_block_delta</code>），GPT-6.3 Astra 走 <code class=\"inline\">/codex/v1/responses</code>（<code class=\"inline\">response.*</code> SSE），同时也提供 OpenAI 兼容的 <code class=\"inline\">/v1/chat/completions</code>。使用原生协议能完整保留 reasoning 块与缓存头，而简单代理转译常会将其抹掉。"),
+                    ("table",
+                     ["维度", "Claude Opus 5.6", "GPT-6.3 Astra"],
+                     [
+                         ["模型 ID", "<code>claude-opus-5-6</code>", "<code>gpt-6-3-astra</code> / <code>gpt-6.3-astra</code>"],
+                         ["原生流式端点", "<code>/anthropic/v1/messages</code>", "<code>/codex/v1/responses</code> + <code>/v1/chat/completions</code>"],
+                         ["推理强度控制", "<code>thinking: {type: adaptive}</code> + <code>effort</code>（low…max）", "<code>reasoning: {effort}</code>（low / medium / high / xhigh / max）"],
+                         ["工具调用约束", "可同时并行多个 <code>tool_use</code> 与 <code>cache_control</code> 断点", "内置 <code>web_search</code> 与自定义 <code>function</code> 在同一次请求中互斥"],
+                         ["典型 CLI 搭配", "Claude Code / Cursor", "OpenAI Codex CLI / LiteLLM"],
+                     ]),
+                    ("note", "warn", "<strong>接入坑点：</strong>使用 Responses API 时不要在同一个 <code class=\"inline\">tools</code> 数组里同时放入 <code class=\"inline\">web_search</code> 和 <code class=\"inline\">function</code>；调低 <code class=\"inline\">effort</code> 可明显缩短首 token 延迟（TTFT）。"),
+                ]
+            },
+            {
+                "id": "cost", "nav": "单价与月度账单", "heading": "单价与月度账单：重度编码场景差多少",
+                "blocks": [
+                    ("p", "以下为 kie.ai 公布价（1 credit = $0.005）的口径对比，用于理解两家平台的定价结构；本站 TryAllAPI 的基准单价与令牌分组倍率见文末对照表，两者计费体系不同，不可直接混算。"),
+                    ("table",
+                     ["计费项（每 1M tokens）", "Claude Opus 5.6（官方 → 平台）", "GPT-6.3 Astra（官方 → 平台）", "差额"],
+                     [
+                         ["未缓存输入", "$4.00 → <strong>$1.60</strong>（-60%）", "$8.00 → <strong>$2.40</strong>（-70%）", "Opus 低 33.3%"],
+                         ["缓存读取", "<strong>$0.08</strong>", "<strong>$0.12</strong>", "Opus 低 33.3%"],
+                         ["缓存写入", "<strong>$2.00</strong>", "<strong>$3.00</strong>", "Opus 低 33.3%"],
+                         ["输出与推理 tokens", "$20.00 → <strong>$8.00</strong>（-60%）", "$40.00 → <strong>$12.00</strong>（-70%）", "Opus 低 33.3%"],
+                         ["重度月度（20M 输入 + 80M 缓存 + 5M 输出）", "<strong>$78.40 / 月</strong>", "<strong>$117.60 / 月</strong>", "月省 $39.20"],
+                     ]),
+                    ("p", "可以看到，<strong>缓存命中率</strong>比模型单价更能决定 Agent 的实际账单：上述月度样例里 80M 缓存输入只贡献 $6.40～$9.60，而未缓存输入与输出才是主要成本。把系统提示、代码库索引与工具定义稳定放在缓存前缀，是比换模型更直接的省钱手段。"),
+                ]
+            },
+            {
+                "id": "pairing", "nav": "双模型协同与国内接入", "heading": "双模型协同与国内接入：一个 Key 切两个厂商",
+                "blocks": [
+                    ("p", "工程团队常见做法是把两款模型放在同一网关下分工：Opus 5.6 负责跨文件重构、并行子 Agent 与常规实现（需要低燃耗可降档到 <code class=\"inline\">claude-sonnet-5-6</code>），GPT-6.3 Astra 作为独立对抗评审者做形式化验证与 <code class=\"inline\">max</code> effort 根因定位。这样能避免单一模型的系统性盲点。"),
+                    ("code", "OpenAI 兼容调用示例（同一 Base URL 切换两款模型）",
+                     "from openai import OpenAI\n\n"
+                     "client = OpenAI(\n"
+                     "    api_key=\"YOUR_API_KEY\",\n"
+                     "    base_url=\"https://tryallapi.com/v1\",  # 国内节点：https://api.tryallapi.com/v1\n"
+                     ")\n\n"
+                     "for model in (\"claude-opus-5-6\", \"gpt-6.3-astra\"):\n"
+                     "    r = client.chat.completions.create(\n"
+                     "        model=model,\n"
+                     "        messages=[{\"role\": \"user\", \"content\": \"Review this Go raft patch for race conditions\"}],\n"
+                     "    )\n"
+                     "    print(model, r.choices[0].message.content[:200])"),
+                    ("note", "ok", "<strong>核验口径：</strong>下方对照表按 <a href=\"https://tryallapi.com/api/pricing\" target=\"_blank\" rel=\"noopener\">/api/pricing</a> 快照自动核对在架状态与基准单价；实际扣费 = 基准单价 × 令牌分组倍率，以控制台实时显示为准。"),
+                ]
+            },
+        ],
+        "faq": [
+            ("Claude Opus 5.6 和 GPT-6.3 Astra 哪个更便宜？", "按 kie.ai 公布价，Claude Opus 5.6 为 $1.60/$8.00 每百万 tokens，GPT-6.3 Astra 为 $2.40/$12.00；Opus 5.6 在输入、缓存读、缓存写与输出上均低约 33.3%。重度月度样例分别为 $78.40 与 $117.60。"),
+            ("两款模型能在同一个 API Key 下使用吗？", "可以。无论 kie.ai 的单一 KIE_API_KEY 还是 TryAllAPI 的统一 Key，都支持在一个凭据下切换 <code class=\"inline\">claude-opus-5-6</code> 与 <code class=\"inline\">gpt-6.3-astra</code>，无需分别开通官方账号与海外支付方式。"),
+            ("原生 Messages / Responses 协议和 /v1/chat/completions 有什么区别？", "原生协议完整暴露 thinking / reasoning 块、cache_control 断点与流式事件类型；OpenAI 兼容端点更方便直接用官方 SDK 与 LiteLLM，但部分厂商专有字段会被简化。"),
+            ("GPT-6.3 Astra 的工具调用有什么限制？", "在 <code class=\"inline\">/codex/v1/responses</code> 上，内置 <code class=\"inline\">web_search</code> 与自定义 <code class=\"inline\">function</code> 工具在同一次请求中互斥，只能二选一放入 <code class=\"inline\">tools</code> 数组。"),
+            ("缓存对编码 Agent 成本影响有多大？", "非常大。以 20M 输入 + 80M 缓存 + 5M 输出的月度负载计算，缓存读取只占 $6.40～$9.60；保持系统提示与代码库前缀稳定，可显著降低未缓存输入比例。"),
+            ("国内可以直接调用这两款模型吗？", "可以。TryAllAPI 站内 <code class=\"inline\">claude-opus-5-6</code> 与 <code class=\"inline\">gpt-6.3-astra</code> 均在架，国内直连 <code class=\"inline\">https://tryallapi.com/v1</code> 或 <code class=\"inline\">https://api.tryallapi.com/v1</code>，免魔法免翻墙；具体基准价与分组倍率见文末表格。"),
+        ],
+    },
+    {
+        "slug": "kling-4-5-vs-kling-4-0-vs-kling-3-0-api",
+        "title": "可灵 4.5 vs 4.0 vs 3.0 API 对比：45 秒长镜头、4K HDR 与每秒成本",
+        "seo_title": "Kling 4.5 vs 4.0 vs 3.0 API 价格与延迟对比（2027）· TryAllAPI",
+        "description": "三代可灵视频 API 横向拆解：4.5 单次 3–45 秒与 26 语种对白、4.0 原生 4K 10-bit HDR 与 15 路参考、3.0 最低每秒单价；附 7 天 P50/P90 延迟表与站内可调用版本。",
+        "category": "视频模型对比",
+        "date_published": "2027-01-01",
+        "keywords": ["Kling 4.5 API", "Kling 4.0 API", "Kling 3.0 API", "可灵 4.5 价格", "可灵视频 API 延迟对比"],
+        "quick_answer": "<strong>版本号更新不等于全面替代：Kling 4.5 主打单次 3–45 秒长镜头与 26 语种立体声对白（上限 1080p），Kling 4.0 是原生 4K 10-bit HDR 与 15 路多模态参考的画质旗舰，Kling 3.0 则以 $0.101/秒（1080p 无声）拿下最低单位成本。</strong>站内已上架 <code class=\"inline\">kling-video-v4.5-preview</code>、<code class=\"inline\">kling-video-v4</code> 与 <code class=\"inline\">kling-3.0-turbo</code>，可按镜头需求切换。",
+        "quick_answer_sub": "一句话：31–45 秒连续叙事选 4.5；必须 4K 10-bit HDR / 多关键帧选 4.0；批量无声 B-roll 与预算敏感型 4K 选 3.0。",
+        "source_url": "https://kie.ai/blog/kling-4-5-vs-kling-4-0-vs-kling-3-0-api",
+        "source_title": "kie.ai — Kling 4.5 vs Kling 4.0 vs Kling 3.0 API Compared",
+        "source_date": "2026-12-24",
+        "related_models": ["kling-video-v4.5-preview", "kling-video-v4", "kling-3.0-turbo", "kling-omni-video"],
+        "sections": [
+            {
+                "id": "ceiling", "nav": "各代技术天花板", "heading": "各代技术天花板：不是简单的「新代更强的」",
+                "blocks": [
+                    ("p", "可灵三代 API 在同一价格体系下各自占据不同的规格高点。按 kie.ai 2026-12-15 至 12-22 七天生产遥测（<code class=\"inline\">state='success'</code>）与公开价目表，可归纳如下："),
+                    ("table",
+                     ["代际", "最高分辨率", "单次时长", "独有强项", "7 天 P50 代表值"],
+                     [
+                         ["Kling 4.5 Preview", "1080p（480p/1080p）", "<strong>3–45 秒</strong>", "26 语种立体声对白、52K 字符剧本、草稿分镜", "Draft-to-video <strong>54.5s</strong>；I2V 160.0s"],
+                         ["Kling 4.0 / 4.0 Flash", "<strong>4K 10-bit HDR</strong>", "3–30 秒", "15 路 <code>@name</code> 多模态参考、10 个关键帧", "Flash 参考生视频 <strong>88.0s</strong>；Full 166.0s"],
+                         ["Kling 3.0 / Omni / Turbo", "4K", "按端点配置", "最低每秒成本、5 镜头多提示词", "Omni T2V <strong>98.0s</strong>；Turbo 108.0s"],
+                     ]),
+                    ("note", "warn", "<strong>关键限制：</strong>Kling 4.5 目前<strong>不支持原生 4K</strong>，最高 1080p；需要 4K 交付时要走 4.0 / 3.0，或对 4.5 输出做后处理放大。"),
+                ]
+            },
+            {
+                "id": "cost", "nav": "10 秒成片成本矩阵", "heading": "10 秒成片成本矩阵：无声、对白与 4K 怎么选",
+                "blocks": [
+                    ("p", "以 kie.ai 公开价折算 10 秒片段（无输入视频）的口径对比，方便直观看到「带原生音频」与「无声 B-roll」之间的巨大价差："),
+                    ("table",
+                     ["10 秒规格", "Kling 4.5 Preview", "Kling 4.0 / 4.0 Flash", "Kling 3.0 / Omni", "最低成本方"],
+                     [
+                         ["480p / 720p 快速草稿", "<strong>$0.59</strong>（480p）", "$0.85（4.0 Flash 720p）", "$0.755（3.0 720p 无声）", "4.5 480p"],
+                         ["1080p 无声 B-roll", "音频必带 $2.21", "音频默认 $2.125", "<strong>$1.01</strong>（$0.101/s）", "3.0 省 54.3%"],
+                         ["1080p 原生音频", "$2.21", "$2.125", "<strong>$1.26</strong>（Omni）", "3.0 Omni 省 43.0%"],
+                         ["原生 4K 带音频", "不支持", "$4.95（+$0.70 10-bit HDR）", "<strong>$3.775</strong>（$0.3775/s）", "3.0 成本 / 4.0 HDR"],
+                     ]),
+                    ("p", "结论很直接：<strong>是否开启原生音频</strong>往往比选哪一代更影响预算。若后期会另行配音与加音效，关掉音频并用 3.0 系列生成无声 1080p 素材，成本可压到 4.5 的不到一半。"),
+                ]
+            },
+            {
+                "id": "routing", "nav": "生产流水线路由与站内入口", "heading": "生产流水线路由与站内入口",
+                "blocks": [
+                    ("list", False, [
+                        "<strong>31–45 秒连续镜头 / 多语种对白：</strong>路由 Kling 4.5 系列，先用草稿档做 54.5s P50 的分镜验证，再出正式 1080p。",
+                        "<strong>4K 10-bit HDR 交付 / 多参考一致性：</strong>路由 Kling 4.0，用 Flash 档（88.0s P50）快速试提示，再以 Full 档出最终 4K。",
+                        "<strong>规模化无声 B-roll / 预算型 4K：</strong>路由 Kling 3.0 / 3.0 Turbo，P50 98–119s、单位秒价最低。",
+                    ]),
+                    ("p", "站内已按 <code class=\"inline\">/api/pricing</code> 核验上架的可灵版本包括 <code class=\"inline\">kling-video-v4.5-preview</code>、<code class=\"inline\">kling-video-v4</code> 与 <code class=\"inline\">kling-3.0-turbo</code>，同一个 OpenAI 兼容 Key 即可按需切模型；基准单价与令牌分组倍率见文末对照表。"),
+                    ("note", "ok", "<strong>口径说明：</strong>上文价格与 P50/P90 延迟引自 kie.ai 公开遥测，属于来源平台口径；TryAllAPI 站内价格以 <a href=\"https://tryallapi.com/api/pricing\" target=\"_blank\" rel=\"noopener\">/api/pricing</a> 快照为准，两者不混算。"),
+                ]
+            },
+        ],
+        "faq": [
+            ("Kling 4.5 支持 4K 输出吗？", "不支持。Kling 4.5 Preview 目前只有 480p 与 1080p，单次 3–45 秒；需要原生 4K 请选 Kling 4.0（$0.495/s，10-bit HDR 另加 $0.07/s）或 Kling 3.0（$0.3775/s）。"),
+            ("哪一代可灵 API 的 1080p 每秒成本最低？", "按 kie.ai 公开价，无声 1080p 为 Kling 3.0 / 3.0 Omni 的 $0.101/秒（10 秒 $1.01）；带原生音频的 1080p 以 Kling 3.0 Omni 的 $0.126/秒最低。"),
+            ("三代里 P50 延迟最快的是哪个端点？", "<code>kling-4.5-preview/draft-to-video</code> 最快，7 天 P50 为 54.5 秒（P90 123.4 秒）；其次是 <code>kling-4.0/flash-reference-to-video</code> 88.0 秒与 <code>kling-3.0-omni/text-to-video</code> 98.0 秒。"),
+            ("Kling 4.0 相比 3.0 贵在哪里？", "4.0 主打原生 4K 10-bit HDR、最多 15 路 <code>@name</code> 多模态参考与 10 个精确关键帧；3.0 在 4K 与 1080p 上更具成本优势，适合不需要 10-bit HDR 的批量镜头。"),
+            ("4.5 的最长单次时长是多少？", "单次最长 45 秒，覆盖 3–45 秒区间，并提供首尾帧控制与 26 语种立体声对白，适合连续叙事与较完整的广告片段。"),
+            ("TryAllAPI 站内能直接调用哪些可灵版本？", "截至 2027-01-01 快照，<code>kling-video-v4.5-preview</code>、<code>kling-video-v4</code>、<code>kling-3.0-turbo</code> 等均在架；实际可用列表与基准单价请以文末对照表及 <code>/api/pricing</code> 实时返回为准。"),
+        ],
+    },
+    {
+        "slug": "nano-banana-3-vs-gpt-image-2-6-api",
+        "title": "Nano Banana 3 vs GPT Image 2.6 API：按张计费 vs Token 计费与 8K 对比",
+        "seo_title": "Nano Banana 3 vs GPT Image 2.6 API 价格、速度与 RGBA 对比（2027）· TryAllAPI",
+        "description": "Google Nano Banana 3 与 OpenAI GPT Image 2.6 图像 API 全维度对比：固定按张价 $0.02–$0.09、Flare/Sunburst Token 计费、7 天 P50 延迟 53s vs 25s、14 张参考图、原生 8K 与 RGBA 分层。",
+        "category": "图像模型对比",
+        "date_published": "2027-01-01",
+        "keywords": ["Nano Banana 3", "GPT Image 2.6", "Nano Banana 3 vs GPT Image 2.6", "gemini-nano-banana-3 API", "gpt-image-2.6-flare 价格"],
+        "quick_answer": "<strong>Nano Banana 3 以可预测的固定按张价取胜（1K $0.020 → 原生 8K $0.090，最多 14 张参考图不额外收费），GPT Image 2.6 Flare 以速度取胜（T2I P50 25.0s，约为 Nano Banana 3 的 53.0s 的两倍快）。</strong>站内 <code class=\"inline\">gemini-nano-banana-3</code>、<code class=\"inline\">gpt-image-2.6-flare</code> 与 <code class=\"inline\">gpt-image-2.6-sunburst</code> 均已在架。",
+        "quick_answer_sub": "一句话：电商批量出图、多参考合成、8K 与 RGBA 分层选 Nano Banana 3；海报快速生成、多轮精细文字修改与质量档位调节选 GPT Image 2.6。",
+        "source_url": "https://kie.ai/blog/nano-banana-3-vs-gpt-image-2-6-api",
+        "source_title": "kie.ai — Nano Banana 3 vs GPT Image 2.6 API: Cost & P50",
+        "source_date": "2026-12-24",
+        "related_models": ["gemini-nano-banana-3", "gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "gpt-image-2"],
+        "sections": [
+            {
+                "id": "billing", "nav": "计费机制差异", "heading": "计费机制差异：固定按张 vs Token 计费",
+                "blocks": [
+                    ("p", "两者都能生成密集文字、透明 RGBA 抠图与多图参考编辑，但成本模型截然不同。以下为 kie.ai 2026 年 12 月公开价的口径对比，站内基准价见文末。"),
+                    ("table",
+                     ["计费维度", "Nano Banana 3（<code>gemini-nano-banana-3</code>）", "GPT Image 2.6（Flare / Sunburst / Economy）"],
+                     [
+                         ["计费单位", "<strong>按输出张数固定价</strong>，成本 100% 可预测", "Flare / Sunburst 按输入输出 <strong>tokens</strong>；Economy 固定 $0.025/张（1K）"],
+                         ["1K / 2K / 4K / 8K", "$0.020 / $0.030 / $0.045 / <strong>$0.090</strong>", "最高 4K；文本入 $4.50/1M、图像入 $7.20/1M、图像出 $27.00/1M"],
+                         ["10 张参考图合成（2K）", "<strong>$0.030 固定</strong>，10 个 <code>image_input</code> 零附加费", "按 10 张参考图 tokens 累加，受 <code>quality</code> 档位影响"],
+                         ["原生 8K", "支持 8192×8192 与 10880×6120，极端 1:8 / 8:1 比例", "不支持，最高 4K"],
+                         ["参考图字段", "<code>input.image_input</code>", "<code>input.input_urls</code>"],
+                     ]),
+                    ("p", "对电商 SKU 图、批量目录图这类<strong>输入参考多、输出分辨率确定</strong>的场景，固定按张价能彻底消除「参考图越多越贵」的不可控性；而对需要反复调 <code class=\"inline\">quality</code> 做海报精修的团队，Token 计费配低/高两档更灵活。"),
+                ]
+            },
+            {
+                "id": "latency", "nav": "7 天 P50 / P90 延迟", "heading": "7 天 P50 / P90 延迟：Flare 快一倍，NB3 稳在 8K",
+                "blocks": [
+                    ("table",
+                     ["端点", "档位", "P50", "P90", "定位"],
+                     [
+                         ["<code>gpt-image-2-6/flare-text-to-image</code>", "Flare T2I (1K–4K)", "<strong>25.0s</strong>", "63.0s", "最快旗舰文生图"],
+                         ["<code>gpt-image-2-6/economy-text-to-image</code>", "Economy T2I (1K)", "27.0s", "<strong>37.0s</strong>", "尾延迟最稳"],
+                         ["<code>nano-banana-3-upscale</code>", "NB3 放大 (2K–8K)", "37.0s", "70.4s", "原生 Gemini 放大"],
+                         ["<code>nano-banana-3</code>", "统一 T2I / I2I (1K–8K)", "53.0s", "92.0s", "14 参考图 + 8K RGBA"],
+                         ["<code>nano-banana-3-layer-decomposition</code>", "RGBA 图层拆分", "63.0s", "124.0s", "前景/背景分层 PNG"],
+                     ]),
+                    ("p", "若业务是用户实时等待的「输入一句话立刻出图」，Flare 的 25s P50 优势很明显；若是后台批处理、商品主图合成或需要 RGBA 分层交付，Nano Banana 3 的 53s P50 与固定单价更划算。"),
+                ]
+            },
+            {
+                "id": "routing", "nav": "选型路由与站内接口", "heading": "选型路由与站内接口",
+                "blocks": [
+                    ("list", False, [
+                        "<strong>选 Nano Banana 3：</strong>2K/4K/8K 成本可预测、最多 14 张多角度参考、全景 8:1 横幅、RGBA 抠图与图层分解。",
+                        "<strong>选 GPT Image 2.6：</strong>首图生成速度优先（Flare 25s P50）、按 <code>quality</code> 调海报质量、Sunburst 做高一致性多轮局部编辑。",
+                    ]),
+                    ("p", "站内对应模型 <code class=\"inline\">gemini-nano-banana-3</code>、<code class=\"inline\">gpt-image-2.6-flare</code>、<code class=\"inline\">gpt-image-2.6-sunburst</code> 均已在架，可通过统一 Base URL <code class=\"inline\">https://tryallapi.com/v1</code> 调用；注意站内图像模型可能按「张」或按「tokens」计价，具体以文末对照表为准。"),
+                    ("note", "warn", "<strong>字段不要混用：</strong>Nano Banana 3 用单个模型 ID 加 <code class=\"inline\">image_input</code>；GPT Image 2.6 将 T2I / I2I 拆成多个模型 ID 并使用 <code class=\"inline\">input_urls</code>，迁移时须同步改模型名与字段名。"),
+                ]
+            },
+        ],
+        "faq": [
+            ("Nano Banana 3 和 GPT Image 2.6 的计费方式有什么不同？", "Nano Banana 3 按输出分辨率固定按张计费（$0.020 1K / $0.030 2K / $0.045 4K / $0.090 8K），最多 14 张参考图不额外收费；GPT Image 2.6 Flare/Sunburst 按输入输出 tokens 计费，Economy 档固定 $0.025/张（1K）。"),
+            ("哪个模型生成更快？", "按 kie.ai 7 天遥测，<code>gpt-image-2-6/flare-text-to-image</code> 最快，P50 25.0s / P90 63.0s；Nano Banana 3 为 P50 53.0s / P90 92.0s。"),
+            ("两者都支持透明 PNG 抠图吗？", "支持，两者都接受 <code>\"background\": \"transparent\"</code> 输出 RGBA；Nano Banana 3 额外提供 <code>nano-banana-3-layer-decomposition</code> 把前景元素拆成独立透明 PNG 图层。"),
+            ("哪个支持原生 8K？", "Nano Banana 3 支持原生 8K（8192×8192 / 10880×6120）与 1:8 / 8:1 极端宽高比；GPT Image 2.6 最高 4K。"),
+            ("参考图字段分别叫什么？", "Nano Banana 3 在模型 <code>nano-banana-3</code> 下用 <code>input.image_input</code>；GPT Image 2.6 在 <code>gpt-image-2-6/flare-image-to-image</code> 与 <code>sunburst-image-to-image</code> 下用 <code>input.input_urls</code>。"),
+            ("TryAllAPI 站内有哪些对应模型？", "截至 2027-01-01 快照，<code>gemini-nano-banana-3</code>、<code>gpt-image-2.6-flare</code>、<code>gpt-image-2.6-sunburst</code> 均在架，文末表格列出站内基准单价与在架状态。"),
+        ],
+    },
+    {
+        "slug": "what-is-gemini-3-8-flash",
+        "title": "Gemini 3.8 Flash 是什么？1M 上下文、$0.75/$3.75 定价与国内调用",
+        "seo_title": "Gemini 3.8 Flash 是什么？规格、跑分、价格与 API 接入（2027）· TryAllAPI",
+        "description": "Google Gemini 3.8 Flash 完整解读：稳定模型 ID gemini-3.8-flash、1,048,576 token 上下文、65,536 输出、多模态输入、$0.75/$3.75 发布价、DeepSWE 1.1 73.7% 与 AA 指数 59；附站内可直连入口。",
+        "category": "模型深读",
+        "date_published": "2027-01-01",
+        "keywords": ["Gemini 3.8 Flash", "gemini-3.8-flash", "Gemini 3.8 Flash API 价格", "Gemini 3.8 Flash 上下文", "国内调用 Gemini 3.8 Flash"],
+        "quick_answer": "<strong>Gemini 3.8 Flash 是 Google 于 2026-09-02 正式发布的 Flash 系列「主力工作台」模型，稳定 ID 为 <code class=\"inline\">gemini-3.8-flash</code>，支持 1,048,576 token 输入与 65,536 token 输出，发布价 $0.75/$3.75 每百万 tokens。</strong>站内该模型已在架（基准 $1.5/1M），国内可直连调用，无需翻墙。",
+        "quick_answer_sub": "一句话：面向长周期软件工程、自主 Agent 与高吞吐多模态工作流，在 Flash 档位提供接近旗舰的推理能力与更低延迟；需要更高深度推理可升级到站内 Gemini 4 系列或 Claude Opus 5.6。",
+        "source_url": "https://kie.ai/blog/what-is-gemini-3-8-flash",
+        "source_title": "kie.ai — Gemini 3.8 Flash Is a Cost-Focused Workhorse",
+        "source_date": "2026-08-30",
+        "related_models": ["gemini-3.8-flash", "gemini-4-neon", "gemini-3.7-flash", "claude-opus-5-6"],
+        "sections": [
+            {
+                "id": "specs", "nav": "规格一览", "heading": "规格一览：1M 上下文不只是社区传闻",
+                "blocks": [
+                    ("p", "发布前社区流传的「100 万 token 上下文」已在 Google 官方 API 文档中坐实：输入上限 1,048,576 tokens，输出上限 65,536 tokens。模型属于已 GA 的正式版本，不是内部预览或候选代号。"),
+                    ("table",
+                     ["属性", "官方规格"],
+                     [
+                         ["模型 ID", "<code>gemini-3.8-flash</code>"],
+                         ["发布状态 / 日期", "正式可用（GA）/ 2026-09-02"],
+                         ["上下文 / 最大输出", "1,048,576 输入 tokens / 65,536 输出 tokens"],
+                         ["输入模态", "文本、图像、视频、音频、PDF"],
+                         ["输出模态", "文本"],
+                         ["思考档位", "low / medium / high（不支持 minimal）"],
+                         ["发布价（2026 年底前）", "$0.75 / $3.75 每百万输入 / 输出 tokens"],
+                         ["工具与能力", "缓存、代码执行、计算机使用（预览）、文件搜索、函数调用、搜索与地图 grounding、结构化输出、URL 上下文"],
+                     ]),
+                    ("note", "ok", "<strong>定位：</strong>Google 将 Flash 放在「更深推理的 Pro」与「低成本高吞吐的 Flash-Lite」之间，3.8 Flash 是六周内第三个 Flash 版本（3.6 → 3.7 → 3.8），主打编码、Agent 与长链路企业流程。"),
+                ]
+            },
+            {
+                "id": "bench", "nav": "跑分与成本边界", "heading": "跑分与成本边界：快不意味着每任务都便宜",
+                "blocks": [
+                    ("p", "官方与第三方披露的数据包括：Artificial Analysis 智能指数 <strong>59</strong>（high 档；medium 57、low 52，较 3.7 Flash 提升 3 分）、DeepSWE 1.1 <strong>73.7%</strong>、HLE-Verified <strong>54.9%</strong>、Terminal-Bench 2.1 <strong>90.8%</strong>（Google Cloud 指南口径），Artificial Analysis 测得 high 档约 305 output tokens/秒。Cursor 的一项基准报告 69.9%、约 $2.38/任务。"),
+                    ("p", "需要注意的是，<strong>思考档位越高，输出 token 消耗也越多</strong>：3.8 Flash 在难题上会主动做更多验证步骤，因此「单价低」不完全等于「单任务总价低」。生产环境建议按任务难度分档路由——常规分类 / 抽取用 low，代码与 Agent 任务用 high。"),
+                    ("note", "warn", "<strong>口径提醒：</strong>不同评测的 harness、prompt 与档位并不统一，不能把上述分数拼成单一综合排名；上线前请用自己真实业务样本做 A/B 成本测算。"),
+                ]
+            },
+            {
+                "id": "access", "nav": "国内怎么调用", "heading": "国内怎么调用：站内已上架的直连入口",
+                "blocks": [
+                    ("p", "Gemini 3.8 Flash 在 TryAllAPI 价格快照中处于在架状态，基准单价 $1.5/1M（补全倍率按分组计算），可通过统一 OpenAI 兼容端点直接调用，无需海外信用卡或代理："),
+                    ("code", "调用 gemini-3.8-flash（占位 Key）",
+                     "from openai import OpenAI\n\n"
+                     "client = OpenAI(\n"
+                     "    api_key=\"YOUR_API_KEY\",\n"
+                     "    base_url=\"https://tryallapi.com/v1\",  # 国内节点：https://api.tryallapi.com/v1\n"
+                     ")\n\n"
+                     "r = client.chat.completions.create(\n"
+                     "    model=\"gemini-3.8-flash\",\n"
+                     "    messages=[{\"role\": \"user\", \"content\": \"Summarize this 200-page PDF into 10 action items\"}],\n"
+                     ")\n"
+                     "print(r.choices[0].message.content)"),
+                    ("p", "若任务需要更强深度推理，可对比站内 <code class=\"inline\">gemini-4-neon</code> 或 <code class=\"inline\">claude-opus-5-6</code>；若追求更低单价与高吞吐，可看 <code class=\"inline\">gemini-3.7-flash</code> 与 <code class=\"inline\">deepseek-v4.1-flash</code>。"),
+                ]
+            },
+        ],
+        "faq": [
+            ("Gemini 3.8 Flash 是什么？", "是 Google 于 2026-09-02 正式发布的 Flash 系列主力模型，稳定 ID <code>gemini-3.8-flash</code>，面向长周期软件工程、自主 Agent 与多模态企业流程。"),
+            ("Gemini 3.8 Flash 的上下文有多大？", "官方 API 文档列出 1,048,576 tokens 输入上限（约 100 万）与 65,536 tokens 最大输出，支持文本、图像、视频、音频与 PDF 输入。"),
+            ("Gemini 3.8 Flash 价格是多少？", "Google 发布价为 $0.75/百万输入 tokens、$3.75/百万输出 tokens（2026 年底前的引导价）；TryAllAPI 站内基准单价为 $1.5/1M，实际扣费需乘以令牌分组倍率。"),
+            ("Gemini 3.8 Flash 比 Claude Opus 5 强吗？", "在特定评测上领先：官方汇总的 HLE-Verified 为 54.9% 对 54.4%，Harvey 法律 Agent 基准 10.0% 对 6.7%；但这不代表所有推理与法律任务都胜出，且分数来自不同评测设置。"),
+            ("Gemini 3.8 Flash 支持哪些工具？", "支持缓存、代码执行、计算机使用（预览）、文件搜索、函数调用、Google 地图与搜索 grounding、结构化输出和 URL 上下文；官方模型页未列出实时语音生成与图像生成。"),
+            ("国内能直接调用 gemini-3.8-flash 吗？", "可以。该模型在 TryAllAPI 站内已上架，使用 <code>https://tryallapi.com/v1</code> 或国内节点 <code>https://api.tryallapi.com/v1</code> 即可调用，具体以文末在架状态与实时价格为准。"),
+        ],
+    },
+    {
+        "slug": "what-is-claude-fable-5-1",
+        "title": "Claude Fable 5.1 是什么？Mythos 级定位、$10/$50 定价与缓存降价 75%",
+        "seo_title": "Claude Fable 5.1 是什么？规格、价格、跑分与 API 调用（2027）· TryAllAPI",
+        "description": "Anthropic Mythos 级模型 Claude Fable 5.1 解读：模型 ID claude-fable-5-1、1M 上下文、128K 输出、$10/$50 定价与缓存读降价 75%、Terminal-Bench 4.0 55.8%，以及站内直连入口。",
+        "category": "模型深读",
+        "date_published": "2027-01-01",
+        "keywords": ["Claude Fable 5.1", "claude-fable-5-1", "Claude Fable 5.1 价格", "Mythos 级模型", "Claude Fable 5.1 API"],
+        "quick_answer": "<strong>Claude Fable 5.1 是 Anthropic 于 2026-09-01 发布的 Mythos 级增量升级版，模型 ID <code class=\"inline\">claude-fable-5-1</code>，保持 $10/$50 每百万 tokens 的主价不变，但 API 缓存读取从 $1 降至 $0.25（降幅 75%），主打 1M 上下文、128K 输出与长周期 Agent 任务。</strong>站内该模型已在架，基准单价 $10/1M，可直接调用。",
+        "quick_answer_sub": "一句话：面向需要长时间自主推进、少打断的高难度编码与研究 Agent；若对成本更敏感，可先看 Opus 5.6 / Sonnet 5.6 系列。",
+        "source_url": "https://kie.ai/blog/what-is-claude-fable-5-1",
+        "source_title": "kie.ai — What Is Claude Fable 5.1? Mythos-Class Claude Explained",
+        "source_date": "2026-07-29",
+        "related_models": ["claude-fable-5-1", "claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6"],
+        "sections": [
+            {
+                "id": "specs", "nav": "规格与定位", "heading": "规格与定位：Mythos 级是什么",
+                "blocks": [
+                    ("p", "Anthropic 在 2026-06-09 引入 Mythos 层级：能力最高、完全无限制版本（Mythos 5）需门控，公开版本（Fable 5）叠加安全分类器。Fable 5.1 继承这一定位，位于 Opus 线之上，是一次同基座的增量能力升级而非全新预训练架构。"),
+                    ("table",
+                     ["属性", "Claude Fable 5.1"],
+                     [
+                         ["模型 ID", "<code>claude-fable-5-1</code>"],
+                         ["层级 / 发布日期", "Mythos 级 / 2026-09-01"],
+                         ["上下文 / 最大输出", "1,000,000 tokens / 128,000 tokens"],
+                         ["思考模式", "Adaptive thinking，可调 effort"],
+                         ["输入 / 输出主价", "$10 / $50 每百万 tokens（与 Fable 5 持平）"],
+                         ["缓存读取价", "<strong>$0.25 / 百万 tokens</strong>（原 $1，降 75%）"],
+                         ["分发渠道", "Anthropic API、Claude Platform、Claude Code、Cursor 等"],
+                     ]),
+                    ("note", "warn", "<strong>API 行为变化：</strong>新 Fable 5.1 API 账号启用 thinking 块与上下文一致性校验——若修改了产生 thinking 块的系统提示、工具或历史消息，请求可能报错；可选择非严格模式移除受影响 thinking 块。迁移长链路 Agent 时需留意。"),
+                ]
+            },
+            {
+                "id": "bench", "nav": "跑分与缓存经济学", "heading": "跑分与缓存经济学：为什么缓存降价最关键",
+                "blocks": [
+                    ("p", "发布材料给出的对比包括：Terminal-Bench-Science 0.1 <strong>52.6%</strong>（Fable 5 为 24.7%）、Claude Code 下 Terminal-Bench 4.0 <strong>55.8%</strong>（Fable 5 42.0%、Opus 5 52.3%）、AutomationBench 31.4% 对 17.1%、CursorBench 73.4%（最大 effort，Cursor 口径）。这些多为厂商或产品方自测，独立复现仍有限。"),
+                    ("p", "从成本角度看，主价维持 $10/$50 不变，真正的变化是<strong>缓存读取降 75%</strong>。对 1M 上下文的长周期 Agent 来说，每一轮都在重复投递海量代码库与文档上下文，缓存命中价从 $1 降到 $0.25，往往比 headlines 的「25%–45% 典型负载节省」更能解释账单下降。"),
+                ]
+            },
+            {
+                "id": "access", "nav": "站内接入与选型建议", "heading": "站内接入与选型建议",
+                "blocks": [
+                    ("p", "TryAllAPI 站内 <code class=\"inline\">claude-fable-5-1</code> 已在架，基准 $10/1M；如果任务规模尚未大到需要 Mythos 级长链能力，可先用 <code class=\"inline\">claude-opus-5-6</code>（基准 $4/1M）或 <code class=\"inline\">claude-sonnet-5-6</code> 验证流程，再按实际瓶颈升级。"),
+                    ("code", "调用 claude-fable-5-1（占位 Key）",
+                     "from openai import OpenAI\n\n"
+                     "client = OpenAI(\n"
+                     "    api_key=\"YOUR_API_KEY\",\n"
+                     "    base_url=\"https://tryallapi.com/v1\",  # 国内节点：https://api.tryallapi.com/v1\n"
+                     ")\n\n"
+                     "r = client.chat.completions.create(\n"
+                     "    model=\"claude-fable-5-1\",\n"
+                     "    messages=[{\"role\": \"user\", \"content\": \"Audit this distributed system design and propose a migration plan\"}],\n"
+                     ")\n"
+                     "print(r.choices[0].message.content)"),
+                ]
+            },
+        ],
+        "faq": [
+            ("Claude Fable 5.1 是什么？", "是 Anthropic 2026-09-01 发布的 Mythos 级增量升级模型，ID 为 <code>claude-fable-5-1</code>，1M 上下文、128K 输出，主打长周期推理与 Agent 编码。"),
+            ("Claude Fable 5.1 多少钱？", "主价与 Fable 5 相同：$10/百万输入 tokens、$50/百万输出 tokens；缓存读取从 $1 降至 $0.25/百万 tokens，降幅 75%。"),
+            ("Fable 5.1 和 Fable 5 有什么区别？", "主价与模型家族定位不变，但缓存读取便宜 75%，Terminal-Bench-Science 0.1 从 24.7% 提升到 52.6%，Terminal-Bench 4.0 从 42.0% 提升到 55.8%，长链路自主性与「卡住时主动提示」能力增强。"),
+            ("Mythos 级意味着什么？", "Anthropic 用来描述能力高于 Opus 线的最高 tier；完全无限制版本需门控，公开 Fable 版本叠加安全分类器。"),
+            ("Fable 5.1 对 Claude Code 有什么注意事项？", "新 API 账号会校验 thinking 块与原始系统提示、工具及历史消息的一致性；修改上游上下文可能触发错误，可改用非严格模式移除受影响 thinking 块。"),
+            ("国内能通过 TryAllAPI 调用吗？", "可以。站内 <code>claude-fable-5-1</code> 截至 2027-01-01 快照在架，基准 $10/1M，通过 <code>https://tryallapi.com/v1</code> 直连；实际扣费以控制台分组倍率为准。"),
+        ],
+    },
 ]

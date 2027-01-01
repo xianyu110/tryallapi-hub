@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is River-1-Base? 2.66T Parameters, 1M Context &amp; License · TryAllAPI</title>
+<meta name="description" content="River-1-Base explained: River AI&#x27;s 2.66T-total / 52.8B-active open base model with native 1M context, 15.42T training tokens, $7.5M compute estimate, SWE-bench 59.91% and license caveats.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://doc.tryallapi.com/en/blog/what-is-river-1-base.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/what-is-river-1-base.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/what-is-river-1-base.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TryAllAPI Verified Model Hub">
+<meta property="og:title" content="What Is River-1-Base? 2.66T Parameters, 1M Context &amp; License · TryAllAPI">
+<meta property="og:description" content="River-1-Base explained: River AI&#x27;s 2.66T-total / 52.8B-active open base model with native 1M context, 15.42T training tokens, $7.5M compute estimate, SWE-bench 59.91% and license caveats.">
+<meta property="og:url" content="https://doc.tryallapi.com/en/blog/what-is-river-1-base.html">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI Verified Model Hub", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://doc.tryallapi.com/en/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "What Is River-1-Base? 2.66T Open Base Model Specs, License & Benchmarks", "item": "https://doc.tryallapi.com/en/blog/what-is-river-1-base.html"}]}, {"@type": "Article", "headline": "What Is River-1-Base? 2.66T Open Base Model Specs, License & Benchmarks", "description": "River-1-Base explained: River AI's 2.66T-total / 52.8B-active open base model with native 1M context, 15.42T training tokens, $7.5M compute estimate, SWE-bench 59.91% and license caveats.", "inLanguage": "en", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "River-1-Base, River AI, Igor Babuschkin, 2.66T open model, River Open Model License", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/en/blog/what-is-river-1-base.html"}, "author": {"@type": "Organization", "name": "TryAllAPI Verified Model Hub"}, "publisher": {"@type": "Organization", "name": "TryAllAPI Verified Model Hub"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is River-1-Base?", "acceptedAnswer": {"@type": "Answer", "text": "An open pretrained base model from River AI released 2026-12-31: 2.66T total / 52.8B active parameters and native 1M context. Weights are on Hugging Face, but it is an instruction-untuned base checkpoint, not a chat assistant."}}, {"@type": "Question", "name": "Is River-1-Base a chat model?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model card explicitly states it is not instruction-tuned or chat-oriented; it suits raw document continuation and code completion, and requires post-training for assistant or tool use."}}, {"@type": "Question", "name": "Does the River Open Model License allow commercial use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with naming conditions. Consult the Hugging Face model card and the official license text for exact terms."}}, {"@type": "Question", "name": "Did training River-1-Base really cost only $7.5M?", "acceptedAnswer": {"@type": "Answer", "text": "$7.5M is River's estimated pretraining compute cost using an example rate of $5.45/GB300-hour — not a published invoice, and excluding data acquisition, R&D and subsequent post-training."}}, {"@type": "Question", "name": "Is River-1-Base stronger than DeepSeek-V4-Pro-Base?", "acceptedAnswer": {"@type": "Answer", "text": "In River's self-tests it leads on SWE-bench Verified Func (59.91% vs 44.40%), MATH 4-shot (82.18% vs 71.24%) and LongBench-v2 at roughly half the training compute, but trails on closed-book knowledge and non-English web recall, with no independent replication yet."}}, {"@type": "Question", "name": "Is there a River-1-Base API I can call?", "acceptedAnswer": {"@type": "Answer", "text": "No per-token pricing has been published as of 2027-01-01 and it is not in TryAllAPI's live catalog. For immediate use, try deepseek-v4.1-flash, kimi-k3.1-pro or MiniMax-M4."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="logo" href="../../index.html"><span class="logo-mark">TA</span>TryAllAPI Verified Model Hub</a>
+  <nav class="nav">
+    <a href="../../index.html#summary">Overview (ZH)</a><a href="../../guide.html">Guide (ZH)</a><a href="index.html">Blog (EN)</a><a href="../../index.html#gallery">Screenshots (ZH)</a><a href="../../index.html#directory">All Models (ZH)</a>
+    <a href="https://doc.tryallapi.com/blog/what-is-river-1-base.html" title="切换到中文博客" hreflang="zh-CN">中文</a>
+    <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">Model Plaza ↗</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Toggle theme">☾</button>
+  </nav>
+</div></header>
+<main class="wrap"><div class="article">
+<div class="article-hero">
+<div class="crumbs"><a href="index.html">← Back to blog index</a> / <a href="../../index.html">TryAllAPI Verified Model Hub</a> / Open Base Model</div>
+<h1>What Is River-1-Base? 2.66T Open Base Model Specs, License &amp; Benchmarks</h1>
+<p class="lead">River-1-Base explained: River AI&#x27;s 2.66T-total / 52.8B-active open base model with native 1M context, 15.42T training tokens, $7.5M compute estimate, SWE-bench 59.91% and license caveats.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<span class="badge blue">Open Base Model</span>
+<span class="badge ok">Updated 2027-01-01</span>
+<span class="badge neutral">4 sections</span>
+</div></div>
+
+<div class="quick-answer" id="answer">
+<div class="qa-head"><span class="qa-label">TL;DR Answer</span><span class="qa-src">Verified 2027-01-01 · citable</span></div>
+<p class="qa-main"><strong>River-1-Base is an open base model released by River AI (founded by xAI co-founder Igor Babuschkin) on 2026-12-31: 2.66T total parameters, 52.8B active per token (50.4x sparsity), native 1,048,576-token context, distributed on Hugging Face under the River Open Model License (commercial use allowed with naming conditions).</strong> It is a pretrained base checkpoint, not a chat assistant; all benchmarks are vendor-reported with no independent replication and no public per-token API pricing.</p>
+<p class="qa-sub">In short: an efficiency and open-weights manifesto ("4 people, 60 days, 2,304 GB300s"), not a turnkey chat API. See the end of this article for live conversational alternatives.</p>
+</div>
+
+<div class="toc"><a href="#answer">TL;DR Answer</a>
+<a href="#overview">Who built it &amp; what base means</a>
+<a href="#benchmarks">Benchmarks</a>
+<a href="#serving">Serving requirements</a>
+<a href="#alternatives">Live alternatives</a>
+<a href="#hub-models">Live Models on This Site</a><a href="#faq">FAQ</a></div>
+<h2 id="overview"><span class="sec-num">01</span>Who Built It, and What &quot;Base Model&quot; Actually Means</h2>
+<p>River AI is led by xAI co-founder Igor Babuschkin with the goal of building the strongest US-based open-weight model. River-1-Base is its first public release and is <strong>pretrained only, with no instruction tuning</strong>: the model card explicitly asks for raw document continuation and code-completion prompts. Building a chat assistant or tool-calling agent requires your own post-training.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Specification</th></tr></thead><tbody><tr><td>Developer</td><td>River AI (CEO Igor Babuschkin)</td></tr><tr><td>Total / active parameters</td><td>2.66T / 52.8B (50.4x sparsity)</td></tr><tr><td>Context window</td><td>1,048,576 tokens (native 1M)</td></tr><tr><td>Training tokens</td><td>15.42T</td></tr><tr><td>Training compute</td><td>2,304 GB300 GPUs over ~60 days</td></tr><tr><td>License</td><td>River Open Model License (commercial allowed, naming conditions)</td></tr><tr><td>Instruction tuned</td><td>No — base checkpoint only</td></tr></tbody></table></div>
+<h2 id="benchmarks"><span class="sec-num">02</span>Benchmarks: Strong on Paper, All Vendor-Reported</h2>
+<p>River AI uses a base-to-base, greedy-decoding comparison against DeepSeek-V4-Pro-Base:</p>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>River-1-Base</th><th>DeepSeek-V4-Pro-Base</th></tr></thead><tbody><tr><td>Pretraining tokens</td><td>15.42T</td><td>33.0T</td></tr><tr><td>SWE-bench Verified Func</td><td>59.91%</td><td>44.40%</td></tr><tr><td>MATH 4-shot</td><td>82.18%</td><td>71.24%</td></tr><tr><td>LongBench-v2</td><td>Leads (vendor report)</td><td>—</td></tr></tbody></table></div>
+<div class="note warn"><strong>Three reasons to discount the numbers:</strong> (1) as of 2027-01-01 all 25 result rows come from River AI with no independent lab replication; (2) some comparison models (e.g. Kimi K3.1 Pro, Amazon Ergo) are approximate bases "recovered" via 56 MB of text plus rank-16 LoRA rather than official base checkpoints; (3) River itself acknowledges weaker closed-book knowledge (SimpleQA / TriviaQA) and non-English web recall than DeepSeek-V4-Pro-Base.</div>
+<h2 id="serving"><span class="sec-num">03</span>Serving Requirements: 5.32 TB of Weights Is Not a Single-Box Model</h2>
+<p>The model card lists Transformers (<code class="inline">trust_remote_code=True</code>), vLLM and SGLang paths but warns against single-machine auto device placement: <strong>16-way expert parallelism needs about 1.88 TB of GPU memory for NVFP4 / MXFP8 packed weights</strong>, plus 469.3 GB of host RAM for the Engram table. This is a multi-node cluster model, out of reach for individual developers locally.</p>
+<p>River's site has a Console and pricing page, but as of 2027-01-01 no per-token inference or training price for River-1-Base has been published. The widely quoted $7.5M is an estimated pretraining compute cost at $5.45/GB300-hour, not a service quote.</p>
+<h2 id="alternatives"><span class="sec-num">04</span>Need to Ship Today? Live Chat Models on This Site</h2>
+<p>River-1-Base targets teams with their own clusters and post-training pipelines. If you want a stable, managed, China-direct API, start with these verified live models on the unified Base URL <code class="inline">https://tryallapi.com/v1</code> (China node: <code class="inline">https://api.tryallapi.com/v1</code>):</p>
+<ul><li><code class="inline">deepseek-v4.1-flash</code>: natively multimodal, 1M context, $0.3 base — high-throughput chat and reasoning.</li><li><code class="inline">kimi-k3.1-pro</code>: 3T-class parameters, 1M context, $2 base — coding, 3D creation and financial research.</li><li><code class="inline">MiniMax-M4</code>: 2.74T / 66B active, 1M context, $0.8 base — API access to the domestic open-model route.</li></ul>
+<p>All three have per-model test articles, group multipliers and copyable SDK examples in the <a href="../../index.html#directory">full model directory</a>.</p>
+<h2 id="hub-models"><span class="sec-num">⌁</span>Verified Callable Models on This Site</h2><p>The table below is cross-checked against the live <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> snapshot. Industry models not yet listed are never marked as callable. Actual charge = base unit price x token-group multiplier; see your console for details.</p><div class="table-wrap"><table><thead><tr><th>Model ID</th><th>Vendor</th><th>Type</th><th>Site Base Price</th><th>Status</th></tr></thead><tbody><tr><td><code>river-1-base</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge neutral">Not listed as of verification</span></td></tr><tr><td><code><a href="../../models/deepseek-v4.1-flash.html">deepseek-v4.1-flash</a></code></td><td>DeepSeek</td><td>对话</td><td>$0.3 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr><tr><td><code><a href="../../models/kimi-k3.1-pro.html">kimi-k3.1-pro</a></code></td><td>Moonshot</td><td>对话</td><td>$2 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr><tr><td><code><a href="../../models/MiniMax-M4.html">MiniMax-M4</a></code></td><td>Minimax</td><td>对话</td><td>$0.8 / 1M tokens</td><td><span class="badge ok">Live</span></td></tr></tbody></table></div>
+<div id="faq"></div><h2 id="faq"><span class="sec-num">05</span>Frequently Asked Questions</h2>
+<h3>What is River-1-Base?</h3><p>An open pretrained base model from River AI released 2026-12-31: 2.66T total / 52.8B active parameters and native 1M context. Weights are on Hugging Face, but it is an instruction-untuned base checkpoint, not a chat assistant.</p>
+<h3>Is River-1-Base a chat model?</h3><p>No. The model card explicitly states it is not instruction-tuned or chat-oriented; it suits raw document continuation and code completion, and requires post-training for assistant or tool use.</p>
+<h3>Does the River Open Model License allow commercial use?</h3><p>Yes, with naming conditions. Consult the Hugging Face model card and the official license text for exact terms.</p>
+<h3>Did training River-1-Base really cost only $7.5M?</h3><p>$7.5M is River's estimated pretraining compute cost using an example rate of $5.45/GB300-hour — not a published invoice, and excluding data acquisition, R&D and subsequent post-training.</p>
+<h3>Is River-1-Base stronger than DeepSeek-V4-Pro-Base?</h3><p>In River's self-tests it leads on SWE-bench Verified Func (59.91% vs 44.40%), MATH 4-shot (82.18% vs 71.24%) and LongBench-v2 at roughly half the training compute, but trails on closed-book knowledge and non-English web recall, with no independent replication yet.</p>
+<h3>Is there a River-1-Base API I can call?</h3><p>No per-token pricing has been published as of 2027-01-01 and it is not in TryAllAPI's live catalog. For immediate use, try <code class="inline">deepseek-v4.1-flash</code>, <code class="inline">kimi-k3.1-pro</code> or <code class="inline">MiniMax-M4</code>.</p>
+<h2 id="related"><span class="sec-num">06</span>Further Reading</h2><ul>
+<li><a href="grok-5-vs-claude-opus-5-6.html">Grok 5 vs Claude Opus 5.6: Benchmarks, API Pricing &amp; How to Call It in China</a></li>
+<li><a href="minimax-m4-deep-dive.html">MiniMax M4 Deep Dive: 2.74T Parameters, 1M Context &amp; Real API Limits</a></li>
+<li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2: Multi-Turn Editing, RGBA &amp; Cost</a></li>
+<li><a href="what-is-qwen-audio-4.html">What Is Qwen-Audio-4? Live, ASR &amp; TTS Specs and China Alternatives</a></li>
+</ul>
+<div class="note"><strong>Sources & verification: </strong><a href="https://kie.ai/blog/what-is-river-1-base" target="_blank" rel="noopener">kie.ai — What Is River-1-Base? 2.66T Params, 1M Context</a>（2027-01-01）) and public vendor documentation, independently summarized as an English guide and selection reference. Live model availability and base prices are taken from the 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> snapshot. Third-party gateways are not affiliated with model creators; pricing, availability and capabilities can change at any time — always check official pages. This article is not procurement, investment or legal advice.</div>
+</div></main>
+<footer><div class="wrap footer-inner">
+  <span>Data verified on 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>TryAllAPI is a third-party API gateway, not affiliated with OpenAI, Anthropic or Google</span>
+</div></footer>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

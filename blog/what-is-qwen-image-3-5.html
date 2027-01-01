@@ -7,11 +7,15 @@
 <meta name="description" content="Qwen Image 3.5 入门与规格全解：阿里 ATH 统一文生图与多轮局部编辑模型，支持 100+ 轮一致、最多 10 张参考图融合、原生 RGBA 透明输出与多语言排版；含定价与接入 FAQ。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html">
+<link rel="alternate" hreflang="zh-CN" href="https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html">
+<link rel="alternate" hreflang="en" href="https://doc.tryallapi.com/en/blog/what-is-qwen-image-3-5.html">
+<link rel="alternate" hreflang="x-default" href="https://doc.tryallapi.com/blog/index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TryAllAPI 模型实测汇总">
 <meta property="og:title" content="Qwen Image 3.5 是什么？100 轮编辑 / 10 图融合 / 原生 RGBA 规格全解 · TryAllAPI">
 <meta property="og:description" content="Qwen Image 3.5 入门与规格全解：阿里 ATH 统一文生图与多轮局部编辑模型，支持 100+ 轮一致、最多 10 张参考图融合、原生 RGBA 透明输出与多语言排版；含定价与接入 FAQ。">
 <meta property="og:url" content="https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html">
+<meta property="og:locale" content="zh-CN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TryAllAPI 模型实测汇总", "item": "https://doc.tryallapi.com/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://doc.tryallapi.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法", "item": "https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html"}]}, {"@type": "Article", "headline": "Qwen Image 3.5 是什么？统一视觉模型能力、规格与 API 用法", "description": "Qwen Image 3.5 入门与规格全解：阿里 ATH 统一文生图与多轮局部编辑模型，支持 100+ 轮一致、最多 10 张参考图融合、原生 RGBA 透明输出与多语言排版；含定价与接入 FAQ。", "inLanguage": "zh-CN", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "keywords": "Qwen Image 3.5 是什么, Qwen-Image-3.5, 阿里图像模型, 10 图融合, 100 轮编辑一致性", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://doc.tryallapi.com/blog/what-is-qwen-image-3-5.html"}, "author": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}, "publisher": {"@type": "Organization", "name": "TryAllAPI 模型实测汇总"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qwen Image 3.5 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "是阿里 ATH 推出的统一图像生成与编辑模型，把文生图、图生图与局部多轮编辑合在一个 API 中，支持最多 10 张参考图、100+ 轮编辑一致性与原生 RGBA 透明输出。"}}, {"@type": "Question", "name": "Qwen Image 3.5 是开源模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。它仅以托管 API 形式提供（阿里云百炼、QwenCloud 及集成平台），无本地权重；前代 Qwen-Image-2.1 曾以研究许可提供 7B 权重。"}}, {"@type": "Question", "name": "Qwen Image 3.5 生成一张图多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "国际站标准口径：输入参考图 $0.008/张，1K 输出 $0.012/张，2K 输出 $0.024/张；Global 档略低。一次「1 输入 + 1 输出」的 1K 编辑约 $0.020。"}}, {"@type": "Question", "name": "原生 RGBA 透明输出有什么用？", "acceptedAnswer": {"@type": "Answer", "text": "直接从模型输出带 alpha 通道的 PNG，用于图标、贴纸、游戏 sprite 与电商去背，避免二次抠图在毛发、玻璃与半透明特效上产生锯齿。"}}, {"@type": "Question", "name": "Qwen Image 3.5 和 GPT Image 2 怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "多轮局部编辑、10 图融合、透明通道与批量成本选 Qwen Image 3.5；单次概念创作、大幅风格重塑与成熟企业 SLA 选 GPT Image 2。详见本站对比文。"}}, {"@type": "Question", "name": "在 TryAllAPI 上能调用 Qwen Image 3.5 吗？", "acceptedAnswer": {"@type": "Answer", "text": "截至 2027-01-01 价格快照尚未上架。站内可用 qwen-image-3.0 与 qwen-image-3.0-pro，自动同步检测到 3.5 上架后会更新模型页与 sitemap。"}}]}]}</script>
@@ -20,11 +24,8 @@
 <header class="site-header"><div class="wrap header-inner">
   <a class="logo" href="../index.html"><span class="logo-mark">TA</span>TryAllAPI 模型实测汇总</a>
   <nav class="nav">
-    <a href="../index.html#summary">汇总文章</a>
-    <a href="../guide.html">选型对比</a>
-    <a href="index.html">博客</a>
-    <a href="../index.html#gallery">实操图</a>
-    <a href="../index.html#directory">全部模型</a>
+    <a href="../index.html#summary">汇总文章</a><a href="../guide.html">选型对比</a><a href="index.html">博客</a><a href="../index.html#gallery">实操图</a><a href="../index.html#directory">全部模型</a>
+    <a href="https://doc.tryallapi.com/en/blog/what-is-qwen-image-3-5.html" title="Switch to English blog" hreflang="en">EN</a>
     <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
     <button class="theme-btn" id="theme-btn" type="button" title="切换主题">☾</button>
   </nav>
@@ -79,13 +80,13 @@
 <li><a href="qwen-image-3-5-vs-gpt-image-2.html">Qwen Image 3.5 vs GPT Image 2 对比：多轮编辑、RGBA 与成本</a></li>
 <li><a href="what-is-qwen-audio-4.html">Qwen-Audio-4 是什么？Live / ASR / TTS 三模型规格与国内替代</a></li>
 </ul>
-<div class="note"><strong>资料来源与核验口径：</strong>本文规格、跑分与价格对比参考 <a href="https://kie.ai/blog/what-is-qwen-image-3-5" target="_blank" rel="noopener">kie.ai — What Is Qwen Image 3.5? Alibaba Visual Model Specs</a>（2027-01-01）及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 的 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
+<div class="note"><strong>资料来源与核验口径：</strong><a href="https://kie.ai/blog/what-is-qwen-image-3-5" target="_blank" rel="noopener">kie.ai — What Is Qwen Image 3.5? Alibaba Visual Model Specs</a>（2027-01-01））及模型厂商公开文档，由本站独立整理为中文导读与选型参考；站内模型在架与基准价取自 2027-01-01 <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">/api/pricing</a> 的 /api/pricing 快照。第三方聚合平台与模型原厂无隶属关系，价格、可用性与模型能力随时可能变化，请以各官网实时页面为准；本文不构成采购、投资或法律建议。</div>
 </div></main>
 <footer><div class="wrap footer-inner">
-  <span>数据核验于 2027-01-01 18:13 GMT+8 · 来源：<a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
+  <span>数据核验于 2027-01-01 18:30 GMT+8 · <a href="https://tryallapi.com/api/pricing" target="_blank" rel="noopener">tryallapi.com/api/pricing</a></span>
   <span>TryAllAPI 为第三方 API 聚合平台，非 OpenAI / Anthropic / Google 官方产品</span>
 </div></footer>
-<div class="lightbox" id="lightbox"><img alt="大图预览"></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 <script src="../assets/app.js"></script>
 </body>
 </html>

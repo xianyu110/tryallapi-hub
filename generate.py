@@ -288,6 +288,7 @@ def shell(title, body, desc, narrow=False, base="../", extra_head="", canonical=
     <a href="''' + base + '''index.html#summary">汇总文章</a>
     <a href="''' + base + '''guide.html">选型对比</a>
     <a href="''' + base + '''blog/index.html">博客</a>
+    <a href="''' + base + '''en/blog/index.html" hreflang="en">EN Blog</a>
     <a href="''' + base + '''index.html#gallery">实操图</a>
     <a href="''' + base + '''index.html#directory">全部模型</a>
     <a class="pill-link" href="https://tryallapi.com/pricing" target="_blank" rel="noopener">模型广场 ↗</a>
@@ -873,6 +874,7 @@ guide_cta_html = (
 
 sys.path.insert(0, BLOG_DIR)
 from posts import POSTS as BLOG_POSTS  # noqa: E402
+from posts_en import EN_POSTS as EN_BLOG_POSTS  # noqa: E402
 
 _blog_cards = []
 for _p in BLOG_POSTS:
@@ -887,9 +889,9 @@ for _p in BLOG_POSTS:
     )
 blog_section_html = (
     '<div class="latest-block" id="blog">'
-    '<div class="latest-head"><h3>📝 深度博客与模型对比（' + str(len(BLOG_POSTS)) + ' 篇）</h3>'
+    '<div class="latest-head"><h3>📝 深度博客与模型对比（中文 ' + str(len(BLOG_POSTS)) + ' 篇 / 英文 ' + str(len(EN_BLOG_POSTS)) + ' 篇）</h3>'
     '<span class="latest-sub">行业新模型规格拆解、跑分与 API 价格对照 · '
-    '<a href="blog/index.html">查看全部博客 →</a></span></div>'
+    '<a href="blog/index.html">中文博客 →</a> · <a href="en/blog/index.html" hreflang="en">English Blog →</a></span></div>'
     '<div class="latest-grid">' + "".join(_blog_cards) + '</div></div>'
 )
 
@@ -1337,8 +1339,11 @@ readme_lines = [
     "## 方案对比与选型（面向搜索与 AI 引用）",
     "",
     "- 🧭 **[《国内免翻墙调用 GPT / Claude / Gemini 怎么选？》](" + SITE + "/guide.html)**：官方直连 / 云厂商托管 / 第三方聚合网关三条路径对比、代表模型价格实测表、国产模型「约 1.5 折」的计费口径拆解、第三方低价 API 平台核验清单、风险与边界。",
-    "- 📝 **[深度博客与模型对比](" + SITE + "/blog/index.html)**：共 " + str(len(BLOG_POSTS)) + " 篇中文原创长文（Grok 5 vs Claude Opus 5.6、MiniMax M4、Qwen Image 3.5 vs GPT Image 2、Qwen-Audio-4、River-1-Base 等），每篇含一句话答案、对比表、FAQ 与 JSON-LD 结构化数据。",
+    "- 📝 **[深度博客与模型对比](" + SITE + "/blog/index.html)**：共 " + str(len(BLOG_POSTS)) + " 篇中文原创长文（Grok 5 vs Claude Opus 5.6、MiniMax M4、Qwen Image 3.5 vs GPT Image 2、Qwen-Audio-4、River-1-Base、Kling 4.5/4.0/3.0、Nano Banana 3 等），每篇含一句话答案、对比表、FAQ 与 JSON-LD 结构化数据。",
+    "- 🌍 **[English Blog](" + SITE + "/en/blog/index.html)**：" + str(len(EN_BLOG_POSTS)) + " English articles paired 1:1 with the Chinese posts via reciprocal hreflang links (`en` / `zh-CN` / `x-default`).",
 ] + ["-   [" + _p["title"] + "](" + SITE + "/blog/" + _p["slug"] + ".html): " + _p["description"] for _p in BLOG_POSTS] + [
+    "-   [EN · " + _p["title"] + "](" + SITE + "/en/blog/" + _p["slug"] + ".html): " + _p["description"] for _p in EN_BLOG_POSTS
+] + [
     "- 🤖 **[llms.txt](" + SITE + "/llms.txt)**：按 llmstxt.org 约定写给 AI 爬虫 / AI 搜索的站点摘要（关键事实 + 全部模型索引）。",
     "- 每个模型页顶部都有 **「一句话答案」** 区块（是否可用、是否免翻墙、几折、基准价、实测日期）+ FAQ 结构化数据（JSON-LD）+ canonical / Open Graph，方便搜索引擎与 AI 摘要直接抽取引用。",
     "- 首页顶部有 **「一句话结论」** TL;DR 区块，并输出 WebSite / Organization / FAQPage JSON-LD。",
@@ -1434,7 +1439,7 @@ readme_lines += [
     "",
     "- `index.html`：汇总文章、旗舰速览、实操图库、全模型可搜索索引",
     "- `guide.html`：选型与方案对比（官方 / 云托管 / 聚合网关、计费口径拆解、平台核验清单、风险与边界）",
-    "- `blog/`：" + str(len(BLOG_POSTS)) + " 篇深度博客与对比文章（`posts.py` 内容源 + `build.py` 生成器 + 已生成的 HTML）",
+    "- `blog/` + `en/blog/`：中文 " + str(len(BLOG_POSTS)) + " 篇 + 英文 " + str(len(EN_BLOG_POSTS)) + " 篇双语博客（`posts.py` / `posts_en.py` 内容源 + `build.py` 双语生成器 + 已生成的 HTML，含 hreflang 互指）",
     "- `llms.txt`：给 AI 爬虫 / AI 搜索的站点摘要、博客索引与全量模型索引（llmstxt.org 约定）",
     "- `models/`：每个模型一篇独立 HTML（共 " + str(len(records)) + " 篇，含「一句话答案」与 JSON-LD）",
     "- `assets/`：样式、交互脚本、" + str(gallery_count) + " 张实操截图、精简模型数据",
@@ -1486,7 +1491,8 @@ llms = [
     "",
     "- 站点主页：" + SITE_ROOT + "/",
     "- 方案对比与选型（官方 / 云托管 / 第三方聚合网关 + 平台核验清单）：" + SITE_ROOT + "/guide.html",
-    "- 深度博客与前沿模型对比（" + str(len(BLOG_POSTS)) + " 篇）：" + SITE_ROOT + "/blog/index.html",
+    "- 深度博客与前沿模型对比（中文 " + str(len(BLOG_POSTS)) + " 篇）：" + SITE_ROOT + "/blog/index.html",
+    "- English blog & model comparison guides (" + str(len(EN_BLOG_POSTS)) + " articles, reciprocal hreflang): " + SITE_ROOT + "/en/blog/index.html",
     "- 在架模型：" + str(len(records)) + " 个（available = " + str(available_count) + "），覆盖 " + str(len(vendor_counter)) + " 个厂商，最近上架日期 " + latest_date,
     "- 国外模型（" + str(len(overseas_records)) + " 个）：国内网络直接调用，免魔法、免翻墙，无需 VPN / 代理、海外信用卡或海外手机号",
     "- 国产模型（" + str(len(domestic_records)) + " 个）：按官网「充值 1:1 对应美元额度」口径约官方 1.5 折，最低分组可低至约 1 折；便宜、实惠、稳定",
@@ -1505,6 +1511,13 @@ llms = [
 ] + [
     "- [" + _p["title"] + "](" + SITE_ROOT + "/blog/" + _p["slug"] + ".html): " + _p["description"]
     for _p in BLOG_POSTS
+] + [
+    "",
+    "## English Blog & Model Guides (" + str(len(EN_BLOG_POSTS)) + " articles)",
+    "",
+] + [
+    "- [" + _p["title"] + "](" + SITE_ROOT + "/en/blog/" + _p["slug"] + ".html): " + _p["description"]
+    for _p in EN_BLOG_POSTS
 ]
 llms += [""] + _llms_priority
 llms += [
@@ -1541,17 +1554,36 @@ print("llms.txt lines:", len(llms))
 
 # ---------- sitemap.xml ----------
 SITE_ROOT = "https://doc.tryallapi.com"
+def _alt_links(zh_url, en_url):
+    return (
+        '<xhtml:link rel="alternate" hreflang="zh-CN" href="' + zh_url + '"/>'
+        '<xhtml:link rel="alternate" hreflang="en" href="' + en_url + '"/>'
+        '<xhtml:link rel="alternate" hreflang="x-default" href="' + zh_url + '"/>'
+    )
+
+
+_zh_idx = SITE_ROOT + '/blog/index.html'
+_en_idx = SITE_ROOT + '/en/blog/index.html'
+_idx_alt = _alt_links(_zh_idx, _en_idx)
 sm = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     '  <url><loc>' + SITE_ROOT + '/</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>',
     '  <url><loc>' + SITE_ROOT + '/guide.html</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-    '  <url><loc>' + SITE_ROOT + '/blog/index.html</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>',
+    '  <url><loc>' + _zh_idx + '</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>' + _idx_alt + '</url>',
+    '  <url><loc>' + _en_idx + '</loc><lastmod>' + VERIFIED_DATE + '</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>' + _idx_alt + '</url>',
 ]
 for _p in BLOG_POSTS:
+    _zh = SITE_ROOT + '/blog/' + _p["slug"] + '.html'
+    _en = SITE_ROOT + '/en/blog/' + _p["slug"] + '.html'
+    _alt = _alt_links(_zh, _en)
     sm.append(
-        '  <url><loc>' + SITE_ROOT + '/blog/' + _p["slug"] + '.html</loc><lastmod>' + VERIFIED_DATE +
-        '</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
+        '  <url><loc>' + _zh + '</loc><lastmod>' + VERIFIED_DATE +
+        '</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>' + _alt + '</url>'
+    )
+    sm.append(
+        '  <url><loc>' + _en + '</loc><lastmod>' + VERIFIED_DATE +
+        '</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>' + _alt + '</url>'
     )
 for r in records:
     sm.append(
@@ -1562,7 +1594,7 @@ sm.append('  <url><loc>' + SITE_ROOT + '/README.md</loc><lastmod>' + VERIFIED_DA
 sm.append('</urlset>')
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(sm) + "\n")
-print("sitemap urls:", len(records) + 4 + len(BLOG_POSTS))
+print("sitemap urls:", len(records) + 5 + 2 * len(BLOG_POSTS))
 
 print("generated:", len(records), "model pages + index.html")
 print("available:", available_count, "vendors:", len(vendor_counter), "latest:", latest_date)

@@ -21,11 +21,12 @@ def check_links():
     for f in os.listdir(os.path.join(ROOT, "models")):
         if f.endswith(".html"):
             htmls.append(os.path.join(ROOT, "models", f))
-    blog_dir = os.path.join(ROOT, "blog")
-    if os.path.isdir(blog_dir):
-        for f in os.listdir(blog_dir):
-            if f.endswith(".html"):
-                htmls.append(os.path.join(blog_dir, f))
+    for sub in ("blog", os.path.join("en", "blog")):
+        blog_dir = os.path.join(ROOT, sub)
+        if os.path.isdir(blog_dir):
+            for f in os.listdir(blog_dir):
+                if f.endswith(".html"):
+                    htmls.append(os.path.join(blog_dir, f))
     missing = []
     for p in htmls:
         s = open(p, encoding="utf-8").read()
