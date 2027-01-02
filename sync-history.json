@@ -484,5 +484,20 @@
     "modified": [
       "gemini-3.1-flash-lite-preview"
     ]
+  },
+  {
+    "at": "2027-01-02 17:14",
+    "total": 282,
+    "added": [],
+    "removed": [],
+    "modified": [
+      "claude-opus-4-6",
+      "claude-opus-4-7",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-opus-5-5",
+      "claude-sonnet-4-6",
+      "claude-sonnet-5"
+    ]
   }
 ]

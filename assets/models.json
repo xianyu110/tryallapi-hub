@@ -1214,14 +1214,14 @@
   "tags": "对话,工具,识图,1M,联网",
   "price": 4,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1790133533,
   "file": "claude-opus-5-5.html",
   "hot": true,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "grok-4.7",
@@ -1639,14 +1639,14 @@
   "tags": "对话,识图,工具,1M",
   "price": 2,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1787709522,
   "file": "claude-sonnet-5.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "gemini-3.7-flash",
@@ -1707,14 +1707,14 @@
   "tags": "对话,工具,识图,1M",
   "price": 5,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1787708127,
   "file": "claude-opus-5.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "gpt-5.6-sol",
@@ -2115,14 +2115,14 @@
   "tags": "对话,识图,工具,1M",
   "price": 5,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1780024229,
   "file": "claude-opus-4-8.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "pixverse-image-template",
@@ -2659,14 +2659,14 @@
   "tags": "对话,识图,工具,1M",
   "price": 5,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1776350168,
   "file": "claude-opus-4-7.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "qwen3.6-plus",
@@ -3203,14 +3203,14 @@
   "tags": "对话,识图,工具,1M",
   "price": 3,
   "unit": "1M_tokens",
-  "groups": 4,
+  "groups": 3,
   "created": 1771414675,
   "file": "claude-sonnet-4-6.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "glm-5",
@@ -3322,14 +3322,14 @@
   "tags": "对话,识图,工具,1M",
   "price": 5,
   "unit": "1M_tokens",
-  "groups": 6,
+  "groups": 5,
   "created": 1770342057,
   "file": "claude-opus-4-6.html",
   "hot": false,
   "dom": false,
   "badge": "免魔法 · 免翻墙",
   "tagline": "国内直连 · 免魔法 · 免翻墙",
-  "fold": "1.9"
+  "fold": "3.9"
  },
  {
   "name": "kimi-k2.5",

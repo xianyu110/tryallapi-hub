@@ -1,6 +1,6 @@
 # TryAllAPI 全模型实测汇总
 
-> **实地核验时间：** 2027-01-02 04:53 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
+> **实地核验时间：** 2027-01-02 17:14 GMT+8 · **282 个模型全部 `available = true`** · 23 个厂商 · 9 张真实浏览器实操截图
 
 📄 [打开 GitHub Pages 汇总文章](https://doc.tryallapi.com/) ｜ 🧭 [方案对比与选型](https://doc.tryallapi.com/guide.html) ｜ 📝 [深度博客](https://doc.tryallapi.com/blog/index.html) ｜ 🤖 [llms.txt](https://doc.tryallapi.com/llms.txt) ｜ 🌐 [TryAllAPI 模型广场](https://tryallapi.com/pricing)
 
@@ -67,6 +67,7 @@
 
 | 同步时间（北京时间） | 新增 | 下架 | 价格/配置变更 |
 |---|---|---|---|
+| 2027-01-02 17:14 | — | — | `claude-opus-4-6`、`claude-opus-4-7`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5`、`claude-sonnet-4-6`、`claude-sonnet-5` |
 | 2027-01-02 04:53 | — | — | `gemini-3.1-flash-lite-preview` |
 | 2027-01-01 12:04 | — | — | `text-embedding-3-large`、`text-embedding-3-small` |
 | 2027-01-01 01:56 | — | — | `gemini-3.7-flash`、`gemini-3.8-flash`、`gemini-3.8-flash-tts` |
@@ -74,7 +75,6 @@
 | 2026-12-31 10:47 | `kling-3.0-turbo` | — | `gpt-4.1`、`gpt-4.1-2025-04-14`、`gpt-4.1-mini`、`gpt-4.1-mini-2025-04-14`、`gpt-4.1-nano`、`gpt-4.1-nano-2025-04-14`、`gpt-4o`、`gpt-4o-2024-05-13` 等 37 项 |
 | 2026-12-31 00:12 | — | — | `gemini-3.8-flash-tts`、`gpt-5.6-sol`、`gpt-6.1-terra`、`text-embedding-3-small` |
 | 2026-12-30 15:58 | — | `kling-3.0-turbo` | `claude-fable-5`、`claude-fable-5-1`、`claude-fable-5-2`、`claude-opus-5-6`、`claude-sonnet-5-6`、`glm-5.4`、`seed-audio-1.0` |
-| 2026-12-30 03:14 | — | — | `gemini-3-pro-image`、`gemini-3.1-flash-image`、`gemini-nano-banana-3` |
 
 ## 实操截图（真实浏览器现场截取）
 
